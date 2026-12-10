@@ -1,0 +1,72 @@
+{
+  "brand": "EngiMate",
+  "nav": {
+    "login": "Log in",
+    "register": "Sign up",
+    "logout": "Log out",
+    "dashboard": "Dashboard"
+  },
+  "landing": {
+    "title": "One platform for your full B.Tech journey",
+    "subtitle": "Every branch, from Day 1 to placement. Your branch, university and semester decide what you see - and what to do this week.",
+    "cta": "Get started"
+  },
+  "auth": {
+    "emailVerified": "Email verified",
+    "approvalPending": "Your account is awaiting approval. You can sign in once it’s approved.",
+    "email": "Email",
+    "password": "Password",
+    "name": "Full name",
+    "consent": "I agree to the processing of my data as described in the privacy policy (DPDP Act 2023).",
+    "login": "Log in",
+    "register": "Create account",
+    "verify": "Verify email",
+    "code": "6-digit code",
+    "codeSent": "We sent a code to {{email}}",
+    "forgot": "Forgot password?",
+    "noAccount": "New here?",
+    "haveAccount": "Already have an account?",
+    "welcomeBack": "Welcome back",
+    "loginSub": "Log in to pick up where you left off.",
+    "createYourAccount": "Create your account",
+    "registerSub": "Choose your branch and semester to set up your student account.",
+    "backHome": "Back to home",
+    "labHeadline": "From first lab",
+    "careerHeadline": "to first job.",
+    "studentTools": "Keep your notes, lab work and placement prep in one place.",
+    "privacyLink": "Read the policy",
+    "branch": "Branch / Stream",
+    "chooseBranch": "Choose your branch",
+    "semester": "Semester",
+    "chooseSemester": "Choose",
+    "semesterN": "Semester {{n}}",
+    "confirmPassword": "Confirm password",
+    "mismatch": "Passwords do not match",
+    "ruleLength": "8+ characters",
+    "ruleLetter": "A letter",
+    "ruleNumber": "A number",
+    "ruleDone": "done",
+    "captchaFailed": "Google verification could not load. Check your internet and reload the page.",
+    "adminLogin": "Admin log in",
+    "adminLoginSub": "For EngiMate platform administrators.",
+    "studentLogin": "Student log in",
+    "loginFailed": "Log in failed",
+    "registerFailed": "Could not create the account",
+    "otherBranch": "Other (not in this list)",
+    "yourBranch": "Your branch / stream",
+    "yourBranchExample": "e.g. Robotics Engineering",
+    "otherSemester": "Other",
+    "customAcademicDetails": "Choose Other to enter a branch or semester that isn’t listed.",
+    "yourSemester": "Your semester details",
+    "yourSemesterExample": "e.g. Passed out 2025"
+  },
+  "common": {
+    "loading": "Loading…",
+    "notFound": "Page not found",
+    "home": "Go home"
+  },
+  "dashboard": {
+    "welcome": "Welcome, {{name}}",
+    "soon": "Your weekly plan will appear here."
+  }
+}

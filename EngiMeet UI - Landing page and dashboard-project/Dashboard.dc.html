@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>EngiMeet - student dashboard</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Sora:wght@500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.em{--bg:#F7F4FC;--bg2:#EFE8F8;--card:#FFFFFF;--ink:#1B1030;--mute:#5B5070;--line:#E6DDF1;--pri:#6A1B9A;--pri2:#4A148C;--soft:#F1E6FA;--amb:#FFB300;--ambt:#9A4D00;--warn:#B42318;--warnbg:#FDECEA;--chip:transparent;--glow:rgba(106,27,154,.14);font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--ink);transition:background-color .6s ease,color .6s ease}
+.em.dark{--bg:#0D0818;--bg2:#140C24;--card:#1A1130;--ink:#F4EEFB;--mute:#B9ADCC;--line:#2D2245;--pri:#C99BF2;--pri2:#E0C3FA;--soft:#2A1A45;--amb:#FFC233;--ambt:#FFC233;--warn:#FF8A80;--warnbg:#3A1620;--chip:#F6EEFF;--glow:rgba(201,155,242,.2)}
+.em *{transition:background-color .6s ease,border-color .6s ease,color .6s ease,transform .35s ease,box-shadow .35s ease}
+.sora{font-family:Sora,Inter,sans-serif}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes grow{from{width:0}}
+.rise{animation:rise .7s ease both}.bar{animation:grow 1.2s ease both}
+.knob{transition:transform .55s cubic-bezier(.5,-0.4,.3,1.5)!important}.dark .knob{transform:translateX(30px) rotate(360deg)}
+.lift:hover{transform:translateY(-3px);box-shadow:0 14px 32px var(--glow)}
+.nav:hover{background:var(--soft)}
+a{color:var(--pri)}a:hover{color:var(--pri2)}
+</style>
+</helmet>
+<div class="em {{themeClass}}" style="min-height: 100vh; display: flex; flex-wrap: wrap">
+
+<aside style="flex: 1 1 240px; max-width: 260px; min-width: 220px; background: var(--card); border-right: 1px solid var(--line); padding: 22px 16px; box-sizing: border-box; display: flex; flex-direction: column; gap: 6px">
+<a href="Main.dc.html" style="display: flex; align-items: center; gap: 10px; text-decoration: none; padding: 4px 8px 22px">
+<span style="width: 40px; height: 40px; border-radius: 11px; background: var(--chip); display: flex; align-items: center; justify-content: center"><img src="./assets/b1fc3be8adc3083b37c9df6f3139f760.png" alt="EngiMeet logo" style="width: 36px; height: auto"></span>
+<span class="sora" style="font-size: 20px; font-weight: 700; color: var(--ink)">Engi<span style="color: var(--amb)">Meet</span></span>
+</a>
+<sc-for list="{{nav}}" as="n" hint-placeholder-count="10">
+<a href="{{n.href}}" class="nav" style="display: flex; align-items: center; gap: 12px; padding: 11px 12px; border-radius: 12px; text-decoration: none; font-size: 15px; font-weight: {{n.weight}}; color: {{n.color}}; background: {{n.bg}}">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{n.icon}}"></path></svg>{{n.label}}</a>
+</sc-for>
+<div style="margin-top: auto; background: #4A148C; color: #FFFFFF; border-radius: 16px; padding: 16px; margin-top: 24px">
+<div class="sora" style="font-size: 15px; font-weight: 700">Go offline</div>
+<div style="font-size: 13px; color: #E6D6F5; margin: 6px 0 12px; line-height: 1.45">Install the desktop app to use AI without internet.</div>
+<button type="button" style="font: inherit; font-size: 13px; font-weight: 700; color: #2A1747; background: #FFB300; border: 0; border-radius: 10px; padding: 9px 14px; cursor: pointer">Download for Windows</button>
+</div>
+</aside>
+
+<main style="flex: 999 1 560px; min-width: 0; padding: 24px 32px 40px; box-sizing: border-box">
+<div style="display: flex; align-items: center; gap: 16px; flex-wrap: wrap">
+<div style="flex: 1 1 300px">
+<div style="font-size: 14px; color: var(--mute)">Monday, 1 December · Week 14 of Semester 1</div>
+<h1 class="sora" style="font-size: 30px; margin: 4px 0 0; letter-spacing: -0.02em">Good morning, Ananya</h1>
+</div>
+<label style="display: flex; align-items: center; gap: 10px; background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 0 14px; height: 44px; flex: 0 1 300px">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--mute)" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
+<span style="position: absolute; left: -9999px">Search</span>
+<input type="search" placeholder="Search notes, PYQs, topics..." style="border: 0; outline: 0; background: transparent; font: inherit; font-size: 14px; color: var(--ink); width: 100%">
+</label>
+<button type="button" onClick="{{toggle}}" aria-label="Switch between light and dark mode" style="width: 64px; height: 34px; border-radius: 999px; border: 1px solid var(--line); background: var(--bg2); padding: 3px; cursor: pointer; display: flex; align-items: center">
+<span class="knob" style="width: 26px; height: 26px; border-radius: 50%; background: var(--amb); display: flex; align-items: center; justify-content: center">
+<sc-if value="{{dark}}" hint-placeholder-val="{{false}}"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#2A1747" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path></svg></sc-if>
+<sc-if value="{{light}}" hint-placeholder-val="{{true}}"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#2A1747" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg></sc-if>
+</span>
+</button>
+<button type="button" aria-label="Notifications, 3 unread" style="position: relative; width: 44px; height: 44px; border-radius: 12px; border: 1px solid var(--line); background: var(--card); cursor: pointer; display: flex; align-items: center; justify-content: center; color: var(--ink)">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 0 1-3.4 0"></path></svg>
+<span style="position: absolute; top: 8px; right: 9px; width: 9px; height: 9px; border-radius: 50%; background: var(--amb)"></span>
+</button>
+<div style="display: flex; align-items: center; gap: 10px">
+<span class="sora" style="width: 44px; height: 44px; border-radius: 50%; background: #6A1B9A; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-weight: 700">AS</span>
+<div style="font-size: 13px; line-height: 1.3"><div style="font-weight: 600">Ananya S.</div><div style="color: var(--mute)">CSE · Sem 1 · MAKAUT</div></div>
+</div>
+</div>
+
+<div class="rise" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; margin-top: 24px">
+
+<section class="lift" style="grid-column: span 2; min-width: 0; background: var(--card); border: 1px solid var(--line); border-radius: 22px; padding: 24px">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap">
+<div><div style="font-size: 12px; font-weight: 700; color: var(--ambt); text-transform: uppercase; letter-spacing: .1em">Weekly coach</div><h2 class="sora" style="font-size: 21px; margin: 4px 0 0">Your 5 actions this week</h2></div>
+<div style="display: flex; align-items: center; gap: 12px"><div style="width: 140px; height: 10px; background: var(--soft); border-radius: 99px; overflow: hidden"><div style="width: {{pct}}%; height: 10px; background: linear-gradient(90deg,#6A1B9A,#FFB300); border-radius: 99px; transition: width .6s ease"></div></div><span style="font-size: 14px; font-weight: 700">{{doneCount}}/5</span></div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px; margin-top: 18px">
+<sc-for list="{{actions}}" as="a" hint-placeholder-count="5">
+<button type="button" onClick="{{a.flip}}" style="display: flex; align-items: center; gap: 14px; width: 100%; text-align: left; padding: 12px 14px; border-radius: 14px; border: 1px solid var(--line); background: {{a.bg}}; cursor: pointer; font: inherit; color: var(--ink)">
+<span style="width: 22px; height: 22px; border-radius: 7px; border: 2px solid var(--pri); background: {{a.box}}; display: flex; align-items: center; justify-content: center; flex: none"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg></span>
+<span style="flex: 1; font-size: 15px; font-weight: 500; text-decoration: {{a.strike}}">{{a.text}}</span>
+<span style="font-size: 12px; font-weight: 600; padding: 4px 9px; border-radius: 8px; background: var(--soft); color: var(--pri)">{{a.tag}}</span>
+</button>
+</sc-for>
+</div>
+</section>
+
+<section class="lift" style="background: #4A148C; color: #FFFFFF; border-radius: 22px; padding: 24px; display: flex; flex-direction: column; align-items: center; text-align: center">
+<div style="font-size: 12px; font-weight: 700; color: #FFC233; text-transform: uppercase; letter-spacing: .1em; align-self: flex-start">Exam mode</div>
+<div style="position: relative; width: 170px; height: 170px; margin: 14px 0 10px">
+<svg width="170" height="170" viewBox="0 0 170 170" role="img" aria-label="38 days left, 62 percent of semester done"><circle cx="85" cy="85" r="72" fill="none" stroke="rgba(255,255,255,.15)" stroke-width="14"></circle><circle cx="85" cy="85" r="72" fill="none" stroke="#FFB300" stroke-width="14" stroke-linecap="round" stroke-dasharray="452" stroke-dashoffset="172" transform="rotate(-90 85 85)"></circle></svg>
+<div style="position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center"><span class="sora" style="font-size: 44px; font-weight: 800; line-height: 1">38</span><span style="font-size: 13px; color: #E6D6F5">days to Sem 1</span></div>
+</div>
+<div style="font-size: 14px; color: #E6D6F5; line-height: 1.5">7 units left across 5 subjects. Revision plan is ready.</div>
+<button type="button" style="margin-top: 14px; font: inherit; font-size: 14px; font-weight: 700; color: #2A1747; background: #FFB300; border: 0; border-radius: 12px; padding: 11px 18px; cursor: pointer">Open revision plan</button>
+</section>
+
+<section class="lift" style="background: var(--card); border: 1px solid var(--line); border-radius: 22px; padding: 24px">
+<div style="display: flex; justify-content: space-between; align-items: baseline"><h2 class="sora" style="font-size: 18px; margin: 0">Syllabus progress</h2><span style="font-size: 13px; color: var(--mute)">MAKAUT 2024 regulation</span></div>
+<div style="display: flex; flex-direction: column; gap: 14px; margin-top: 18px">
+<sc-for list="{{subjects}}" as="s" hint-placeholder-count="5">
+<div><div style="display: flex; justify-content: space-between; font-size: 14px; margin-bottom: 6px"><span style="font-weight: 500">{{s.name}}</span><span style="font-weight: 700">{{s.p}}%</span></div>
+<div style="height: 8px; background: var(--soft); border-radius: 99px; overflow: hidden"><div class="bar" style="width: {{s.p}}%; height: 8px; background: {{s.color}}; border-radius: 99px"></div></div></div>
+</sc-for>
+</div>
+</section>
+
+<section class="lift" style="background: var(--card); border: 1px solid var(--line); border-radius: 22px; padding: 24px">
+<h2 class="sora" style="font-size: 18px; margin: 0">Attendance</h2>
+<div style="display: flex; align-items: center; gap: 10px; margin-top: 14px; padding: 12px; border-radius: 12px; background: var(--warnbg); color: var(--warn); font-size: 14px; font-weight: 600">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 9v4M12 17h.01M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"></path></svg>Physics is at 71%. Attend the next 2 classes.</div>
+<div style="display: flex; flex-direction: column; gap: 10px; margin-top: 14px">
+<sc-for list="{{attendance}}" as="t" hint-placeholder-count="4">
+<div style="display: flex; align-items: center; justify-content: space-between; font-size: 14px; padding: 8px 0; border-bottom: 1px solid var(--line)"><span>{{t.name}}</span><span style="font-weight: 700; color: {{t.color}}">{{t.p}}%</span></div>
+</sc-for>
+</div>
+</section>
+
+<section class="lift" style="background: var(--card); border: 1px solid var(--line); border-radius: 22px; padding: 24px">
+<div style="display: flex; justify-content: space-between; align-items: center"><h2 class="sora" style="font-size: 18px; margin: 0">Today</h2><span style="font-size: 13px; font-weight: 700; color: var(--ambt)">12-day streak</span></div>
+<div style="display: flex; flex-direction: column; gap: 10px; margin-top: 16px">
+<sc-for list="{{today}}" as="c" hint-placeholder-count="4">
+<div style="display: flex; gap: 14px; align-items: center"><span style="font-size: 13px; font-weight: 600; color: var(--mute); width: 54px">{{c.time}}</span><div style="flex: 1; padding: 10px 12px; border-radius: 12px; background: var(--bg2); font-size: 14px"><div style="font-weight: 600">{{c.title}}</div><div style="font-size: 12px; color: var(--mute)">{{c.room}}</div></div></div>
+</sc-for>
+</div>
+</section>
+
+<section class="lift" style="grid-column: span 2; min-width: 0; background: var(--card); border: 1px solid var(--line); border-radius: 22px; padding: 24px">
+<div style="display: flex; align-items: center; gap: 12px"><span style="width: 40px; height: 40px; border-radius: 12px; background: var(--soft); display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--pri)" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg></span><h2 class="sora" style="font-size: 18px; margin: 0">Ask a doubt</h2><span style="margin-left: auto; font-size: 12px; font-weight: 600; color: var(--mute)">Local AI · online</span></div>
+<a href="AIChat.dc.html" style="display: flex; align-items: center; gap: 12px; margin-top: 16px; padding: 14px 16px; border-radius: 14px; border: 1px solid var(--line); background: var(--bg2); text-decoration: none; color: var(--mute); font-size: 15px">Type a question about any topic in your syllabus...<span style="margin-left: auto; width: 36px; height: 36px; border-radius: 10px; background: #6A1B9A; display: flex; align-items: center; justify-content: center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span></a>
+<div style="display: flex; gap: 10px; flex-wrap: wrap; margin-top: 14px">
+<a href="AIChat.dc.html" style="font-size: 13px; font-weight: 600; padding: 8px 12px; border-radius: 10px; background: var(--soft); color: var(--pri); text-decoration: none">Explain Kirchhoff's laws simply</a>
+<a href="AIChat.dc.html" style="font-size: 13px; font-weight: 600; padding: 8px 12px; border-radius: 10px; background: var(--soft); color: var(--pri); text-decoration: none">Rolle's theorem with an example</a>
+<a href="AIChat.dc.html" style="font-size: 13px; font-weight: 600; padding: 8px 12px; border-radius: 10px; background: var(--soft); color: var(--pri); text-decoration: none">বাংলায় বোঝাও: pointers in C</a>
+</div>
+</section>
+
+<section class="lift" style="background: var(--card); border: 1px solid var(--line); border-radius: 22px; padding: 24px">
+<h2 class="sora" style="font-size: 18px; margin: 0">Deadlines</h2>
+<div style="display: flex; flex-direction: column; gap: 12px; margin-top: 16px">
+<sc-for list="{{deadlines}}" as="d" hint-placeholder-count="3">
+<div style="display: flex; gap: 12px; align-items: center"><span class="sora" style="width: 48px; height: 48px; border-radius: 12px; background: {{d.bg}}; color: {{d.fg}}; display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 17px; font-weight: 700; line-height: 1">{{d.day}}<span style="font-size: 10px; font-weight: 600">{{d.mon}}</span></span><div style="font-size: 14px"><div style="font-weight: 600">{{d.title}}</div><div style="font-size: 12px; color: var(--mute)">{{d.sub}}</div></div></div>
+</sc-for>
+</div>
+<a href="Studio.dc.html" style="display: inline-block; margin-top: 16px; font-size: 14px; font-weight: 600; text-decoration: none">Open writing studio</a>
+</section>
+
+</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"startDark":{"editor":"boolean","default":false},"$preview":{"width":1440,"height":1300}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { dark: null, done: { 0: true, 1: true } }; }
+  renderVals() {
+    const dark = this.state.dark ?? (this.props.startDark ?? false);
+    const done = this.state.done;
+    const list = [
+      ['Finish Maths-I Unit 3: Differential calculus', 'Syllabus'],
+      ['Solve 2018-2023 PYQs for Physics Unit 2', 'Exam'],
+      ['Submit BEE lab record (Experiment 4)', 'Deadline'],
+      ['Attend the next 2 Physics classes', 'Attendance'],
+      ['15 minutes of spoken English practice', 'Skill']
+    ];
+    const doneCount = Object.values(done).filter(Boolean).length;
+    const I = {
+      home: 'M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z',
+      book: 'M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5v14z',
+      chat: 'M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z',
+      exam: 'M9 11l3 3 8-8M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9',
+      flask: 'M9 3h6M10 3v6L4 19a2 2 0 0 0 2 3h12a2 2 0 0 0 2-3l-6-10V3',
+      cal: 'M8 2v4M16 2v4M3 9h18M5 4h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z',
+      pen: 'M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z',
+      users: 'M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8z',
+      rocket: 'M12 15l-3-3a22 22 0 0 1 2-4A13 13 0 0 1 22 2c0 2.7-.8 7.5-6 11a22 22 0 0 1-4 2zM4.5 16.5c-1.5 1.3-2 5-2 5s3.7-.5 5-2',
+      gear: 'M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z'
+    };
+    const navItems = [
+      ['Home', I.home, '#'], ['Syllabus & notes', I.book, '#'], ['AI doubt solver', I.chat, 'AIChat.dc.html'],
+      ['Exams & PYQs', I.exam, '#'], ['Labs', I.flask, '#'], ['Planner', I.cal, '#'],
+      ['Writing studio', I.pen, 'Studio.dc.html'], ['Community', I.users, '#'], ['Career', I.rocket, '#'], ['Settings', I.gear, '#']
+    ];
+    const nav = navItems.map((n, i) => ({ label: n[0], icon: n[1], href: n[2],
+      bg: i === 0 ? 'var(--soft)' : 'transparent', color: i === 0 ? 'var(--pri)' : 'var(--mute)', weight: i === 0 ? 700 : 500 }));
+    const att = (p) => p < 75 ? 'var(--warn)' : 'var(--ink)';
+    return {
+      dark, light: !dark, themeClass: dark ? 'dark' : '',
+      toggle: () => this.setState({ dark: !dark }),
+      nav, doneCount, pct: doneCount * 20,
+      actions: list.map((x, i) => ({ text: x[0], tag: x[1],
+        bg: done[i] ? 'var(--soft)' : 'var(--card)', box: done[i] ? '#6A1B9A' : 'transparent', strike: done[i] ? 'line-through' : 'none',
+        flip: () => this.setState({ done: { ...this.state.done, [i]: !this.state.done[i] } }) })),
+      subjects: [
+        { name: 'Mathematics I', p: 58, color: '#6A1B9A' }, { name: 'Engineering Physics', p: 64, color: '#8E24AA' },
+        { name: 'Basic Electrical Engg.', p: 72, color: '#FFB300' }, { name: 'Programming in C', p: 81, color: '#6A1B9A' },
+        { name: 'Communicative English', p: 90, color: '#FFB300' }
+      ],
+      attendance: [
+        { name: 'Engineering Physics', p: 71, color: att(71) }, { name: 'Mathematics I', p: 84, color: att(84) },
+        { name: 'Basic Electrical Engg.', p: 79, color: att(79) }, { name: 'Programming in C', p: 92, color: att(92) }
+      ],
+      today: [
+        { time: '09:30', title: 'Mathematics I', room: 'Room 204 · Lecture' }, { time: '11:15', title: 'Engineering Physics', room: 'Room 112 · Lecture' },
+        { time: '14:00', title: 'BEE Lab', room: 'Electrical Lab 2 · Experiment 4' }, { time: '19:00', title: 'Study block: Maths Unit 3', room: 'Planned by your coach' }
+      ],
+      deadlines: [
+        { day: '05', mon: 'DEC', title: 'BEE lab record', sub: 'Experiment 4 · Lab report', bg: '#FFB300', fg: '#2A1747' },
+        { day: '09', mon: 'DEC', title: 'C programming assignment 3', sub: 'Arrays and pointers', bg: 'var(--soft)', fg: 'var(--pri)' },
+        { day: '12', mon: 'DEC', title: 'Physics CA-2 test', sub: 'Units 2 and 3', bg: 'var(--soft)', fg: 'var(--pri)' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

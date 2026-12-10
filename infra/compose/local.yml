@@ -1,0 +1,65 @@
+# Local dev dependencies: `pnpm infra:local`. Apps run on the host (pnpm dev) for fast reload.
+name: engimeet-local
+services:
+  mongo:
+    image: mongo:7
+    command: ["--replSet", "rs0", "--bind_ip_all"]
+    ports: ["27017:27017"]
+    volumes: [mongo-data:/data/db]
+    healthcheck:
+      test:
+        [
+          "CMD-SHELL",
+          'mongosh --quiet --eval "try{rs.status().ok}catch(e){rs.initiate({_id:''rs0'',members:[{_id:0,host:''localhost:27017''}]}).ok}"',
+        ]
+      interval: 5s
+      retries: 20
+  redis:
+    image: redis:7
+    command: ["redis-server", "--appendonly", "yes", "--requirepass", "devredispass"]
+    ports: ["6379:6379"]
+    volumes: [redis-data:/data]
+  minio:
+    image: minio/minio
+    command: server /data --console-address ":9001"
+    environment: { MINIO_ROOT_USER: minioadmin, MINIO_ROOT_PASSWORD: minioadmin }
+    ports: ["9000:9000", "9001:9001"]
+    volumes: [minio-data:/data]
+  minio-init:
+    image: minio/mc
+    depends_on: [minio]
+    entrypoint: >
+      /bin/sh -c "sleep 3 &&
+      mc alias set local http://minio:9000 minioadmin minioadmin &&
+      mc mb -p local/engimeet-private local/engimeet-public local/engimeet-backups &&
+      mc anonymous set download local/engimeet-public || true"
+  meilisearch:
+    image: getmeili/meilisearch:v1.10
+    environment: { MEILI_MASTER_KEY: dev-meili-master-key, MEILI_ENV: development }
+    ports: ["7700:7700"]
+    volumes: [meili-data:/meili_data]
+  qdrant:
+    image: qdrant/qdrant
+    ports: ["6333:6333"]
+    volumes: [qdrant-data:/qdrant/storage]
+  mailpit:
+    image: axllent/mailpit
+    ports: ["1025:1025", "8025:8025"] # SMTP / web UI to read OTP emails
+  ollama:
+    image: ollama/ollama
+    ports: ["11434:11434"]
+    volumes: [ollama-data:/root/.ollama]
+    profiles: ["ai"] # heavy: `docker compose --profile ai up`
+  clamav:
+    image: clamav/clamav:stable
+    ports: ["3310:3310"]
+    profiles: ["scan"]
+volumes:
+  {
+    mongo-data: {},
+    redis-data: {},
+    minio-data: {},
+    meili-data: {},
+    qdrant-data: {},
+    ollama-data: {},
+  }

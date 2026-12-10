@@ -1,0 +1,72 @@
+{
+  "brand": "EngiMate",
+  "nav": {
+    "login": "लॉग इन",
+    "register": "साइन अप",
+    "logout": "लॉग आउट",
+    "dashboard": "डैशबोर्ड"
+  },
+  "landing": {
+    "title": "आपकी पूरी बी.टेक यात्रा के लिए एक प्लेटफ़ॉर्म",
+    "subtitle": "हर ब्रांच, पहले दिन से प्लेसमेंट तक।",
+    "cta": "शुरू करें"
+  },
+  "auth": {
+    "emailVerified": "ईमेल सत्यापित",
+    "approvalPending": "आपका खाता मंज़ूरी की प्रतीक्षा में है। मंज़ूरी के बाद आप साइन इन कर सकेंगे।",
+    "email": "ईमेल",
+    "password": "पासवर्ड",
+    "name": "पूरा नाम",
+    "consent": "मैं गोपनीयता नीति के अनुसार अपने डेटा के प्रसंस्करण से सहमत हूँ।",
+    "login": "लॉग इन",
+    "register": "खाता बनाएँ",
+    "verify": "ईमेल सत्यापित करें",
+    "code": "6 अंकों का कोड",
+    "codeSent": "हमने {{email}} पर कोड भेजा है",
+    "forgot": "पासवर्ड भूल गए?",
+    "noAccount": "नए हैं?",
+    "haveAccount": "पहले से खाता है?",
+    "welcomeBack": "फिर से स्वागत है",
+    "loginSub": "जहाँ छोड़ा था वहीं से शुरू करने के लिए लॉग इन करें।",
+    "createYourAccount": "अपना खाता बनाएँ",
+    "registerSub": "छात्र खाता बनाने के लिए अपनी शाखा और सेमेस्टर चुनें।",
+    "backHome": "होम पर वापस जाएँ",
+    "labHeadline": "पहली लैब से",
+    "careerHeadline": "पहली नौकरी तक।",
+    "studentTools": "अपने नोट्स, लैब का काम और प्लेसमेंट की तैयारी एक ही जगह रखें।",
+    "privacyLink": "नीति पढ़ें",
+    "branch": "ब्रांच / स्ट्रीम",
+    "chooseBranch": "अपनी ब्रांच चुनें",
+    "semester": "सेमेस्टर",
+    "chooseSemester": "चुनें",
+    "semesterN": "सेमेस्टर {{n}}",
+    "confirmPassword": "पासवर्ड दोबारा लिखें",
+    "mismatch": "पासवर्ड मेल नहीं खाते",
+    "ruleLength": "8+ अक्षर",
+    "ruleLetter": "एक अक्षर",
+    "ruleNumber": "एक अंक",
+    "ruleDone": "पूरा",
+    "captchaFailed": "Google सत्यापन लोड नहीं हुआ। इंटरनेट जाँचकर पेज रीलोड करें।",
+    "adminLogin": "एडमिन लॉग इन",
+    "adminLoginSub": "EngiMate प्लेटफ़ॉर्म एडमिन के लिए।",
+    "studentLogin": "छात्र लॉग इन",
+    "loginFailed": "लॉग इन नहीं हो सका",
+    "registerFailed": "खाता नहीं बन सका",
+    "otherBranch": "अन्य (सूची में नहीं)",
+    "yourBranch": "आपकी ब्रांच / स्ट्रीम",
+    "yourBranchExample": "जैसे Robotics Engineering",
+    "otherSemester": "अन्य",
+    "customAcademicDetails": "अगर आपकी ब्रांच या सेमेस्टर सूची में नहीं है, तो अन्य चुनकर उसे लिखें।",
+    "yourSemester": "आपके सेमेस्टर का विवरण",
+    "yourSemesterExample": "जैसे 2025 में पास आउट"
+  },
+  "common": {
+    "loading": "लोड हो रहा है…",
+    "notFound": "पेज नहीं मिला",
+    "home": "होम पर जाएँ"
+  },
+  "dashboard": {
+    "welcome": "स्वागत है, {{name}}",
+    "soon": "आपकी साप्ताहिक योजना यहाँ दिखेगी।"
+  }
+}
