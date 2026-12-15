@@ -170,7 +170,11 @@ adminUsersRouter.get(
         csvCell(u.isVerified ? "Yes" : "No"),
         csvCell(u.createdAt ? new Date(u.createdAt).toISOString() : ""),
         csvCell(u.lastLoginAt ? new Date(u.lastLoginAt).toISOString() : ""),
-        csvCell((u as { deletedAt?: Date | null }).deletedAt ? new Date((u as { deletedAt?: Date }).deletedAt!).toISOString() : ""),
+        csvCell(
+          (u as { deletedAt?: Date | null }).deletedAt
+            ? new Date((u as { deletedAt?: Date }).deletedAt!).toISOString()
+            : "",
+        ),
       ].join(",");
     });
 
@@ -251,7 +255,11 @@ const handleUnsuspend = asyncHandler(async (req, res) => {
   ok(res, { suspended: false, blocked: false });
 });
 
-adminUsersRouter.post("/:id/suspend", validate({ params: idParam, body: reasonBody }), handleSuspend);
+adminUsersRouter.post(
+  "/:id/suspend",
+  validate({ params: idParam, body: reasonBody }),
+  handleSuspend,
+);
 adminUsersRouter.post("/:id/block", validate({ params: idParam, body: reasonBody }), handleSuspend);
 adminUsersRouter.post("/:id/unsuspend", validate({ params: idParam }), handleUnsuspend);
 adminUsersRouter.post("/:id/unblock", validate({ params: idParam }), handleUnsuspend);
@@ -272,8 +280,10 @@ adminUsersRouter.post(
   "/:id/restore",
   validate({ params: idParam }),
   asyncHandler(async (req, res) => {
-    const user = await User.findOne({ _id: req.params.id as string, deletedAt: { $ne: null } })
-      .setOptions({ withDeleted: true });
+    const user = await User.findOne({
+      _id: req.params.id as string,
+      deletedAt: { $ne: null },
+    }).setOptions({ withDeleted: true });
     if (!user) throw notFound("Archived user not found");
     if (user.role === "platformAdmin") throw forbidden("Admin accounts cannot be changed here");
     await User.updateOne({ _id: user._id }, { $set: { deletedAt: null } });

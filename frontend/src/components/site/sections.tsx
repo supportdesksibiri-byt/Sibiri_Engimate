@@ -12,7 +12,10 @@ const COMPARISON_ROWS = [
   { feature: "Previous-year papers & CGPA tool", values: ["Included", "Included", "Included"] },
   { feature: "75% attendance alerts & planner", values: ["Included", "Included", "Included"] },
   { feature: "AI doubt solver (web)", values: ["Limited daily", "Unlimited", "Unlimited"] },
-  { feature: "Offline desktop AI (Win/Mac/Linux)", values: ["—", "7-day trial + full", "Campus-wide"] },
+  {
+    feature: "Offline desktop AI (Win/Mac/Linux)",
+    values: ["—", "7-day trial + full", "Campus-wide"],
+  },
   { feature: "Writing studio & IEEE citations", values: ["Preview", "Full studio", "Full studio"] },
   { feature: "College admin & T&P placement console", values: ["—", "—", "Included"] },
 ];

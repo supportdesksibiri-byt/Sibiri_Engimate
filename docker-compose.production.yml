@@ -1,0 +1,319 @@
+name: engimeet-prod
+
+networks:
+  app_bridge:
+    driver: bridge
+  data_internal:
+    driver: bridge
+    internal: true
+
+volumes:
+  mongo_data:
+  mongo_config:
+  redis_data:
+  minio_data:
+  meili_data:
+  qdrant_data:
+  clamav_data:
+  ollama_data:
+
+services:
+  mongo:
+    image: mongo:7
+    restart: unless-stopped
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: ${MONGO_ROOT_USER:?MONGO_ROOT_USER is required}
+      MONGO_INITDB_ROOT_PASSWORD: ${MONGO_ROOT_PASSWORD:?MONGO_ROOT_PASSWORD is required}
+      MONGO_INITDB_DATABASE: engimeet
+    volumes:
+      - mongo_data:/data/db
+      - mongo_config:/data/configdb
+      - ./infra/mongo/docker-entrypoint-rs.sh:/usr/local/bin/docker-entrypoint-rs.sh:ro
+    entrypoint: ["/bin/bash", "/usr/local/bin/docker-entrypoint-rs.sh"]
+    networks:
+      - data_internal
+    healthcheck:
+      test:
+        [
+          "CMD-SHELL",
+          'mongosh --quiet -u "$$MONGO_INITDB_ROOT_USERNAME" -p "$$MONGO_INITDB_ROOT_PASSWORD" --authenticationDatabase admin --eval "db.adminCommand(''ping'').ok" | grep -q 1',
+        ]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 20s
+    deploy:
+      resources:
+        limits:
+          memory: 1536M
+
+  mongo-init:
+    image: mongo:7
+    restart: "no"
+    depends_on:
+      mongo:
+        condition: service_healthy
+    environment:
+      MONGO_ROOT_USER: ${MONGO_ROOT_USER:?MONGO_ROOT_USER is required}
+      MONGO_ROOT_PASSWORD: ${MONGO_ROOT_PASSWORD:?MONGO_ROOT_PASSWORD is required}
+    networks:
+      - data_internal
+    entrypoint:
+      - /bin/bash
+      - -c
+      - |
+        mongosh "mongodb://$${MONGO_ROOT_USER}:$${MONGO_ROOT_PASSWORD}@mongo:27017/admin" --quiet --eval \
+          "try { rs.status().ok } catch (e) { rs.initiate({_id: 'rs0', members: [{ _id: 0, host: 'mongo:27017' }]}).ok }"
+
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    command:
+      [
+        "sh",
+        "-c",
+        'exec redis-server --appendonly yes --appendfsync everysec --requirepass "$$REDIS_PASSWORD"',
+      ]
+    environment:
+      REDIS_PASSWORD: ${REDIS_PASSWORD:?REDIS_PASSWORD is required}
+    volumes:
+      - redis_data:/data
+    networks:
+      - data_internal
+    healthcheck:
+      test: ["CMD-SHELL", 'redis-cli -a "$$REDIS_PASSWORD" ping | grep -q PONG']
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+    deploy:
+      resources:
+        limits:
+          memory: 512M
+
+  minio:
+    image: minio/minio:latest
+    restart: unless-stopped
+    command: server /data --console-address ":9001"
+    environment:
+      MINIO_ROOT_USER: ${MINIO_ROOT_USER:?MINIO_ROOT_USER is required}
+      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD:?MINIO_ROOT_PASSWORD is required}
+    ports:
+      - "127.0.0.1:9000:9000"
+      - "127.0.0.1:9001:9001"
+    volumes:
+      - minio_data:/data
+    networks:
+      - app_bridge
+      - data_internal
+    healthcheck:
+      test:
+        [
+          "CMD-SHELL",
+          "(command -v curl >/dev/null && curl -sf http://127.0.0.1:9000/minio/health/live) || timeout 3 bash -c '</dev/tcp/127.0.0.1/9000'",
+        ]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 15s
+    deploy:
+      resources:
+        limits:
+          memory: 512M
+
+  minio-init:
+    image: minio/mc:latest
+    restart: "no"
+    depends_on:
+      minio:
+        condition: service_healthy
+    environment:
+      MINIO_ROOT_USER: ${MINIO_ROOT_USER:?MINIO_ROOT_USER is required}
+      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD:?MINIO_ROOT_PASSWORD is required}
+    networks:
+      - data_internal
+    entrypoint:
+      - /bin/sh
+      - -c
+      - |
+        mc alias set prod http://minio:9000 "$$MINIO_ROOT_USER" "$$MINIO_ROOT_PASSWORD" && \
+        mc mb -p prod/engimeet-private prod/engimeet-public prod/engimeet-backups && \
+        mc anonymous set download prod/engimeet-public || true
+
+  meilisearch:
+    image: getmeili/meilisearch:v1.10
+    restart: unless-stopped
+    environment:
+      MEILI_ENV: production
+      MEILI_MASTER_KEY: ${MEILI_MASTER_KEY:?MEILI_MASTER_KEY is required}
+    volumes:
+      - meili_data:/meili_data
+    networks:
+      - data_internal
+    healthcheck:
+      test:
+        [
+          "CMD-SHELL",
+          'curl -sf http://127.0.0.1:7700/health | grep -q ''"status":"available"''',
+        ]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 15s
+    deploy:
+      resources:
+        limits:
+          memory: 512M
+
+  qdrant:
+    image: qdrant/qdrant:latest
+    restart: unless-stopped
+    volumes:
+      - qdrant_data:/qdrant/storage
+    networks:
+      - data_internal
+    healthcheck:
+      test:
+        [
+          "CMD-SHELL",
+          "(command -v curl >/dev/null && curl -sf http://127.0.0.1:6333/healthz) || exec 3<>/dev/tcp/127.0.0.1/6333",
+        ]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 15s
+    deploy:
+      resources:
+        limits:
+          memory: 512M
+
+  clamav:
+    image: clamav/clamav:stable
+    restart: unless-stopped
+    volumes:
+      - clamav_data:/var/lib/clamav
+    networks:
+      - app_bridge
+      - data_internal
+    healthcheck:
+      test: ["CMD-SHELL", "printf 'PING\n' | nc -w 3 127.0.0.1 3310 | grep -q PONG || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 120s
+    deploy:
+      resources:
+        limits:
+          memory: 1536M
+
+  ollama:
+    image: ollama/ollama:latest
+    profiles: ["local-ai"]
+    restart: unless-stopped
+    volumes:
+      - ollama_data:/root/.ollama
+    networks:
+      - data_internal
+    healthcheck:
+      test:
+        [
+          "CMD-SHELL",
+          "exec 3<>/dev/tcp/127.0.0.1/11434 && printf 'GET /api/tags HTTP/1.1\\r\\nHost: localhost\\r\\nConnection: close\\r\\n\\r\\n' >&3 && head -n 1 <&3 | grep -q 200 || exit 1",
+        ]
+      interval: 20s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
+
+  ai-service:
+    image: ${GHCR_REGISTRY:-ghcr.io}/${GHCR_OWNER:-supportdesksibiri-byt}/sibiri-engimate-ai:${IMAGE_TAG:-latest}
+    build:
+      context: ./backend/ai-service
+    restart: unless-stopped
+    env_file:
+      - ./backend/ai-service/.env.production
+    ports:
+      - "127.0.0.1:8000:8000"
+    networks:
+      - app_bridge
+      - data_internal
+    depends_on:
+      qdrant:
+        condition: service_healthy
+    deploy:
+      resources:
+        limits:
+          memory: 1536M
+
+  api:
+    image: ${GHCR_REGISTRY:-ghcr.io}/${GHCR_OWNER:-supportdesksibiri-byt}/sibiri-engimate-api:${IMAGE_TAG:-latest}
+    build:
+      context: ./backend
+      target: api
+    restart: unless-stopped
+    env_file:
+      - ./backend/.env.production
+    ports:
+      - "127.0.0.1:5000:5000"
+    networks:
+      - app_bridge
+      - data_internal
+    depends_on:
+      mongo-init:
+        condition: service_completed_successfully
+      redis:
+        condition: service_healthy
+      ai-service:
+        condition: service_healthy
+    deploy:
+      resources:
+        limits:
+          memory: 1024M
+
+  worker:
+    image: ${GHCR_REGISTRY:-ghcr.io}/${GHCR_OWNER:-supportdesksibiri-byt}/sibiri-engimate-worker:${IMAGE_TAG:-latest}
+    build:
+      context: ./backend
+      target: worker
+    restart: unless-stopped
+    env_file:
+      - ./backend/.env.production
+    networks:
+      - app_bridge
+      - data_internal
+    depends_on:
+      mongo-init:
+        condition: service_completed_successfully
+      redis:
+        condition: service_healthy
+      minio-init:
+        condition: service_completed_successfully
+      clamav:
+        condition: service_started
+    deploy:
+      resources:
+        limits:
+          memory: 768M
+
+  frontend:
+    image: ${GHCR_REGISTRY:-ghcr.io}/${GHCR_OWNER:-supportdesksibiri-byt}/sibiri-engimate-frontend:${IMAGE_TAG:-latest}
+    build:
+      context: ./frontend
+      args:
+        VITE_API_URL: ${VITE_API_URL:-https://api.engimate.sibiri.com/api/v1}
+        VITE_SITE_URL: ${VITE_SITE_URL:-https://engimate.sibiri.com}
+        VITE_RECAPTCHA_SITE_KEY: ${VITE_RECAPTCHA_SITE_KEY:-}
+    restart: unless-stopped
+    environment:
+      API_UPSTREAM: http://api:5000
+    ports:
+      - "127.0.0.1:8080:80"
+    networks:
+      - app_bridge
+    depends_on:
+      api:
+        condition: service_healthy
+    deploy:
+      resources:
+        limits:
+          memory: 256M

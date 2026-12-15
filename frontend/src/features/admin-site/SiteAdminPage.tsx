@@ -63,9 +63,13 @@ function newPlan(): SitePlan {
 
 /** Full CMS and SEO editor for the public landing page and subscription plans. */
 export default function SiteAdminPage() {
-  usePageMeta("Landing & SEO - EngiMate", "Manage landing page content, media, subscriptions, and SEO.", {
-    robots: "noindex, nofollow",
-  });
+  usePageMeta(
+    "Landing & SEO - EngiMate",
+    "Manage landing page content, media, subscriptions, and SEO.",
+    {
+      robots: "noindex, nofollow",
+    },
+  );
   const queryClient = useQueryClient();
   const [tab, setTab] = useState<EditorTab>("hero");
   const [edited, setEdited] = useState<SiteConfig | null>(null);
@@ -135,9 +139,7 @@ export default function SiteAdminPage() {
               }}
               className={cn(
                 "flex cursor-pointer items-center gap-2 rounded-xl px-3.5 py-2 text-sm font-semibold transition",
-                tab === t.id
-                  ? "bg-brand text-white shadow-sm"
-                  : "bg-bg2 text-mute hover:text-pri",
+                tab === t.id ? "bg-brand text-white shadow-sm" : "bg-bg2 text-mute hover:text-pri",
               )}
             >
               <Icon name={t.icon} size={16} />
@@ -181,7 +183,10 @@ export default function SiteAdminPage() {
         </p>
       )}
       {notice && (
-        <p role="status" className="rounded-xl border border-ok/30 bg-[#e7f7ee] p-3 text-sm font-medium text-ok dark:bg-[#143324]">
+        <p
+          role="status"
+          className="rounded-xl border border-ok/30 bg-[#e7f7ee] p-3 text-sm font-medium text-ok dark:bg-[#143324]"
+        >
           {notice}
         </p>
       )}
@@ -820,7 +825,9 @@ export default function SiteAdminPage() {
                     onChange={(e) =>
                       setDraft((d) => ({
                         ...d,
-                        faqs: d.faqs.map((item, i) => (i === idx ? { ...item, q: e.target.value } : item)),
+                        faqs: d.faqs.map((item, i) =>
+                          i === idx ? { ...item, q: e.target.value } : item,
+                        ),
                       }))
                     }
                   />
@@ -831,7 +838,9 @@ export default function SiteAdminPage() {
                     onChange={(e) =>
                       setDraft((d) => ({
                         ...d,
-                        faqs: d.faqs.map((item, i) => (i === idx ? { ...item, a: e.target.value } : item)),
+                        faqs: d.faqs.map((item, i) =>
+                          i === idx ? { ...item, a: e.target.value } : item,
+                        ),
                       }))
                     }
                   />
@@ -968,7 +977,10 @@ export default function SiteAdminPage() {
                 onChange={(e) =>
                   setDraft((d) => ({
                     ...d,
-                    seo: { ...d.seo, robots: e.target.value as "index, follow" | "noindex, nofollow" },
+                    seo: {
+                      ...d.seo,
+                      robots: e.target.value as "index, follow" | "noindex, nofollow",
+                    },
                   }))
                 }
               >

@@ -69,12 +69,17 @@ function Hero({ hero }: { hero: SiteConfig["hero"] }) {
             {hero.headlineLead} <span className="text-pri">{hero.headlineHighlight}</span>{" "}
             {hero.headlineMiddle} <span className="text-amb">{hero.headlineAmber}</span>
           </h1>
-          <p className="mb-7.5 max-w-[560px] text-[19px] leading-[1.6] text-mute">{hero.subtitle}</p>
+          <p className="mb-7.5 max-w-[560px] text-[19px] leading-[1.6] text-mute">
+            {hero.subtitle}
+          </p>
           <div className="flex flex-wrap gap-3.5">
             <Link to={hero.primaryCta.to} className={buttonStyles("primary", "lg")}>
               {hero.primaryCta.label} <Icon name="arrow" size={18} strokeWidth={2.2} />
             </Link>
-            <a href={hero.secondaryCta.to.replace(/^\/#/, "#")} className={buttonStyles("outline", "lg")}>
+            <a
+              href={hero.secondaryCta.to.replace(/^\/#/, "#")}
+              className={buttonStyles("outline", "lg")}
+            >
               {hero.secondaryCta.label}
             </a>
           </div>

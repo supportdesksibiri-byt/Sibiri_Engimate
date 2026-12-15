@@ -12,11 +12,11 @@ export function AccountForm() {
   const [showExtended, setShowExtended] = useState(() =>
     Boolean(
       user?.profile?.phone ||
-        user?.profile?.about ||
-        user?.profile?.skills?.length ||
-        user?.profile?.links?.github ||
-        user?.profile?.links?.linkedin ||
-        user?.profile?.links?.portfolio,
+      user?.profile?.about ||
+      user?.profile?.skills?.length ||
+      user?.profile?.links?.github ||
+      user?.profile?.links?.linkedin ||
+      user?.profile?.links?.portfolio,
     ),
   );
   const save = useMutation({ mutationFn: api.updateProfile, onSuccess: setUser });

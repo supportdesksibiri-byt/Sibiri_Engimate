@@ -155,7 +155,9 @@ export function ShowcaseMedia({ showcase }: { showcase: SiteConfig["showcase"] }
                         <span className="flex size-8 items-center justify-center rounded-lg bg-sun text-onamb">
                           <Icon name={chapter.icon} size={16} />
                         </span>
-                        <span className="font-display text-sm font-bold">{chapter.previewTitle}</span>
+                        <span className="font-display text-sm font-bold">
+                          {chapter.previewTitle}
+                        </span>
                       </div>
                       <span className="rounded-full bg-white/15 px-2.5 py-0.5 text-[11px] font-bold text-[#ffc94d]">
                         {chapter.badge}

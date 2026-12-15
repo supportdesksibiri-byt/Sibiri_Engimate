@@ -47,11 +47,7 @@ export default function UsersAdminPage() {
     setExporting(true);
     setExportError("");
     try {
-      const blob = await adminUsersApi.exportCsv(
-        search,
-        status,
-        role || undefined,
-      );
+      const blob = await adminUsersApi.exportCsv(search, status, role || undefined);
       const url = URL.createObjectURL(blob);
       const anchor = document.createElement("a");
       anchor.href = url;

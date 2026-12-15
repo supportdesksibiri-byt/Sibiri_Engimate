@@ -38,9 +38,7 @@ function academicDetails(user: AdminUser) {
     typeof user.branchId === "object" && user.branchId?.name
       ? user.branchId.name
       : (user.branchOther ?? "");
-  const semester = user.semester
-    ? `Sem ${user.semester}`
-    : (user.semesterOther ?? "");
+  const semester = user.semester ? `Sem ${user.semester}` : (user.semesterOther ?? "");
   const parts = [branch, semester].filter(Boolean);
   return parts.length ? parts.join(" · ") : "—";
 }

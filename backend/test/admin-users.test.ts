@@ -12,7 +12,16 @@ describe("admin user management", () => {
   it("is closed to everyone but the platform admin", async () => {
     expect((await request(app).get("/api/v1/admin/users")).status).toBe(401);
     for (const role of ["student", "teacher"] as const) {
-      for (const action of ["approve", "reject", "block", "unblock", "suspend", "unsuspend", "archive", "restore"]) {
+      for (const action of [
+        "approve",
+        "reject",
+        "block",
+        "unblock",
+        "suspend",
+        "unsuspend",
+        "archive",
+        "restore",
+      ]) {
         const res = await request(app)
           .post(`/api/v1/admin/users/${id}/${action}`)
           .set("authorization", bearer(role));

@@ -32,7 +32,10 @@ const SAMPLE_DOUBTS = [
   },
 ] as const;
 
-const SAMPLE_PYQS: Record<string, { subject: string; question: string; marks: number; years: string }[]> = {
+const SAMPLE_PYQS: Record<
+  string,
+  { subject: string; question: string; marks: number; years: string }[]
+> = {
   CSE: [
     {
       subject: "Programming for Problem Solving",
@@ -106,7 +109,11 @@ export function InteractiveDemo({ demo }: { demo: SiteConfig["demo"] }) {
 
         <div className="mx-auto mt-10 max-w-[960px] rounded-[28px] border border-line bg-card p-5 shadow-glow-lg sm:p-8">
           <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line pb-4">
-            <div role="tablist" aria-label="Interactive product demo" className="flex flex-wrap gap-2">
+            <div
+              role="tablist"
+              aria-label="Interactive product demo"
+              className="flex flex-wrap gap-2"
+            >
               {(
                 [
                   { id: "ai", label: "AI Doubt Solver", icon: "chat" },
@@ -302,7 +309,10 @@ export function InteractiveDemo({ demo }: { demo: SiteConfig["demo"] }) {
                 </div>
                 <div className="grid gap-3 md:grid-cols-2">
                   {SAMPLE_PYQS[branch]!.map((item) => (
-                    <div key={item.question} className="rounded-2xl border border-line bg-bg2/50 p-4">
+                    <div
+                      key={item.question}
+                      className="rounded-2xl border border-line bg-bg2/50 p-4"
+                    >
                       <div className="flex items-center justify-between gap-2 text-xs">
                         <span className="font-bold text-pri">{item.subject}</span>
                         <span className="rounded-full bg-amb px-2 py-0.5 font-bold text-onamb">

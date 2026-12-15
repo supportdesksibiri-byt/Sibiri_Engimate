@@ -66,6 +66,9 @@ export async function bootstrapEnvAdminOnStartup() {
     const admin = await ensureEnvAdminUser(config);
     if (admin) logger.info({ email: config.email }, "Environment admin account is available");
   } catch (error) {
-    logger.warn({ error, email: config.email }, "Could not provision platform admin from environment");
+    logger.warn(
+      { error, email: config.email },
+      "Could not provision platform admin from environment",
+    );
   }
 }

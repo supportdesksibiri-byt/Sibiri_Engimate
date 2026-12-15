@@ -30,4 +30,5 @@ HEALTHCHECK --interval=15s --timeout=3s --start-period=20s --retries=5 CMD wget 
 CMD ["node", "dist/server.js"]
 
 FROM runtime-base AS worker
+HEALTHCHECK --interval=30s --timeout=5s --start-period=20s --retries=3 CMD ps -o comm | grep -q node || exit 1
 CMD ["node", "dist/worker.js"]

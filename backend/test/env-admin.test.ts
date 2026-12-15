@@ -55,7 +55,10 @@ describe("env-backed platform admin authentication", () => {
       save: vi.fn(),
     };
     mocks.findUser.mockReturnValue({ select: () => Promise.resolve(null) });
-    mocks.createUser.mockImplementationOnce(async ({ passwordHash }) => ({ ...adminDoc, passwordHash }));
+    mocks.createUser.mockImplementationOnce(async ({ passwordHash }) => ({
+      ...adminDoc,
+      passwordHash,
+    }));
     mocks.createSession.mockResolvedValueOnce({ id: new Types.ObjectId().toString() });
 
     const result = await authService.login(
@@ -105,13 +108,18 @@ describe("env-backed platform admin authentication", () => {
     await bootstrapEnvAdminOnStartup();
 
     await expect(
-      authService.login({ email: admin.email, password: env.ADMIN_PASSWORD, captchaToken: "ok" }, {}),
+      authService.login(
+        { email: admin.email, password: env.ADMIN_PASSWORD, captchaToken: "ok" },
+        {},
+      ),
     ).rejects.toMatchObject({ code: "UNAUTHORIZED" });
     await expect(
       authService.login({ email: admin.email, password, captchaToken: "ok" }, {}),
     ).resolves.toMatchObject({ user: { role: "platformAdmin" } });
     expect(mocks.createUser).not.toHaveBeenCalled();
-    expect(mocks.createSession).toHaveBeenCalledWith(expect.objectContaining({ passwordVersion: 1 }));
+    expect(mocks.createSession).toHaveBeenCalledWith(
+      expect.objectContaining({ passwordVersion: 1 }),
+    );
   });
 
   it("rejects an incorrect password even when the email matches ADMIN_EMAIL", async () => {
