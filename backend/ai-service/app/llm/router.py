@@ -112,8 +112,10 @@ class LLMRouter:
 
     async def _ollama_stream(self, model: str, messages: list[dict[str, str]]) -> AsyncIterator[str]:
         payload = {"model": model, "messages": messages, "stream": True, **_no_thinking(model)}
-        async with httpx.AsyncClient(timeout=None) as c:
-            async with c.stream("POST", f"{self.s.ollama_url}/api/chat", json=payload) as r:
+        async with (
+            httpx.AsyncClient(timeout=None) as c,
+            c.stream("POST", f"{self.s.ollama_url}/api/chat", json=payload) as r,
+        ):
                 r.raise_for_status()
                 async for line in r.aiter_lines():
                     if not line:

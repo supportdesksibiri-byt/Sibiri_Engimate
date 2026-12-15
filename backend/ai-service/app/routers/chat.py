@@ -1,4 +1,5 @@
 import json
+import logging
 from collections.abc import AsyncIterator
 
 import httpx
@@ -14,6 +15,7 @@ from app.security import require_service_token
 router = APIRouter(prefix="/v1", tags=["chat"], dependencies=[Depends(require_service_token)])
 
 _llm = LLMRouter()
+_logger = logging.getLogger(__name__)
 
 SYSTEM = (
     "You are EngiMeet, a patient tutor for first-year B.Tech students in India. "
@@ -30,8 +32,9 @@ async def prepare(req: ChatRequest) -> tuple[list[dict[str, str]], list[Source]]
     try:
         vec = (await _llm.embed([req.question]))[0]
         sources = await retriever.search(vec, req.profile)
-    except Exception:
-        pass  # embeddings unavailable -> ungrounded answer
+    except (httpx.HTTPError, TimeoutError, ValueError, KeyError) as exc:
+        # embeddings unavailable -> ungrounded answer
+        _logger.debug("RAG context skipped: %s", exc)
     context = "\n".join(f"- {s.title}" for s in sources)
     messages = [
         {"role": "system", "content": SYSTEM.format(lang=req.profile.language) + (f"\nContext:\n{context}" if context else "")},

@@ -49,7 +49,7 @@ async def test_error_before_first_piece_is_503(monkeypatch):
 
 async def test_says_when_the_answer_is_cut_off(monkeypatch):
     r = await ask(monkeypatch, FakeLLM(["Half"], fails=True))
-    assert [list(x)[0] for x in lines(r)] == ["token", "error"]
+    assert [next(iter(x)) for x in lines(r)] == ["token", "error"]
 
 
 async def test_no_second_answer_after_a_broken_one(monkeypatch):
