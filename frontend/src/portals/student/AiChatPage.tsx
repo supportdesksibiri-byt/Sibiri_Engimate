@@ -1,82 +1,176 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { Link, useLocation } from "react-router-dom";
-import { Icon } from "@/components/brand/Icon";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { Icon, type IconName } from "@/components/brand/Icon";
 import { Logo } from "@/components/brand/Logo";
 import { ThemeToggle } from "@/components/brand/ThemeToggle";
-import { cn } from "@/components/ui";
+import { cn, IconTile } from "@/components/ui";
+import { Answer } from "@/features/ai/Answer";
+import { aiApi, type Language, type Message } from "@/features/ai/api";
 import { useAuth } from "@/features/auth/AuthProvider";
+import { usePageMeta } from "@/lib/usePageMeta";
 import { initials } from "./StudentLayout";
 
-type Msg = { me: boolean; text: string };
-
-const LANGS = ["EN", "বাং", "हि"] as const;
-const RECENT = [
-  "Kirchhoff's laws",
-  "Rolle's theorem example",
-  "Pointers vs arrays in C",
-  "Hardness of water numericals",
+const LANGS: { code: Language; label: string }[] = [
+  { code: "en", label: "EN" },
+  { code: "bn", label: "বাং" },
+  { code: "hi", label: "हि" },
+];
+/** Starter questions on the welcome screen. */
+const SUGGESTIONS: { subject: string; icon: IconName; question: string }[] = [
+  { subject: "Electrical", icon: "flask", question: "Explain Kirchhoff's laws simply" },
+  { subject: "Mathematics", icon: "chart", question: "Rolle's theorem with an example" },
+  { subject: "Programming", icon: "nodes", question: "Pointers vs arrays in C" },
+  { subject: "Physics", icon: "rocket", question: "What is Newton's second law?" },
 ];
 
-/** Canned replies for the preview. Replace `reply()` with a streamed call to /api/v1/ai/chat when the AI module ships. */
-const SUGGESTIONS: Record<string, { q: string; a: string }> = {
-  numerical: {
-    q: "Give me a solved numerical",
-    a: "Find I1 in a two-loop circuit: 10 V source, R1 = 2 Ω, R2 = 3 Ω, R3 = 6 Ω.\n\nStep 1: KVL on loop 1: 10 = 2·I1 + 6·(I1 − I2)\nStep 2: KVL on loop 2: 0 = 3·I2 + 6·(I2 − I1)\nStep 3: From step 2, I1 = 1.5·I2\nStep 4: Substitute: 10 = 8·(1.5·I2) − 6·I2 = 6·I2 → I2 ≈ 1.67 A, I1 = 2.5 A",
-  },
-  quiz: {
-    q: "Quiz me on this",
-    a: "Q1. KCL is based on conservation of what?\n(a) Energy  (b) Charge  (c) Momentum  (d) Power\n\nReply with your answer and I’ll explain.",
-  },
-  mindmap: {
-    q: "Make a mind map",
-    a: "Done! Your mind map “Kirchhoff’s laws” is saved in Notes › Mind maps, with branches for KCL, KVL, sign conventions and solved examples.",
-  },
-};
+function Avatar({ mine, name }: { mine: boolean; name?: string }) {
+  if (!mine) return <IconTile name="chat" tone="brand" size={36} />;
+  return (
+    <span className="flex size-9 shrink-0 items-center justify-center rounded-[30%] bg-sun font-display text-[13px] font-bold text-onamb">
+      {initials(name)}
+    </span>
+  );
+}
 
-const FIRST: Msg[] = [
-  { me: true, text: "Can you explain Kirchhoff’s laws simply? I have the CA test next week." },
-  {
-    me: false,
-    text: "Sure! Think of a circuit like water pipes.\n\nKCL (current law): at any junction, current going in = current coming out. Charge doesn’t pile up.\n\nKVL (voltage law): around any closed loop, the voltage rises and drops add up to zero. Energy is conserved.\n\nExam tip: this came in your PYQs in 2019, 2021 and 2022 as a 5-mark numerical. Want a solved example?",
-  },
-];
+function Bubble({ message, name }: { message: Message; name?: string }) {
+  const mine = message.role === "user";
+  return (
+    <div className={cn("flex animate-rise gap-3", mine && "flex-row-reverse")}>
+      <Avatar mine={mine} name={name} />
+      <div
+        className={cn(
+          "max-w-[660px] min-w-0 px-[18px] py-3.5 text-[15px] leading-[1.65] break-words",
+          mine
+            ? "rounded-[20px] rounded-tr-md bg-brand whitespace-pre-wrap text-white shadow-glow"
+            : "rounded-[20px] rounded-tl-md border border-line bg-card text-ink",
+        )}
+      >
+        {mine ? message.content : <Answer text={message.content} />}
+      </div>
+    </div>
+  );
+}
 
+/** Three dots that show the AI is working. */
+function Dots() {
+  return (
+    <span aria-hidden="true" className="flex gap-1">
+      {[0, 200, 400].map((delay) => (
+        <span
+          key={delay}
+          className="size-2 animate-blink rounded-full bg-pri"
+          style={{ animationDelay: `${delay}ms` }}
+        />
+      ))}
+    </span>
+  );
+}
+
+/** AI doubt solver (F-34). */
 export default function AiChatPage() {
+  usePageMeta("AI doubt solver - EngiMate", "Ask your study questions.");
   const { user } = useAuth();
+  const queryClient = useQueryClient();
   const prefill = (useLocation().state as { prompt?: string } | null)?.prompt ?? "";
-  const [lang, setLang] = useState<(typeof LANGS)[number]>("EN");
-  const [msgs, setMsgs] = useState<Msg[]>(prefill ? [] : FIRST);
+  const [language, setLanguage] = useState<Language>(user?.language ?? "en");
+  const [chatId, setChatId] = useState<string>();
+  const [messages, setMessages] = useState<Message[]>([]);
   const [draft, setDraft] = useState(prefill);
+  /** the answer so far, while it is still being written */
+  const [partial, setPartial] = useState("");
+  const scroller = useRef<HTMLDivElement>(null);
   const end = useRef<HTMLDivElement>(null);
+  /** false once the student scrolls up to read, so new words do not pull them back down */
+  const following = useRef(true);
+
+  const usage = useQuery({ queryKey: ["ai", "usage"], queryFn: aiApi.usage });
+  const chats = useQuery({ queryKey: ["ai", "chats"], queryFn: aiApi.chats });
+  const refresh = () => queryClient.invalidateQueries({ queryKey: ["ai"] });
+
+  const ask = useMutation({
+    mutationFn: (input: Parameters<typeof aiApi.ask>[0]) => {
+      setPartial("");
+      return aiApi.ask(input, (token) => setPartial((text) => text + token));
+    },
+    onSuccess: ({ conversationId, answer }, { question }) => {
+      setChatId(conversationId);
+      setMessages((m) => [
+        ...m,
+        { role: "user", content: question },
+        { role: "assistant", content: answer },
+      ]);
+      return refresh();
+    },
+    // put the question back so it is not lost
+    onError: (_error, { question }) => setDraft(question),
+  });
+  const open = useMutation({
+    mutationFn: aiApi.chat,
+    onSuccess: (chat) => {
+      following.current = true;
+      setChatId(chat._id);
+      setMessages(chat.messages);
+      ask.reset();
+    },
+  });
+  const remove = useMutation({
+    mutationFn: aiApi.remove,
+    onSuccess: (_data, id) => {
+      if (id === chatId) startNew();
+      return refresh();
+    },
+  });
+  // switching chats while an answer is on the way would put it in the wrong one
+  const busy = ask.isPending || open.isPending;
+
+  function startNew() {
+    setChatId(undefined);
+    setMessages([]);
+    ask.reset();
+  }
+
+  function send(text: string) {
+    const question = text.trim();
+    if (question.length < 2 || busy) return;
+    following.current = true;
+    setDraft("");
+    ask.mutate({ question, language, ...(chatId && { conversationId: chatId }) });
+  }
+  const submit = (e: FormEvent) => {
+    e.preventDefault();
+    send(draft);
+  };
 
   useEffect(() => {
-    end.current?.scrollIntoView({ behavior: "smooth", block: "end" });
-  }, [msgs]);
+    if (following.current) end.current?.scrollIntoView({ behavior: "smooth", block: "end" });
+  }, [messages, ask.isPending]);
 
-  const add = (q: string, a: string) => {
-    setMsgs((m) => [...m, { me: true, text: q }, { me: false, text: a }]);
-    setDraft("");
-  };
-  const send = (e: FormEvent) => {
-    e.preventDefault();
-    const q = draft.trim();
-    if (q)
-      add(
-        q,
-        "Good question. Here is a step-by-step answer based on your syllabus notes. (Preview: the real local AI will write this answer once the AI service is connected.)",
-      );
-  };
+  useEffect(() => {
+    const box = scroller.current;
+    if (box && following.current) box.scrollTop = box.scrollHeight;
+  }, [partial]);
 
+  const home = user?.role === "platformAdmin" ? "/admin" : "/student";
   return (
-    <div className="flex h-screen flex-col bg-bg text-ink">
+    <div className="flex h-dvh flex-col bg-bg text-ink">
       <header className="flex flex-wrap items-center gap-x-4 gap-y-2 border-b border-line bg-card px-4 py-3 sm:px-6">
-        <Logo to="/student" size="sm" />
-        <span className="text-line">/</span>
-        <span className="font-display text-[17px] font-semibold">AI doubt solver</span>
-        <span className="inline-flex items-center gap-[7px] rounded-full border border-line bg-bg2 px-[11px] py-1.5 text-[13px] font-semibold text-ok">
-          <span className="size-2 rounded-full bg-ok" />
-          Preview · demo answers
+        {/* phones have a back button below instead */}
+        <span className="max-sm:hidden">
+          <Logo to={home} size="sm" />
         </span>
+        <span aria-hidden="true" className="hidden h-8 w-px bg-line sm:block" />
+        <div className="flex items-center gap-2.5">
+          <IconTile name="chat" tone="brand" size={36} className="max-sm:hidden" />
+          <h1 className="font-display text-[17px] leading-tight font-bold">AI doubt solver</h1>
+        </div>
+        {usage.data && (
+          <span className="rounded-full bg-soft px-3 py-1.5 text-[13px] font-semibold text-pri">
+            {usage.data.remaining}
+            <span className="max-sm:hidden"> of {usage.data.limit} questions</span> left
+            <span className="max-sm:hidden"> today</span>
+          </span>
+        )}
         <div className="ml-auto flex items-center gap-2.5">
           <div
             role="group"
@@ -85,16 +179,16 @@ export default function AiChatPage() {
           >
             {LANGS.map((l) => (
               <button
-                key={l}
+                key={l.code}
                 type="button"
-                onClick={() => setLang(l)}
-                aria-pressed={lang === l}
+                onClick={() => setLanguage(l.code)}
+                aria-pressed={language === l.code}
                 className={cn(
                   "cursor-pointer rounded-[9px] px-3 py-[7px] text-[13px] font-semibold",
-                  lang === l ? "bg-btn text-white" : "text-mute",
+                  language === l.code ? "bg-brand text-white" : "text-mute hover:text-pri",
                 )}
               >
-                {l}
+                {l.label}
               </button>
             ))}
           </div>
@@ -102,150 +196,182 @@ export default function AiChatPage() {
         </div>
       </header>
 
+      {/* on phones the list of past chats becomes a dropdown */}
+      <div className="flex gap-2 border-b border-line bg-card px-4 py-2 md:hidden">
+        <Link
+          to={home}
+          aria-label="Back to dashboard"
+          className="rounded-lg border border-line px-3 py-2 text-sm font-semibold text-pri no-underline"
+        >
+          ←
+        </Link>
+        <select
+          aria-label="Past chats"
+          value={chatId ?? ""}
+          disabled={busy}
+          onChange={(e) => (e.target.value ? open.mutate(e.target.value) : startNew())}
+          className="min-w-0 flex-1 rounded-lg border border-line bg-bg2 px-2 text-sm text-ink"
+        >
+          <option value="">New question</option>
+          {chats.data?.map((c) => (
+            <option key={c._id} value={c._id}>
+              {c.title}
+            </option>
+          ))}
+        </select>
+      </div>
+
       <div className="flex min-h-0 flex-1">
-        <aside className="hidden w-[280px] shrink-0 border-r border-line bg-card p-[18px] md:block">
+        <aside className="hidden w-[280px] shrink-0 flex-col border-r border-line bg-card p-[18px] md:flex">
           <button
             type="button"
-            onClick={() => setMsgs([])}
-            className="flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-btn p-3 text-sm font-bold text-white"
+            onClick={startNew}
+            disabled={busy}
+            className="flex w-full cursor-pointer items-center justify-center gap-2 rounded-2xl bg-brand p-3.5 text-sm font-bold text-white shadow-glow transition hover:-translate-y-0.5 disabled:opacity-60 disabled:hover:translate-y-0"
           >
             <Icon name="plus" size={16} strokeWidth={2.4} /> New question
           </button>
-          <div className="mt-5.5 mb-2.5 px-1 text-xs font-bold tracking-wider text-mute uppercase">
-            Recent
-          </div>
-          <ul className="flex flex-col gap-1 text-sm">
-            {RECENT.map((r, i) => (
+          <h2 className="mt-5.5 mb-2.5 px-1 text-xs font-bold tracking-wider text-mute uppercase">
+            Past chats
+          </h2>
+          {chats.data?.length === 0 && <p className="px-1 text-sm text-mute">None yet.</p>}
+          <ul className="flex min-h-0 flex-1 flex-col gap-1 overflow-y-auto text-sm">
+            {chats.data?.map((c) => (
               <li
-                key={r}
+                key={c._id}
                 className={cn(
-                  "rounded-[10px] px-3 py-2.5",
-                  i === 0 ? "bg-soft font-semibold text-pri" : "text-mute",
+                  "flex items-center rounded-[10px]",
+                  c._id === chatId ? "bg-soft font-semibold text-pri" : "text-mute hover:bg-soft",
                 )}
               >
-                {r}
+                <button
+                  type="button"
+                  disabled={busy}
+                  onClick={() => open.mutate(c._id)}
+                  className="flex min-w-0 flex-1 cursor-pointer items-center gap-2.5 px-3 py-2.5 text-left"
+                >
+                  <Icon name="chat" size={16} className="shrink-0" />
+                  <span className="truncate">{c.title}</span>
+                </button>
+                <button
+                  type="button"
+                  aria-label={`Delete chat "${c.title}"`}
+                  disabled={busy}
+                  onClick={() => {
+                    if (window.confirm("Delete this chat?")) remove.mutate(c._id);
+                  }}
+                  className="cursor-pointer px-2.5 py-2 text-lg leading-none text-mute hover:text-warn"
+                >
+                  ×
+                </button>
               </li>
             ))}
           </ul>
           <Link
-            to="/student"
-            className="mt-6 block text-sm font-semibold text-pri no-underline hover:underline"
+            to={home}
+            className="mt-4 block text-sm font-semibold text-pri no-underline hover:underline"
           >
             ← Back to dashboard
           </Link>
         </aside>
 
         <main className="flex min-w-0 flex-1 flex-col">
-          <div className="flex-1 overflow-y-auto">
-            <div className="mx-auto flex w-full max-w-[860px] flex-col gap-4.5 p-4 sm:p-7">
-              <div className="flex flex-wrap gap-2 text-[13px]">
-                {["Basic Electrical Engg.", "Unit 1 · DC circuits", "MAKAUT · Sem 1"].map((t) => (
-                  <span key={t} className="rounded-lg border border-line bg-bg2 px-[11px] py-1.5">
-                    {t}
-                  </span>
-                ))}
-              </div>
-              {msgs.length === 0 && (
-                <p className="py-10 text-center text-mute">
-                  Ask about any topic in your syllabus, or pick a suggestion below.
-                </p>
-              )}
-              {msgs.map((m, i) => (
-                <div
-                  key={i}
-                  className={cn("flex animate-rise gap-3", m.me ? "flex-row-reverse" : "flex-row")}
-                >
-                  <span
-                    className={cn(
-                      "flex size-9 shrink-0 items-center justify-center rounded-full font-display text-[13px] font-bold",
-                      m.me ? "bg-amb text-onamb" : "bg-soft text-pri",
-                    )}
-                  >
-                    {m.me ? initials(user?.name) : "AI"}
-                  </span>
-                  <div
-                    className={cn(
-                      "max-w-[640px] rounded-[18px] border border-line px-[18px] py-3.5 text-[15px] leading-[1.6] whitespace-pre-line",
-                      m.me ? "bg-btn text-white" : "bg-card text-ink",
-                    )}
-                  >
-                    {m.text}
+          <div
+            ref={scroller}
+            // only the student's own wheel or finger changes this, not our scrolling
+            onWheel={(e) => e.deltaY < 0 && (following.current = false)}
+            onTouchMove={() => (following.current = false)}
+            onScroll={(e) => {
+              const box = e.currentTarget;
+              if (box.scrollHeight - box.scrollTop - box.clientHeight < 40)
+                following.current = true;
+            }}
+            className="flex-1 overflow-y-auto"
+          >
+            <div
+              aria-live="polite"
+              aria-busy={ask.isPending}
+              className="mx-auto flex w-full max-w-[860px] flex-col gap-4.5 p-4 sm:p-7"
+            >
+              {messages.length === 0 && !ask.isPending && (
+                <div className="animate-rise py-4 text-center sm:py-8">
+                  <IconTile name="chat" tone="brand" size={76} className="mx-auto animate-floaty" />
+                  <p className="mt-5 font-display text-2xl font-extrabold tracking-tight sm:text-3xl">
+                    Hi {user?.name.split(" ")[0] ?? "there"},{" "}
+                    <span className="text-pri">what is your doubt?</span>
+                  </p>
+                  <p className="mt-2 text-mute">Ask about anything you are studying.</p>
+                  <div className="mx-auto mt-6 grid max-w-[640px] grid-cols-1 gap-3 text-left sm:grid-cols-2">
+                    {SUGGESTIONS.map((s, i) => (
+                      <button
+                        key={s.question}
+                        type="button"
+                        onClick={() => send(s.question)}
+                        className="group flex cursor-pointer items-center gap-3 rounded-[20px] border border-line bg-card p-4 text-left transition hover:-translate-y-0.5 hover:border-pri hover:shadow-[0_14px_32px_var(--glow)]"
+                      >
+                        <IconTile name={s.icon} tone={i % 2 ? "amber" : "soft"} size={42} />
+                        <span className="min-w-0">
+                          <span className="block text-xs font-bold tracking-wide text-mute uppercase">
+                            {s.subject}
+                          </span>
+                          <span className="block text-sm font-semibold text-ink">{s.question}</span>
+                        </span>
+                      </button>
+                    ))}
                   </div>
                 </div>
+              )}
+              {messages.map((m, i) => (
+                <Bubble key={i} message={m} name={user?.name} />
               ))}
-              {msgs.length > 1 && !msgs[msgs.length - 1]!.me && (
-                <div className="ml-12 flex flex-wrap items-center gap-2 text-[13px]">
-                  <span className="font-semibold text-mute">Sources:</span>
-                  {["BEE notes · Unit 1.3", "PYQ 2022 Q4(b)", "Video · NPTEL lecture 3"].map(
-                    (s) => (
-                      <span
-                        key={s}
-                        className="rounded-lg bg-soft px-2.5 py-1.5 font-semibold text-pri"
-                      >
-                        {s}
-                      </span>
-                    ),
-                  )}
-                  <span className="ml-auto text-mute">Sample sources (preview)</span>
-                </div>
+              {ask.isPending && (
+                <>
+                  <Bubble
+                    message={{ role: "user", content: ask.variables.question }}
+                    name={user?.name}
+                  />
+                  {partial && <Bubble message={{ role: "assistant", content: partial }} />}
+                  <p role="status" className="ml-12 flex items-center gap-2.5 text-sm text-mute">
+                    <Dots />
+                    {partial ? "Still writing…" : "Thinking… the first words can take a while."}
+                  </p>
+                </>
+              )}
+              {(ask.isError || open.isError || remove.isError) && (
+                <p role="alert" className="rounded-xl bg-warnbg p-3 text-sm font-medium text-warn">
+                  {(ask.error ?? open.error ?? remove.error)?.message}
+                </p>
               )}
               <div ref={end} />
             </div>
           </div>
 
-          <form onSubmit={send} className="border-t border-line bg-card px-4 py-4 sm:px-7">
+          <form onSubmit={submit} className="px-4 pt-2 pb-4 sm:px-7">
             <div className="mx-auto max-w-[860px]">
-              <div className="mb-3 flex flex-wrap gap-2">
-                {Object.entries(SUGGESTIONS).map(([k, s]) => (
-                  <button
-                    key={k}
-                    type="button"
-                    onClick={() => add(s.q, s.a)}
-                    className="cursor-pointer rounded-[10px] border border-line bg-bg2 px-3 py-2 text-[13px] font-semibold text-ink"
-                  >
-                    {s.q}
-                  </button>
-                ))}
-              </div>
-              <div className="flex items-center gap-2.5 rounded-2xl border border-line bg-bg2 py-2 pr-2 pl-4">
+              <div className="flex items-center gap-2.5 rounded-[22px] border border-line bg-card py-2 pr-2 pl-5 shadow-glow transition focus-within:border-pri focus-within:ring-4 focus-within:ring-pri/15">
                 <label className="flex flex-1">
                   <span className="sr-only">Your question</span>
                   <input
                     type="text"
+                    maxLength={2000}
                     value={draft}
                     onChange={(e) => setDraft(e.target.value)}
-                    placeholder="Ask about any topic in your syllabus..."
-                    className="flex-1 border-0 bg-transparent py-2.5 text-[15px] text-ink outline-none placeholder:text-mute"
+                    placeholder="Type your question..."
+                    className="w-full min-w-0 flex-1 border-0 bg-transparent py-2.5 text-[15px] text-ink outline-none placeholder:text-mute focus-visible:outline-none"
                   />
                 </label>
                 <button
-                  type="button"
-                  aria-label="Speak your question (coming soon)"
-                  disabled
-                  className="flex size-11 cursor-not-allowed items-center justify-center rounded-xl border border-line bg-card text-pri opacity-60"
-                >
-                  <Icon name="mic" size={18} strokeWidth={2} />
-                </button>
-                <button
-                  type="button"
-                  aria-label="Attach a photo of the question (coming soon)"
-                  disabled
-                  className="flex size-11 cursor-not-allowed items-center justify-center rounded-xl border border-line bg-card text-pri opacity-60"
-                >
-                  <Icon name="camera" size={18} strokeWidth={2} />
-                </button>
-                <button
                   type="submit"
                   aria-label="Send question"
-                  className="flex size-11 cursor-pointer items-center justify-center rounded-xl bg-btn text-white"
+                  disabled={busy || draft.trim().length < 2}
+                  className="flex size-12 shrink-0 cursor-pointer items-center justify-center rounded-2xl bg-brand text-white transition hover:scale-105 disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:scale-100"
                 >
                   <Icon name="arrow" size={18} strokeWidth={2.2} />
                 </button>
               </div>
-              <div className="mt-2 text-xs text-mute">
-                Runs on your own computer. Cloud AI is used only if the local model is busy, and
-                never for voice.
-              </div>
+              <p className="mt-2 text-center text-xs text-mute">
+                AI answers can be wrong. Check important facts with your notes or teacher.
+              </p>
             </div>
           </form>
         </main>

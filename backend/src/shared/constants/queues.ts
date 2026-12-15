@@ -11,7 +11,7 @@ export const QUEUES = {
 export type QueueKey = keyof typeof QUEUES;
 
 export type EmailJob =
-  | { type: "otp"; to: string; name: string; code: string; purpose: "verify" | "reset" }
+  | { type: "otp"; to: string; name: string; code: string; purpose: "verify" | "reset"; admin?: boolean }
   | { type: "password-changed"; to: string; name: string };
 
 export type FileJob = { fileId: string };

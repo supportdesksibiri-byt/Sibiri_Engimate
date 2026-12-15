@@ -8,19 +8,23 @@ import { PageHero } from "./PageHero";
 const SECTIONS = [
   {
     title: "What we collect",
-    text: "When you register: your name, email address and password (stored only as a one-way hash). During setup: your university, college, branch and semester. When you contact us: your name, email and message.",
+    text: "When you register, we collect your name and email address. If you choose a password, we store it as a one-way hash. During setup we collect your university, college, branch and semester. When you contact us, we collect your name, email and message.",
   },
   {
     title: "Why we use it",
-    text: "To create and protect your account, show content for your syllabus, send verification and reminder emails, and answer your messages. We ask for your consent when you sign up.",
+    text: "We use your data to create and protect your account, show content for your syllabus, send verification, password reset and reminder emails, and answer your messages. We ask for your consent when you sign up.",
   },
   {
     title: "Cookies and device storage",
-    text: "We set one secure, httpOnly cookie to keep you signed in. Your browser also stores your light or dark theme and language choice.",
+    text: "We use a session cookie to keep you signed in and temporary cookies to complete Google sign-in. Your browser also stores your light or dark theme and language choice.",
   },
   {
     title: "Google reCAPTCHA",
     text: "The sign-up and log-in pages use Google reCAPTCHA to block bots. Google receives information about your browser and device on those pages, may set its own cookies, and handles it under Google's Privacy Policy and Terms of Service.",
+  },
+  {
+    title: "Continue with Google",
+    text: "If you choose to sign in with Google, we use the name, verified email address and account identifier Google shares to create or connect your EngiMate account.",
   },
   {
     title: "Voice and notes",

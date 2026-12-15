@@ -8,6 +8,8 @@ const OtpSchema = new Schema(
     codeHash: { type: String, required: true },
     attempts: { type: Number, default: 0 },
     expiresAt: { type: Date, required: true },
+    sentAt: Date,
+    passwordVersion: Number,
   },
   { timestamps: true },
 );

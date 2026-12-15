@@ -3,3 +3,8 @@ export * from "./Button";
 export * from "./Input";
 export * from "./Card";
 export * from "./Select";
+export * from "./Textarea";
+export * from "./IconTile";
+export * from "./ProgressRing";
+export * from "./Fixes";
+export * from "./PageHeader";

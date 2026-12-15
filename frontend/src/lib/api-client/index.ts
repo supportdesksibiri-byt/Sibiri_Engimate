@@ -1,7 +1,11 @@
 import type {
   ApiError,
+  ChangePasswordInput,
+  ProfileInput,
   ForgotInput,
+  GoogleRegisterInput,
   LoginInput,
+  OnboardingInput,
   PublicUser,
   RegisterInput,
   ResetPasswordInput,
@@ -79,16 +83,27 @@ export function createApiClient({ baseUrl = "/api/v1", onSession }: ClientOption
     return refreshing;
   };
 
-  async function request<T>(
+  /** Sends the request, signing in again once if the access token has expired. */
+  async function send(
     path: string,
-    init: RequestInit & { json?: unknown } = {},
+    init: RequestInit & { json?: unknown },
     retry = true,
-  ): Promise<T> {
+  ): Promise<Response> {
     const res = await raw(path, init);
     if (res.status === 401 && retry && !path.startsWith("/auth/")) {
-      if (await refresh()) return request<T>(path, init, false);
+      if (await refresh()) return send(path, init, false);
     }
-    return parse<T>(res);
+    return res;
+  }
+
+  const request = async <T>(path: string, init: RequestInit & { json?: unknown } = {}) =>
+    parse<T>(await send(path, init));
+
+  /** For replies that are read bit by bit. Errors are thrown the same way as in request(). */
+  async function stream(path: string, init: RequestInit & { json?: unknown } = {}) {
+    const res = await send(path, init);
+    if (!res.ok) await parse(res);
+    return res;
   }
 
   const post = <T>(path: string, json?: unknown) => request<T>(path, { method: "POST", json });
@@ -98,7 +113,16 @@ export function createApiClient({ baseUrl = "/api/v1", onSession }: ClientOption
     setAccessToken: (t: string | null) => (accessToken = t),
     refresh,
     request,
+    stream,
     auth: {
+      googleStart: () => post<{ url: string }>("/auth/google/start", { consent: true }),
+      googleStatus: () => request<{ enabled: boolean }>("/auth/google/status"),
+      googleProfile: () => request<{ email: string; name: string }>("/auth/google/profile"),
+      googleRegister: async (input: GoogleRegisterInput) => {
+        const result = adopt(await post<AuthResult>("/auth/google/register", input));
+        onSession?.(result);
+        return result;
+      },
       register: (i: RegisterInput) => post<{ email: string }>("/auth/register", i),
       verify: async (i: VerifyOtpInput) => {
         const result = await post<VerificationResult>("/auth/verify", i);
@@ -111,9 +135,28 @@ export function createApiClient({ baseUrl = "/api/v1", onSession }: ClientOption
       },
       forgot: (i: ForgotInput) => post<{ message: string }>("/auth/forgot", i),
       verifyReset: (i: VerifyResetInput) => post<{ resetToken: string }>("/auth/verify-reset", i),
-      reset: (i: ResetPasswordInput) => post<{ message: string }>("/auth/reset", i),
+      reset: async (i: ResetPasswordInput) => {
+        const result = await post<{ message: string }>("/auth/reset", i);
+        accessToken = null;
+        onSession?.(null);
+        return result;
+      },
     },
     me: () => request<PublicUser>("/me"),
+    updateProfile: (input: ProfileInput) =>
+      request<PublicUser>("/me/profile", { method: "PATCH", json: input }),
+    /** The server ends every session and starts a new one for this device. */
+    changePassword: async (input: ChangePasswordInput) => {
+      const session = adopt(await post<AuthResult>("/me/password", input));
+      onSession?.(session);
+      return session;
+    },
+    updateOnboarding: (input: OnboardingInput) =>
+      request<PublicUser>("/me/onboarding", { method: "PATCH", json: input }),
+    academics: {
+      universities: () => request<{ _id: string; name: string }[]>("/universities"),
+      branches: () => request<{ _id: string; name: string }[]>("/branches"),
+    },
     contact: (i: ContactInput) => post<{ received: boolean }>("/contact", i),
   };
 }

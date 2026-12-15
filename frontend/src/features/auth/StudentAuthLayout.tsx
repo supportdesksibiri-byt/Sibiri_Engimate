@@ -1,75 +1,159 @@
 import type { ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router-dom";
-import portrait from "@/assets/civil-engineer-on-site.jpg";
-import { Icon } from "@/components/brand/Icon";
+import labStudent from "@/assets/engineering-student-lab.jpg";
+import { Icon, type IconName } from "@/components/brand/Icon";
 import { Logo } from "@/components/brand/Logo";
 import { ThemeToggle } from "@/components/brand/ThemeToggle";
+import { cn, IconTile } from "@/components/ui";
+
+const CHIPS = [
+  { icon: "chat", key: "chipDoubts" },
+  { icon: "exam", key: "chipExams" },
+  { icon: "cal", key: "chipPlanner" },
+] as const;
 
 export function StudentAuthLayout({
   title,
   subtitle,
+  badge,
+  icon = "rocket",
+  wide = false,
   children,
   footer,
 }: {
   title: string;
   subtitle: string;
+  badge?: string;
+  icon?: IconName;
+  wide?: boolean;
   children: ReactNode;
   footer: ReactNode;
 }) {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
 
   return (
-    <div className="bg-card">
-      <div className="mx-auto grid min-h-dvh max-w-[1600px] grid-rows-[auto_auto_1fr] lg:grid-cols-2 lg:grid-rows-[auto_1fr] lg:gap-x-5 lg:p-5">
-        <header className="flex items-center justify-between gap-4 px-5 py-3.5 sm:px-7 lg:col-start-2 lg:row-start-1 lg:min-h-11 lg:justify-end lg:px-4 lg:py-0">
+    <div className="min-h-dvh bg-bg bg-[radial-gradient(60rem_36rem_at_85%_0%,var(--glow),transparent)] text-ink">
+      <div className="mx-auto grid min-h-dvh max-w-[1520px] grid-rows-[auto_auto_1fr] gap-y-4 px-4 py-4 sm:px-6 lg:grid-cols-[minmax(0,0.96fr)_minmax(0,1.04fr)] lg:grid-rows-[auto_1fr] lg:gap-x-8 lg:gap-y-0 lg:p-6">
+        <header className="flex items-center justify-between gap-3 lg:col-start-2 lg:row-start-1 lg:px-2">
           <Logo size="sm" className="lg:hidden" />
           <Link
             to="/"
-            className="hidden items-center gap-2 rounded-md px-2 py-1.5 text-sm font-medium text-mute no-underline hover:text-pri lg:inline-flex"
+            className="hidden items-center gap-2 rounded-xl border border-line bg-card/85 px-3 py-1.5 text-sm font-medium text-mute no-underline transition hover:border-pri/40 hover:text-pri lg:inline-flex"
           >
-            <Icon name="arrow" size={17} className="rotate-180" />
+            <Icon name="arrow" size={16} className="rotate-180" />
             {t("auth.backHome")}
           </Link>
-          <ThemeToggle />
+          <div className="flex items-center gap-2.5">
+            <div
+              role="group"
+              aria-label="Language"
+              className="flex items-center rounded-xl border border-line bg-card p-0.5 text-xs font-semibold"
+            >
+              {(
+                [
+                  { code: "en", label: "EN" },
+                  { code: "bn", label: "বাং" },
+                  { code: "hi", label: "हिं" },
+                ] as const
+              ).map((lang) => (
+                <button
+                  key={lang.code}
+                  type="button"
+                  aria-pressed={i18n.language === lang.code}
+                  onClick={() => {
+                    localStorage.setItem("em_lang", lang.code);
+                    void i18n.changeLanguage(lang.code);
+                  }}
+                  className={cn(
+                    "cursor-pointer rounded-lg px-2 py-1 transition",
+                    i18n.language === lang.code
+                      ? "bg-soft text-pri"
+                      : "text-mute hover:text-ink",
+                  )}
+                >
+                  {lang.label}
+                </button>
+              ))}
+            </div>
+            <ThemeToggle />
+          </div>
         </header>
 
-        <aside className="relative isolate mx-4 flex min-h-44 items-end overflow-hidden rounded-[20px] bg-[#160a19] text-white sm:mx-6 sm:min-h-56 lg:sticky lg:top-5 lg:col-start-1 lg:row-span-2 lg:row-start-1 lg:mx-0 lg:h-[calc(100dvh-2.5rem)] lg:min-h-[32rem] lg:self-start lg:rounded-[28px]">
+        <aside className="relative isolate flex min-h-48 items-end overflow-hidden rounded-[24px] border border-white/10 bg-[#1b092e] text-white shadow-glow-lg sm:min-h-60 lg:sticky lg:top-6 lg:col-start-1 lg:row-span-2 lg:row-start-1 lg:h-[calc(100dvh-3rem)] lg:min-h-[34rem] lg:self-start lg:rounded-[30px]">
           <img
-            src={portrait}
+            src={labStudent}
             alt=""
             width={1086}
             height={1448}
             fetchPriority="high"
-            className="absolute inset-0 -z-20 size-full object-cover object-[center_5%] lg:object-[56%_18%]"
+            className="absolute inset-0 -z-20 size-full object-cover object-[center_20%] lg:object-[50%_20%]"
           />
-          <div className="absolute inset-0 -z-10 bg-[linear-gradient(90deg,#160a19f5,#160a199c_44%,transparent_85%)] lg:bg-[linear-gradient(0deg,#160a19,#160a19a6_24%,transparent_57%,#160a1999)]" />
-          <Logo size="sm" onDark className="absolute top-8 left-8 hidden lg:flex xl:left-11" />
-          <div className="px-5 pt-12 pb-5 sm:px-8 sm:pb-7 lg:px-8 lg:pb-9 xl:px-11 xl:pb-11">
+          <div className="absolute inset-0 -z-10 bg-[linear-gradient(95deg,#1b092ef2_8%,#1b092eba_48%,#4a148c44_100%)] lg:bg-[linear-gradient(180deg,#1b092e99_0%,#1b092e2e_36%,#1b092ee6_76%,#1b092ef7_100%)]" />
+
+          <div className="absolute inset-x-7 top-7 hidden items-center justify-between gap-3 lg:flex xl:inset-x-10">
+            <Logo size="sm" onDark />
+            <span className="rounded-full border border-white/20 bg-white/10 px-3 py-1 text-xs font-semibold text-[#ffc94d] backdrop-blur-md">
+              30+ B.Tech Branches
+            </span>
+          </div>
+
+          <div className="w-full px-5 pt-10 pb-5 sm:px-8 sm:pb-7 lg:px-8 lg:pb-9 xl:px-10 xl:pb-10">
             <span
               aria-hidden="true"
-              className="mb-3 block h-0.5 w-8 rounded-full bg-[#ffc878] lg:mb-5 lg:w-10"
+              className="mb-3 block h-1 w-10 rounded-full bg-sun lg:mb-4"
             />
-            <p className="font-display text-[clamp(1.4rem,4vw,2rem)] leading-[1.12] font-bold tracking-tight lg:text-[clamp(2.35rem,3.6vw,4.25rem)] lg:tracking-[-0.045em]">
+            <p className="font-display text-[clamp(1.4rem,4vw,2rem)] leading-[1.1] font-extrabold tracking-tight lg:text-[clamp(2.2rem,3.3vw,3.6rem)] lg:tracking-[-0.04em]">
               {t("auth.labHeadline")}{" "}
-              <span className="block text-[#ffc878]">{t("auth.careerHeadline")}</span>
+              <span className="block text-[#ffc94d]">{t("auth.careerHeadline")}</span>
             </p>
-            <p className="mt-4 hidden max-w-sm text-base leading-relaxed text-[#f0e5f1] lg:block">
+            <p className="mt-3 hidden max-w-md text-[15px] leading-relaxed text-[#efe6f7] lg:block">
               {t("auth.studentTools")}
             </p>
+            <ul className="mt-5 hidden flex-wrap gap-2 lg:flex">
+              {CHIPS.map((chip) => (
+                <li
+                  key={chip.key}
+                  className="flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3.5 py-1.5 text-xs font-semibold text-white backdrop-blur-md"
+                >
+                  <Icon name={chip.icon} size={15} className="text-[#ffc94d]" />
+                  {t(`auth.${chip.key}`)}
+                </li>
+              ))}
+            </ul>
+            <div className="mt-6 hidden items-center gap-3 border-t border-white/15 pt-4 text-xs font-medium text-white/75 lg:flex">
+              <span>Syllabus-mapped notes</span>
+              <span aria-hidden="true">·</span>
+              <span>Previous-year papers</span>
+              <span aria-hidden="true">·</span>
+              <span>Offline desktop AI</span>
+            </div>
           </div>
         </aside>
 
-        <main className="grid min-w-0 items-start justify-items-center px-5 pt-8 pb-10 sm:px-8 lg:col-start-2 lg:row-start-2 lg:place-items-center lg:px-12 lg:py-7">
-          <div className="w-full max-w-[460px]">
-            <div className="mb-6 sm:mb-7">
-              <h1 className="font-display text-3xl leading-[1.14] font-bold tracking-[-0.045em] text-ink sm:text-[2.5rem]">
+        <main className="grid min-w-0 items-start justify-items-center py-2 sm:py-4 lg:col-start-2 lg:row-start-2 lg:place-items-center lg:px-4 lg:py-6">
+          <div
+            className={cn(
+              "w-full animate-pop rounded-[28px] border border-line bg-card p-6 shadow-glow sm:p-8",
+              wide ? "max-w-[540px]" : "max-w-[470px]",
+            )}
+          >
+            <div className="mb-6">
+              <div className="mb-3 flex items-center gap-3">
+                <IconTile name={icon} tone="brand" size={44} />
+                {badge && (
+                  <span className="rounded-full bg-soft px-3 py-1 text-xs font-bold text-pri">
+                    {badge}
+                  </span>
+                )}
+              </div>
+              <h1 className="font-display text-[1.75rem] leading-[1.15] font-extrabold tracking-tight text-ink sm:text-[2.1rem]">
                 {title}
               </h1>
-              <p className="mt-2.5 text-sm leading-relaxed text-mute sm:text-[15px]">{subtitle}</p>
+              <p className="mt-2 text-sm leading-relaxed text-mute sm:text-[15px]">{subtitle}</p>
             </div>
             {children}
-            <p className="mt-5 border-t border-line pt-5 text-center text-sm leading-relaxed text-mute">
+            <p className="mt-6 border-t border-line pt-5 text-center text-sm leading-relaxed text-mute">
               {footer}
             </p>
           </div>

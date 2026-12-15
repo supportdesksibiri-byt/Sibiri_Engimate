@@ -1,4 +1,5 @@
-import { describe, expect, it } from "vitest";
+import { AUTH_LIMITS } from "#shared";
+import { describe, expect, it, vi } from "vitest";
 import { generateOtp, hashOtp, safeEqual } from "../src/lib/crypto";
 import {
   signAccessToken,
@@ -13,11 +14,25 @@ describe("tokens", () => {
     expect(verifyAccessToken(t)).toEqual({ sub: "u1", role: "student", collegeId: "c1" });
   });
   it("a reset token is NOT a valid access token and vice versa", () => {
-    expect(() => verifyAccessToken(signResetToken("u1"))).toThrow();
+    expect(() => verifyAccessToken(signResetToken("u1", 0))).toThrow();
     expect(() => verifyResetToken(signAccessToken({ sub: "u1", role: "student" }))).toThrow();
   });
-  it("reset token carries the user id", () => {
-    expect(verifyResetToken(signResetToken("u42"))).toBe("u42");
+  it("reset token carries the user id and password version", () => {
+    expect(verifyResetToken(signResetToken("u42", 2))).toEqual({
+      userId: "u42",
+      passwordVersion: 2,
+    });
+  });
+
+  it("rejects a reset token after its lifetime", () => {
+    vi.useFakeTimers();
+    try {
+      const token = signResetToken("u42", 0);
+      vi.advanceTimersByTime(AUTH_LIMITS.resetTokenTtlSeconds * 1000);
+      expect(() => verifyResetToken(token)).toThrow("Reset session expired");
+    } finally {
+      vi.useRealTimers();
+    }
   });
 });
 

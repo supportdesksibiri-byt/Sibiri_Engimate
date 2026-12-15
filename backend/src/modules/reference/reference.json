@@ -1,0 +1,4197 @@
+{
+ "bodies": {
+  "ISO": "https://www.iso.org",
+  "IEC": "https://www.iec.ch",
+  "IEEE": "https://standards.ieee.org",
+  "BIS": "https://www.bis.gov.in",
+  "ASME": "https://www.asme.org",
+  "ASTM International": "https://www.astm.org",
+  "SAE International": "https://www.sae.org",
+  "IPC": "https://www.ipc.org",
+  "3GPP": "https://www.3gpp.org",
+  "JEDEC": "https://www.jedec.org",
+  "MISRA": "https://misra.org.uk",
+  "OWASP Foundation": "https://owasp.org",
+  "IETF": "https://www.ietf.org",
+  "W3C": "https://www.w3.org",
+  "Ecma International": "https://ecma-international.org",
+  "Indian Roads Congress": "https://www.irc.nic.in",
+  "American Petroleum Institute": "https://www.api.org",
+  "ISA": "https://www.isa.org",
+  "OSHA": "https://www.osha.gov",
+  "RTCA": "https://www.rtca.org",
+  "DGCA / MoCA": "https://www.dgca.gov.in",
+  "CDSCO": "https://cdsco.gov.in",
+  "US FDA": "https://www.fda.gov",
+  "NEMA": "https://www.dicomstandard.org",
+  "HL7 International": "https://www.hl7.org",
+  "Central Electricity Authority": "https://cea.nic.in",
+  "NFPA": "https://www.nfpa.org",
+  "ECSS (ESA)": "https://ecss.nl",
+  "ISO / IEC": "https://www.iso.org",
+  "IEEE / The Open Group": "https://www.opengroup.org",
+  "IEC / OPC Foundation": "https://opcfoundation.org",
+  "ISA / IEC": "https://www.isa.org",
+  "IAQG / SAE": "https://www.sae.org",
+  "EASA / FAA": "https://www.easa.europa.eu",
+  "US Department of Defense": "https://quicksearch.dla.mil",
+  "Government of India": "https://www.indiacode.nic.in",
+  "Government of India / PESO": "https://peso.gov.in",
+  "Tubular Exchanger Manufacturers Association": "https://www.tema.org"
+ },
+ "standards": {
+  "mechanical": [
+   {
+    "code": "ASME Y14.5",
+    "title": "Dimensioning and Tolerancing",
+    "covers": "GD&T symbols and rules used on engineering drawings",
+    "body": "ASME"
+   },
+   {
+    "code": "ISO 1101",
+    "title": "Geometrical product specifications — tolerances of form, orientation, location",
+    "covers": "International GD&T rules",
+    "body": "ISO"
+   },
+   {
+    "code": "ISO 286",
+    "title": "ISO system of limits and fits",
+    "covers": "Hole/shaft tolerance grades (e.g. H7/g6)",
+    "body": "ISO"
+   },
+   {
+    "code": "ISO 2768",
+    "title": "General tolerances",
+    "covers": "Default tolerances when none are specified on a drawing",
+    "body": "ISO"
+   },
+   {
+    "code": "IS 10711 / IS 11669",
+    "title": "Technical drawings (sizes, dimensioning)",
+    "covers": "Indian drawing practice used in college drawing courses",
+    "body": "BIS"
+   },
+   {
+    "code": "ASME BPVC Section VIII",
+    "title": "Boiler and Pressure Vessel Code",
+    "covers": "Design and fabrication of pressure vessels",
+    "body": "ASME"
+   },
+   {
+    "code": "IS 2062",
+    "title": "Hot-rolled structural steel",
+    "covers": "Grades of structural steel (E250, E350 …)",
+    "body": "BIS"
+   },
+   {
+    "code": "ASTM E8 / E8M",
+    "title": "Tension testing of metallic materials",
+    "covers": "Standard tensile test method",
+    "body": "ASTM International"
+   },
+   {
+    "code": "ISO 9001",
+    "title": "Quality management systems",
+    "covers": "QMS followed by most manufacturing companies",
+    "body": "ISO"
+   },
+   {
+    "code": "SAE J-standards (e.g. J1939)",
+    "title": "Automotive engineering standards",
+    "covers": "Vehicle systems, materials and networks",
+    "body": "SAE International"
+   }
+  ],
+  "electrical": [
+   {
+    "code": "IEC 60364",
+    "title": "Low-voltage electrical installations",
+    "covers": "Wiring, protection and safety of LV installations",
+    "body": "IEC"
+   },
+   {
+    "code": "IS 732",
+    "title": "Code of practice for electrical wiring installations",
+    "covers": "Indian building wiring practice",
+    "body": "BIS"
+   },
+   {
+    "code": "IS 3043",
+    "title": "Code of practice for earthing",
+    "covers": "Earthing / grounding design in India",
+    "body": "BIS"
+   },
+   {
+    "code": "CEA Regulations",
+    "title": "Measures relating to Safety and Electric Supply",
+    "covers": "Legal safety rules for electrical installations in India",
+    "body": "Central Electricity Authority"
+   },
+   {
+    "code": "IEC 60076",
+    "title": "Power transformers",
+    "covers": "Ratings, testing and performance of transformers",
+    "body": "IEC"
+   },
+   {
+    "code": "IEEE 519",
+    "title": "Harmonic control in power systems",
+    "covers": "Limits on voltage/current harmonics",
+    "body": "IEEE"
+   },
+   {
+    "code": "IEEE 1547",
+    "title": "Interconnection of distributed energy resources",
+    "covers": "Connecting solar/storage to the grid",
+    "body": "IEEE"
+   },
+   {
+    "code": "IEC 61850",
+    "title": "Communication networks for substations",
+    "covers": "Digital substation automation",
+    "body": "IEC"
+   },
+   {
+    "code": "IEC 62446",
+    "title": "PV systems — testing, documentation and maintenance",
+    "covers": "Commissioning of grid-connected solar plants",
+    "body": "IEC"
+   },
+   {
+    "code": "NFPA 70 (NEC)",
+    "title": "National Electrical Code (USA)",
+    "covers": "Widely referenced wiring code",
+    "body": "NFPA"
+   }
+  ],
+  "electronics": [
+   {
+    "code": "IPC-2221",
+    "title": "Generic standard on printed board design",
+    "covers": "Trace widths, clearances, PCB design rules",
+    "body": "IPC"
+   },
+   {
+    "code": "IPC-A-610",
+    "title": "Acceptability of electronic assemblies",
+    "covers": "Solder-joint and assembly quality criteria",
+    "body": "IPC"
+   },
+   {
+    "code": "IPC J-STD-001",
+    "title": "Soldered electrical and electronic assemblies",
+    "covers": "Soldering process requirements",
+    "body": "IPC"
+   },
+   {
+    "code": "IEC 61000 series",
+    "title": "Electromagnetic compatibility (EMC)",
+    "covers": "Emission and immunity testing",
+    "body": "IEC"
+   },
+   {
+    "code": "IEEE 1149.1 (JTAG)",
+    "title": "Boundary-scan test access port",
+    "covers": "Board test and chip debugging",
+    "body": "IEEE"
+   },
+   {
+    "code": "IEEE 802.11",
+    "title": "Wireless LAN (Wi-Fi)",
+    "covers": "Wi-Fi physical and MAC layers",
+    "body": "IEEE"
+   },
+   {
+    "code": "3GPP Releases",
+    "title": "Mobile network specifications (4G LTE, 5G NR)",
+    "covers": "Cellular communication standards",
+    "body": "3GPP"
+   },
+   {
+    "code": "JEDEC standards",
+    "title": "Semiconductor memory and reliability",
+    "covers": "DDR memory, package and reliability tests",
+    "body": "JEDEC"
+   },
+   {
+    "code": "MISRA C",
+    "title": "Guidelines for C in critical systems",
+    "covers": "Safe embedded C coding rules",
+    "body": "MISRA"
+   },
+   {
+    "code": "ISO 26262",
+    "title": "Road vehicles — functional safety",
+    "covers": "Safety of automotive electronics (ASIL levels)",
+    "body": "ISO"
+   }
+  ],
+  "computer": [
+   {
+    "code": "ISO/IEC 27001",
+    "title": "Information security management systems",
+    "covers": "How organisations manage security risks",
+    "body": "ISO / IEC"
+   },
+   {
+    "code": "OWASP Top 10",
+    "title": "Top web application security risks",
+    "covers": "Common vulnerabilities (injection, broken access control …)",
+    "body": "OWASP Foundation"
+   },
+   {
+    "code": "ISO/IEC 25010",
+    "title": "Software product quality model",
+    "covers": "Quality attributes: reliability, usability, security …",
+    "body": "ISO / IEC"
+   },
+   {
+    "code": "IEEE 754",
+    "title": "Floating-point arithmetic",
+    "covers": "How computers represent real numbers",
+    "body": "IEEE"
+   },
+   {
+    "code": "RFC 9110 / RFC 9293",
+    "title": "HTTP semantics / TCP",
+    "covers": "Core internet protocols",
+    "body": "IETF"
+   },
+   {
+    "code": "W3C WCAG 2.2",
+    "title": "Web Content Accessibility Guidelines",
+    "covers": "Making websites usable for people with disabilities",
+    "body": "W3C"
+   },
+   {
+    "code": "ECMA-262",
+    "title": "ECMAScript language specification",
+    "covers": "The standard behind JavaScript",
+    "body": "Ecma International"
+   },
+   {
+    "code": "POSIX (IEEE 1003.1)",
+    "title": "Portable operating system interface",
+    "covers": "Unix/Linux system calls and shell utilities",
+    "body": "IEEE / The Open Group"
+   },
+   {
+    "code": "ISO/IEC 12207",
+    "title": "Software life cycle processes",
+    "covers": "SDLC processes used in industry",
+    "body": "ISO / IEC"
+   },
+   {
+    "code": "Digital Personal Data Protection Act, 2023",
+    "title": "India's personal data protection law",
+    "covers": "Handling users' personal data in Indian apps",
+    "body": "Government of India"
+   }
+  ],
+  "civil": [
+   {
+    "code": "IS 456:2000",
+    "title": "Plain and reinforced concrete — code of practice",
+    "covers": "Design of RCC members (limit state method)",
+    "body": "BIS"
+   },
+   {
+    "code": "IS 800:2007",
+    "title": "General construction in steel",
+    "covers": "Design of steel structures",
+    "body": "BIS"
+   },
+   {
+    "code": "IS 875 (Parts 1–5)",
+    "title": "Design loads (other than earthquake)",
+    "covers": "Dead, live, wind, snow and load combinations",
+    "body": "BIS"
+   },
+   {
+    "code": "IS 1893 (Part 1)",
+    "title": "Criteria for earthquake resistant design",
+    "covers": "Seismic zones and seismic load calculation",
+    "body": "BIS"
+   },
+   {
+    "code": "IS 13920",
+    "title": "Ductile design and detailing of RC structures",
+    "covers": "Reinforcement detailing for seismic safety",
+    "body": "BIS"
+   },
+   {
+    "code": "IS 10262",
+    "title": "Concrete mix proportioning — guidelines",
+    "covers": "Concrete mix design",
+    "body": "BIS"
+   },
+   {
+    "code": "IS 383",
+    "title": "Coarse and fine aggregates for concrete",
+    "covers": "Aggregate specifications",
+    "body": "BIS"
+   },
+   {
+    "code": "SP 16",
+    "title": "Design aids for reinforced concrete to IS 456",
+    "covers": "Charts and tables used in RCC design",
+    "body": "BIS"
+   },
+   {
+    "code": "National Building Code of India (NBC 2016)",
+    "title": "Model building code",
+    "covers": "Planning, fire safety, structural and services rules",
+    "body": "BIS"
+   },
+   {
+    "code": "IRC:37",
+    "title": "Guidelines for design of flexible pavements",
+    "covers": "Bituminous road pavement design",
+    "body": "Indian Roads Congress"
+   }
+  ],
+  "chemical": [
+   {
+    "code": "ASME BPVC Section VIII",
+    "title": "Pressure vessels",
+    "covers": "Design of reactors, columns and vessels",
+    "body": "ASME"
+   },
+   {
+    "code": "API 650",
+    "title": "Welded tanks for oil storage",
+    "covers": "Atmospheric storage tank design",
+    "body": "American Petroleum Institute"
+   },
+   {
+    "code": "API 520 / 521",
+    "title": "Pressure-relieving systems",
+    "covers": "Sizing relief valves and flare systems",
+    "body": "American Petroleum Institute"
+   },
+   {
+    "code": "TEMA Standards",
+    "title": "Shell-and-tube heat exchangers",
+    "covers": "Mechanical design classes (R, C, B)",
+    "body": "Tubular Exchanger Manufacturers Association"
+   },
+   {
+    "code": "ISA-5.1",
+    "title": "Instrumentation symbols and identification",
+    "covers": "Symbols used in P&IDs",
+    "body": "ISA"
+   },
+   {
+    "code": "IEC 61511",
+    "title": "Safety instrumented systems for the process industry",
+    "covers": "SIS design and SIL levels",
+    "body": "IEC"
+   },
+   {
+    "code": "OSHA 29 CFR 1910.119",
+    "title": "Process Safety Management (USA)",
+    "covers": "PSM elements: PHA/HAZOP, MOC, PSSR",
+    "body": "OSHA"
+   },
+   {
+    "code": "ISO 14001",
+    "title": "Environmental management systems",
+    "covers": "Environmental compliance in plants",
+    "body": "ISO"
+   },
+   {
+    "code": "ISO 45001",
+    "title": "Occupational health and safety management",
+    "covers": "Workplace safety systems",
+    "body": "ISO"
+   },
+   {
+    "code": "Factories Act, 1948 & PESO rules",
+    "title": "Indian factory and petroleum/explosives safety law",
+    "covers": "Legal requirements for chemical plants in India",
+    "body": "Government of India / PESO"
+   }
+  ],
+  "aerospace": [
+   {
+    "code": "AS9100",
+    "title": "Quality management for aviation, space and defence",
+    "covers": "Aerospace version of ISO 9001",
+    "body": "IAQG / SAE"
+   },
+   {
+    "code": "DO-178C",
+    "title": "Software considerations in airborne systems",
+    "covers": "Certification of flight software",
+    "body": "RTCA"
+   },
+   {
+    "code": "DO-254",
+    "title": "Design assurance for airborne electronic hardware",
+    "covers": "Certification of avionics hardware",
+    "body": "RTCA"
+   },
+   {
+    "code": "SAE ARP4754A",
+    "title": "Development of civil aircraft and systems",
+    "covers": "Aircraft systems engineering process",
+    "body": "SAE International"
+   },
+   {
+    "code": "SAE ARP4761",
+    "title": "Safety assessment process",
+    "covers": "FHA, FMEA, fault tree analysis for aircraft",
+    "body": "SAE International"
+   },
+   {
+    "code": "MIL-STD-810",
+    "title": "Environmental engineering considerations and tests",
+    "covers": "Vibration, shock, temperature testing",
+    "body": "US Department of Defense"
+   },
+   {
+    "code": "MIL-STD-1553",
+    "title": "Aircraft internal data bus",
+    "covers": "Avionics communication bus",
+    "body": "US Department of Defense"
+   },
+   {
+    "code": "CS-25 / 14 CFR Part 25",
+    "title": "Airworthiness of large aeroplanes",
+    "covers": "Certification requirements for transport aircraft",
+    "body": "EASA / FAA"
+   },
+   {
+    "code": "ECSS standards",
+    "title": "European space engineering standards",
+    "covers": "Space project engineering and product assurance",
+    "body": "ECSS (ESA)"
+   },
+   {
+    "code": "DGCA CARs & Drone Rules, 2021",
+    "title": "Civil Aviation Requirements / drone rules (India)",
+    "covers": "Indian aviation and drone regulations",
+    "body": "DGCA / MoCA"
+   }
+  ],
+  "biomedical": [
+   {
+    "code": "ISO 13485",
+    "title": "Medical devices — quality management systems",
+    "covers": "QMS for medical device companies",
+    "body": "ISO"
+   },
+   {
+    "code": "ISO 14971",
+    "title": "Application of risk management to medical devices",
+    "covers": "Hazard analysis and risk control",
+    "body": "ISO"
+   },
+   {
+    "code": "IEC 60601-1",
+    "title": "Medical electrical equipment — safety",
+    "covers": "Electrical safety of medical devices",
+    "body": "IEC"
+   },
+   {
+    "code": "IEC 62304",
+    "title": "Medical device software — life cycle processes",
+    "covers": "Developing software for medical devices",
+    "body": "IEC"
+   },
+   {
+    "code": "ISO 10993",
+    "title": "Biological evaluation of medical devices",
+    "covers": "Biocompatibility testing",
+    "body": "ISO"
+   },
+   {
+    "code": "IEC 62366-1",
+    "title": "Usability engineering for medical devices",
+    "covers": "Designing safe user interfaces",
+    "body": "IEC"
+   },
+   {
+    "code": "Medical Devices Rules, 2017",
+    "title": "Indian medical device regulation",
+    "covers": "Device classification and licensing in India",
+    "body": "CDSCO"
+   },
+   {
+    "code": "21 CFR Part 820",
+    "title": "Quality system regulation (USA)",
+    "covers": "US FDA device manufacturing rules",
+    "body": "US FDA"
+   },
+   {
+    "code": "DICOM",
+    "title": "Digital Imaging and Communications in Medicine",
+    "covers": "Medical image format and exchange",
+    "body": "NEMA"
+   },
+   {
+    "code": "HL7 FHIR",
+    "title": "Healthcare data exchange",
+    "covers": "Exchanging health records between systems",
+    "body": "HL7 International"
+   }
+  ],
+  "instrumentation": [
+   {
+    "code": "ISA-5.1",
+    "title": "Instrumentation symbols and identification",
+    "covers": "P&ID symbols and tag numbering",
+    "body": "ISA"
+   },
+   {
+    "code": "IEC 61131-3",
+    "title": "PLC programming languages",
+    "covers": "Ladder, FBD, Structured Text, SFC",
+    "body": "IEC"
+   },
+   {
+    "code": "IEC 61508",
+    "title": "Functional safety of E/E/PE safety systems",
+    "covers": "Base functional safety standard (SIL)",
+    "body": "IEC"
+   },
+   {
+    "code": "IEC 61511",
+    "title": "Safety instrumented systems — process industry",
+    "covers": "SIS lifecycle in plants",
+    "body": "IEC"
+   },
+   {
+    "code": "ISA-88",
+    "title": "Batch control",
+    "covers": "Models for batch process automation",
+    "body": "ISA"
+   },
+   {
+    "code": "ISA-95",
+    "title": "Enterprise–control system integration",
+    "covers": "Connecting plant floor to ERP/MES",
+    "body": "ISA"
+   },
+   {
+    "code": "ISA/IEC 62443",
+    "title": "Industrial automation cybersecurity",
+    "covers": "Securing PLCs, SCADA and OT networks",
+    "body": "ISA / IEC"
+   },
+   {
+    "code": "IEC 62541 (OPC UA)",
+    "title": "OPC Unified Architecture",
+    "covers": "Vendor-neutral industrial communication",
+    "body": "IEC / OPC Foundation"
+   },
+   {
+    "code": "IEC 60751",
+    "title": "Industrial platinum resistance thermometers",
+    "covers": "Pt100 RTD characteristics",
+    "body": "IEC"
+   },
+   {
+    "code": "IEC 60584",
+    "title": "Thermocouples",
+    "covers": "Thermocouple types and tolerances",
+    "body": "IEC"
+   }
+  ]
+ },
+ "certs": {
+  "common": {
+   "Beginner": [
+    {
+     "name": "NPTEL / SWAYAM course certificates",
+     "provider": "IITs & IISc (NPTEL)",
+     "why": "Proctored exams on core subjects; widely recognised by Indian recruiters and for GATE prep",
+     "url": "https://nptel.ac.in",
+     "note": "Free to learn; small fee for the certification exam"
+    }
+   ]
+  },
+  "mechanical": {
+   "Beginner": [
+    {
+     "name": "Certified SOLIDWORKS Associate (CSWA)",
+     "provider": "Dassault Systèmes",
+     "why": "Proves core 3D CAD skills",
+     "url": "https://www.solidworks.com",
+     "note": "Often free via college/student programmes"
+    },
+    {
+     "name": "Autodesk Certified User — Fusion / AutoCAD",
+     "provider": "Autodesk",
+     "why": "Entry-level CAD credential",
+     "url": "https://www.autodesk.com/certification",
+     "note": ""
+    }
+   ],
+   "Intermediate": [
+    {
+     "name": "Certified SOLIDWORKS Professional (CSWP)",
+     "provider": "Dassault Systèmes",
+     "why": "Advanced modelling and assemblies",
+     "url": "https://www.solidworks.com",
+     "note": ""
+    },
+    {
+     "name": "Lean Six Sigma Green Belt",
+     "provider": "ASQ / IASSC / QCFI (India)",
+     "why": "Quality & process improvement — valued in manufacturing",
+     "url": "https://asq.org",
+     "note": ""
+    },
+    {
+     "name": "ASME GD&T Professional — Technologist (GDTP-T)",
+     "provider": "ASME",
+     "why": "Shows GD&T expertise for design roles",
+     "url": "https://www.asme.org",
+     "note": ""
+    }
+   ],
+   "Advanced": [
+    {
+     "name": "Certified SOLIDWORKS Expert (CSWE)",
+     "provider": "Dassault Systèmes",
+     "why": "Top-tier CAD credential",
+     "url": "https://www.solidworks.com",
+     "note": "Requires CSWP + advanced exams"
+    },
+    {
+     "name": "Lean Six Sigma Black Belt",
+     "provider": "ASQ / IASSC",
+     "why": "Lead improvement projects",
+     "url": "https://asq.org",
+     "note": "Usually needs project experience"
+    },
+    {
+     "name": "Certified Energy Auditor / Manager",
+     "provider": "Bureau of Energy Efficiency (BEE), India",
+     "why": "Energy efficiency roles in industry",
+     "url": "https://beeindia.gov.in",
+     "note": "National exam; experience needed for final certificate"
+    }
+   ]
+  },
+  "electrical": {
+   "Beginner": [
+    {
+     "name": "MathWorks Certified MATLAB Associate",
+     "provider": "MathWorks",
+     "why": "Core MATLAB for simulation and analysis",
+     "url": "https://www.mathworks.com/learn/training/certification.html",
+     "note": ""
+    },
+    {
+     "name": "Energy University courses",
+     "provider": "Schneider Electric",
+     "why": "Free energy-management fundamentals",
+     "url": "https://www.se.com",
+     "note": "Free"
+    }
+   ],
+   "Intermediate": [
+    {
+     "name": "Certified Energy Manager / Auditor exam (paper 1–2)",
+     "provider": "BEE, India",
+     "why": "Recognised credential for energy roles",
+     "url": "https://beeindia.gov.in",
+     "note": ""
+    },
+    {
+     "name": "PLC / SCADA vendor certifications",
+     "provider": "Siemens SITRAIN, Rockwell Automation",
+     "why": "Industrial automation jobs",
+     "url": "https://www.siemens.com",
+     "note": ""
+    },
+    {
+     "name": "ETAP / PSCAD training certificates",
+     "provider": "ETAP, Manitoba Hydro (PSCAD)",
+     "why": "Power-system study skills",
+     "url": "https://etap.com",
+     "note": ""
+    }
+   ],
+   "Advanced": [
+    {
+     "name": "Chartered Engineer (CEng India)",
+     "provider": "The Institution of Engineers (India)",
+     "why": "Professional standing for senior engineers",
+     "url": "https://www.ieindia.org",
+     "note": "Needs corporate membership + experience"
+    },
+    {
+     "name": "Project Management Professional (PMP)",
+     "provider": "PMI",
+     "why": "Lead EPC / power projects",
+     "url": "https://www.pmi.org/certifications",
+     "note": "Needs 3–5 years' project experience"
+    },
+    {
+     "name": "NABCEP PV Installation Professional",
+     "provider": "NABCEP (USA)",
+     "why": "International solar credential",
+     "url": "https://www.nabcep.org",
+     "note": "Experience required"
+    }
+   ]
+  },
+  "electronics": {
+   "Beginner": [
+    {
+     "name": "Cisco Certified Support Technician (CCST) — Networking",
+     "provider": "Cisco",
+     "why": "Networking fundamentals",
+     "url": "https://www.cisco.com",
+     "note": ""
+    },
+    {
+     "name": "Arm Education online courses",
+     "provider": "Arm",
+     "why": "Embedded systems on Arm Cortex-M",
+     "url": "https://www.arm.com",
+     "note": ""
+    }
+   ],
+   "Intermediate": [
+    {
+     "name": "IPC Certified Interconnect Designer (CID)",
+     "provider": "IPC",
+     "why": "PCB design credential used by hardware companies",
+     "url": "https://www.ipc.org",
+     "note": ""
+    },
+    {
+     "name": "CCNA",
+     "provider": "Cisco",
+     "why": "Networking for telecom/IT roles",
+     "url": "https://www.cisco.com",
+     "note": ""
+    },
+    {
+     "name": "MathWorks Certified MATLAB Professional",
+     "provider": "MathWorks",
+     "why": "Signal processing / modelling roles",
+     "url": "https://www.mathworks.com/learn/training/certification.html",
+     "note": ""
+    }
+   ],
+   "Advanced": [
+    {
+     "name": "IPC CID+ (Advanced)",
+     "provider": "IPC",
+     "why": "High-speed / advanced PCB design",
+     "url": "https://www.ipc.org",
+     "note": "Requires CID"
+    },
+    {
+     "name": "CCNP Enterprise",
+     "provider": "Cisco",
+     "why": "Senior networking roles",
+     "url": "https://www.cisco.com",
+     "note": ""
+    },
+    {
+     "name": "ISO 26262 Functional Safety Engineer (automotive)",
+     "provider": "TÜV SÜD / TÜV Rheinland",
+     "why": "Automotive electronics safety roles",
+     "url": "https://www.tuvsud.com",
+     "note": "Industry experience recommended"
+    }
+   ]
+  },
+  "computer": {
+   "Beginner": [
+    {
+     "name": "AWS Certified Cloud Practitioner",
+     "provider": "Amazon Web Services",
+     "why": "Cloud fundamentals",
+     "url": "https://aws.amazon.com/certification/",
+     "note": ""
+    },
+    {
+     "name": "Microsoft Azure Fundamentals (AZ-900)",
+     "provider": "Microsoft",
+     "why": "Cloud fundamentals on Azure",
+     "url": "https://learn.microsoft.com/credentials/",
+     "note": ""
+    },
+    {
+     "name": "GitHub Foundations",
+     "provider": "GitHub",
+     "why": "Git & GitHub collaboration basics",
+     "url": "https://resources.github.com/learn/certifications/",
+     "note": ""
+    }
+   ],
+   "Intermediate": [
+    {
+     "name": "AWS Certified Solutions Architect — Associate",
+     "provider": "Amazon Web Services",
+     "why": "Most requested cloud credential for freshers",
+     "url": "https://aws.amazon.com/certification/",
+     "note": ""
+    },
+    {
+     "name": "Oracle Certified Professional: Java SE Developer",
+     "provider": "Oracle",
+     "why": "Java developer roles",
+     "url": "https://education.oracle.com",
+     "note": ""
+    },
+    {
+     "name": "CompTIA Security+",
+     "provider": "CompTIA",
+     "why": "Entry cybersecurity roles",
+     "url": "https://www.comptia.org",
+     "note": ""
+    },
+    {
+     "name": "Certified Kubernetes Application Developer (CKAD)",
+     "provider": "The Linux Foundation / CNCF",
+     "why": "Cloud-native development",
+     "url": "https://training.linuxfoundation.org",
+     "note": ""
+    }
+   ],
+   "Advanced": [
+    {
+     "name": "AWS Certified Solutions Architect — Professional",
+     "provider": "Amazon Web Services",
+     "why": "Senior cloud architecture",
+     "url": "https://aws.amazon.com/certification/",
+     "note": ""
+    },
+    {
+     "name": "Certified Kubernetes Administrator / Security Specialist (CKA / CKS)",
+     "provider": "The Linux Foundation / CNCF",
+     "why": "Platform & DevOps roles",
+     "url": "https://training.linuxfoundation.org",
+     "note": ""
+    },
+    {
+     "name": "OSCP",
+     "provider": "OffSec",
+     "why": "Hands-on penetration testing",
+     "url": "https://www.offsec.com",
+     "note": "Demanding 24-hour practical exam"
+    },
+    {
+     "name": "Google Cloud Professional Machine Learning Engineer",
+     "provider": "Google Cloud",
+     "why": "Production ML roles",
+     "url": "https://cloud.google.com/learn/certification",
+     "note": ""
+    }
+   ]
+  },
+  "civil": {
+   "Beginner": [
+    {
+     "name": "Autodesk Certified User — AutoCAD / Revit",
+     "provider": "Autodesk",
+     "why": "Drafting & BIM basics",
+     "url": "https://www.autodesk.com/certification",
+     "note": ""
+    },
+    {
+     "name": "IGBC Accredited Professional (AP) — preparation level",
+     "provider": "Indian Green Building Council",
+     "why": "Green building awareness",
+     "url": "https://igbc.in",
+     "note": ""
+    }
+   ],
+   "Intermediate": [
+    {
+     "name": "Autodesk Certified Professional — Revit (Structural/Architectural)",
+     "provider": "Autodesk",
+     "why": "BIM modelling roles",
+     "url": "https://www.autodesk.com/certification",
+     "note": ""
+    },
+    {
+     "name": "LEED Green Associate",
+     "provider": "USGBC / GBCI",
+     "why": "Sustainable design credential",
+     "url": "https://www.usgbc.org",
+     "note": ""
+    },
+    {
+     "name": "Certified Associate in Project Management (CAPM)",
+     "provider": "PMI",
+     "why": "Project planning basics for site/planning roles",
+     "url": "https://www.pmi.org/certifications",
+     "note": ""
+    }
+   ],
+   "Advanced": [
+    {
+     "name": "Project Management Professional (PMP)",
+     "provider": "PMI",
+     "why": "Lead construction projects",
+     "url": "https://www.pmi.org/certifications",
+     "note": "Needs 3–5 years' experience"
+    },
+    {
+     "name": "LEED AP BD+C",
+     "provider": "USGBC / GBCI",
+     "why": "Green building specialist",
+     "url": "https://www.usgbc.org",
+     "note": ""
+    },
+    {
+     "name": "Chartered Engineer (CEng India)",
+     "provider": "The Institution of Engineers (India)",
+     "why": "Professional recognition; useful for consultancy",
+     "url": "https://www.ieindia.org",
+     "note": "Membership + experience"
+    }
+   ]
+  },
+  "chemical": {
+   "Beginner": [
+    {
+     "name": "AspenTech academic training / certified user programme",
+     "provider": "AspenTech",
+     "why": "Process simulation basics (Aspen Plus/HYSYS)",
+     "url": "https://www.aspentech.com",
+     "note": "Ask your department for academic access"
+    },
+    {
+     "name": "IOSH Managing Safely / basic HSE course",
+     "provider": "IOSH",
+     "why": "Safety awareness valued by plants",
+     "url": "https://iosh.com",
+     "note": ""
+    }
+   ],
+   "Intermediate": [
+    {
+     "name": "NEBOSH International General Certificate (IGC)",
+     "provider": "NEBOSH",
+     "why": "Popular HSE credential in Indian & Gulf industries",
+     "url": "https://www.nebosh.org.uk",
+     "note": ""
+    },
+    {
+     "name": "Lean Six Sigma Green Belt",
+     "provider": "ASQ / IASSC",
+     "why": "Process improvement in plants",
+     "url": "https://asq.org",
+     "note": ""
+    }
+   ],
+   "Advanced": [
+    {
+     "name": "NEBOSH International Diploma",
+     "provider": "NEBOSH",
+     "why": "Senior HSE professional",
+     "url": "https://www.nebosh.org.uk",
+     "note": ""
+    },
+    {
+     "name": "Certified Process Safety Professional (CCPSC)",
+     "provider": "AIChE CCPS",
+     "why": "Process safety leadership",
+     "url": "https://www.aiche.org/ccps",
+     "note": "Experience required"
+    },
+    {
+     "name": "Project Management Professional (PMP)",
+     "provider": "PMI",
+     "why": "Plant/EPC project management",
+     "url": "https://www.pmi.org/certifications",
+     "note": "Needs experience"
+    }
+   ]
+  },
+  "aerospace": {
+   "Beginner": [
+    {
+     "name": "DGCA Remote Pilot Certificate (drones)",
+     "provider": "DGCA-authorised Remote Pilot Training Organisations",
+     "why": "Legally fly drones in India",
+     "url": "https://digitalsky.dgca.gov.in",
+     "note": ""
+    },
+    {
+     "name": "CATIA / 3DEXPERIENCE associate certification",
+     "provider": "Dassault Systèmes",
+     "why": "Aerospace CAD basics",
+     "url": "https://www.3ds.com",
+     "note": ""
+    }
+   ],
+   "Intermediate": [
+    {
+     "name": "CATIA professional certifications",
+     "provider": "Dassault Systèmes",
+     "why": "Aero-structures design roles",
+     "url": "https://www.3ds.com",
+     "note": ""
+    },
+    {
+     "name": "AS9100 internal auditor training",
+     "provider": "Accredited training bodies",
+     "why": "Quality roles in aerospace suppliers",
+     "url": "https://www.sae.org",
+     "note": ""
+    }
+   ],
+   "Advanced": [
+    {
+     "name": "INCOSE Certified Systems Engineering Professional (CSEP)",
+     "provider": "INCOSE",
+     "why": "Systems engineering for aircraft/space programmes",
+     "url": "https://www.incose.org",
+     "note": "Experience required"
+    },
+    {
+     "name": "Project Management Professional (PMP)",
+     "provider": "PMI",
+     "why": "Programme management",
+     "url": "https://www.pmi.org/certifications",
+     "note": "Needs experience"
+    }
+   ]
+  },
+  "biomedical": {
+   "Beginner": [
+    {
+     "name": "Biomedical / medical-device online courses",
+     "provider": "NPTEL, Coursera university courses",
+     "why": "Device fundamentals and regulation basics",
+     "url": "https://nptel.ac.in",
+     "note": ""
+    }
+   ],
+   "Intermediate": [
+    {
+     "name": "ISO 13485 Internal / Lead Auditor course",
+     "provider": "Accredited training bodies (e.g. BSI, TÜV)",
+     "why": "QA/RA roles in device companies",
+     "url": "https://www.bsigroup.com",
+     "note": ""
+    },
+    {
+     "name": "Lean Six Sigma Green Belt",
+     "provider": "ASQ / IASSC",
+     "why": "Hospital and manufacturing quality",
+     "url": "https://asq.org",
+     "note": ""
+    }
+   ],
+   "Advanced": [
+    {
+     "name": "Regulatory Affairs Certification (RAC-Devices)",
+     "provider": "RAPS",
+     "why": "Global medical-device regulatory roles",
+     "url": "https://www.raps.org",
+     "note": "Experience recommended"
+    },
+    {
+     "name": "Certified Biomedical Equipment Technician (CBET)",
+     "provider": "AAMI",
+     "why": "Clinical engineering credential",
+     "url": "https://www.aami.org",
+     "note": "Experience required"
+    }
+   ]
+  },
+  "instrumentation": {
+   "Beginner": [
+    {
+     "name": "Siemens SITRAIN / Rockwell basic PLC courses",
+     "provider": "Siemens, Rockwell Automation",
+     "why": "PLC programming foundations",
+     "url": "https://www.siemens.com",
+     "note": ""
+    },
+    {
+     "name": "NI Certified LabVIEW Associate Developer (CLAD)",
+     "provider": "NI (Emerson)",
+     "why": "Data acquisition and test",
+     "url": "https://www.ni.com",
+     "note": ""
+    }
+   ],
+   "Intermediate": [
+    {
+     "name": "ISA Certified Control Systems Technician (CCST)",
+     "provider": "ISA",
+     "why": "Instrumentation technician credential",
+     "url": "https://www.isa.org",
+     "note": ""
+    },
+    {
+     "name": "NI Certified LabVIEW Developer (CLD)",
+     "provider": "NI (Emerson)",
+     "why": "Test & measurement development",
+     "url": "https://www.ni.com",
+     "note": "Requires CLAD"
+    }
+   ],
+   "Advanced": [
+    {
+     "name": "ISA Certified Automation Professional (CAP)",
+     "provider": "ISA",
+     "why": "Senior automation engineer",
+     "url": "https://www.isa.org",
+     "note": "Experience required"
+    },
+    {
+     "name": "Functional Safety Engineer (TÜV)",
+     "provider": "TÜV Rheinland / TÜV SÜD",
+     "why": "SIS / IEC 61511 roles",
+     "url": "https://www.tuv.com",
+     "note": "Experience required"
+    },
+    {
+     "name": "ISA/IEC 62443 Cybersecurity certificates",
+     "provider": "ISA",
+     "why": "OT/ICS security roles",
+     "url": "https://www.isa.org",
+     "note": ""
+    }
+   ]
+  }
+ },
+ "competitions": [
+  {
+   "name": "Smart India Hackathon (Software & Hardware)",
+   "organiser": "Ministry of Education / AICTE",
+   "url": "https://www.sih.gov.in",
+   "about": "National hackathon on real problem statements from ministries and industry",
+   "branches": [
+    "all"
+   ]
+  },
+  {
+   "name": "e-Yantra Robotics Competition (eYRC)",
+   "organiser": "IIT Bombay (e-Yantra, MoE)",
+   "url": "https://www.e-yantra.org",
+   "about": "Year-long robotics & embedded systems competition for students",
+   "branches": [
+    "electronics",
+    "mechanical",
+    "computer",
+    "instrumentation",
+    "electrical"
+   ]
+  },
+  {
+   "name": "Techfest competitions",
+   "organiser": "IIT Bombay",
+   "url": "https://techfest.org",
+   "about": "Robotics, coding, design and innovation events at Asia's large science & tech fest",
+   "branches": [
+    "all"
+   ]
+  },
+  {
+   "name": "Shaastra competitions",
+   "organiser": "IIT Madras",
+   "url": "https://shaastra.org",
+   "about": "Technical fest with design, coding and engineering events",
+   "branches": [
+    "all"
+   ]
+  },
+  {
+   "name": "Kshitij competitions",
+   "organiser": "IIT Kharagpur",
+   "url": "https://ktj.in",
+   "about": "Techno-management fest events",
+   "branches": [
+    "all"
+   ]
+  },
+  {
+   "name": "DD Robocon India",
+   "organiser": "Doordarshan (Prasar Bharati) with host institute",
+   "url": "https://prasarbharati.gov.in",
+   "about": "National robotics contest that selects India's team for ABU Robocon",
+   "branches": [
+    "mechanical",
+    "electronics",
+    "electrical",
+    "instrumentation",
+    "computer"
+   ]
+  },
+  {
+   "name": "BAJA SAEINDIA",
+   "organiser": "SAEINDIA",
+   "url": "https://www.bajasaeindia.org",
+   "about": "Design, build and race an off-road vehicle (combustion & electric)",
+   "branches": [
+    "mechanical",
+    "electrical",
+    "electronics"
+   ]
+  },
+  {
+   "name": "Formula Bharat",
+   "organiser": "Formula Bharat (organising committee)",
+   "url": "https://www.formulabharat.com",
+   "about": "Formula Student-style race car design competition",
+   "branches": [
+    "mechanical",
+    "electrical",
+    "electronics",
+    "aerospace"
+   ]
+  },
+  {
+   "name": "SAEINDIA SUPRA / Formula Student events",
+   "organiser": "SAEINDIA",
+   "url": "https://www.saeindia.org",
+   "about": "Student formula car design challenges",
+   "branches": [
+    "mechanical",
+    "electrical"
+   ]
+  },
+  {
+   "name": "Shell Eco-marathon",
+   "organiser": "Shell",
+   "url": "https://www.shell.com",
+   "about": "Build the most energy-efficient vehicle",
+   "branches": [
+    "mechanical",
+    "electrical",
+    "chemical"
+   ]
+  },
+  {
+   "name": "ASME Student Design Competition / E-Fest",
+   "organiser": "ASME",
+   "url": "https://www.asme.org",
+   "about": "Design challenges and engineering festivals for students",
+   "branches": [
+    "mechanical",
+    "aerospace"
+   ]
+  },
+  {
+   "name": "SAE Aero Design",
+   "organiser": "SAE International",
+   "url": "https://www.sae.org",
+   "about": "Design and fly a radio-controlled cargo aircraft",
+   "branches": [
+    "aerospace",
+    "mechanical"
+   ]
+  },
+  {
+   "name": "IN-SPACe CanSat & Model Rocketry India Student Competition",
+   "organiser": "IN-SPACe with Astronautical Society of India",
+   "url": "https://www.inspace.gov.in",
+   "about": "Build a CanSat payload / model rocket",
+   "branches": [
+    "aerospace",
+    "electronics",
+    "mechanical"
+   ]
+  },
+  {
+   "name": "International CanSat Competition",
+   "organiser": "American Astronautical Society",
+   "url": "https://www.cansatcompetition.com",
+   "about": "Design, build and launch a soda-can-sized satellite",
+   "branches": [
+    "aerospace",
+    "electronics"
+   ]
+  },
+  {
+   "name": "University Rover Challenge",
+   "organiser": "The Mars Society",
+   "url": "https://urc.marssociety.org",
+   "about": "Build a Mars rover prototype",
+   "branches": [
+    "mechanical",
+    "electronics",
+    "aerospace",
+    "computer"
+   ]
+  },
+  {
+   "name": "ICPC (Asia regionals in India)",
+   "organiser": "ICPC Foundation",
+   "url": "https://icpc.global",
+   "about": "World's most prestigious team programming contest",
+   "branches": [
+    "computer"
+   ]
+  },
+  {
+   "name": "TCS CodeVita",
+   "organiser": "Tata Consultancy Services",
+   "url": "https://www.tcscodevita.com",
+   "about": "Global coding contest; also a hiring route",
+   "branches": [
+    "computer",
+    "electronics",
+    "electrical",
+    "all"
+   ]
+  },
+  {
+   "name": "Flipkart GRiD",
+   "organiser": "Flipkart",
+   "url": "https://unstop.com",
+   "about": "Engineering campus challenge (software, robotics, security tracks) — listed on Unstop",
+   "branches": [
+    "computer",
+    "electronics",
+    "mechanical"
+   ]
+  },
+  {
+   "name": "Meta Hacker Cup",
+   "organiser": "Meta",
+   "url": "https://www.facebook.com/codingcompetitions/hacker-cup",
+   "about": "Annual online programming competition",
+   "branches": [
+    "computer"
+   ]
+  },
+  {
+   "name": "CodeChef contests",
+   "organiser": "CodeChef",
+   "url": "https://www.codechef.com",
+   "about": "Regular rated programming contests",
+   "branches": [
+    "computer"
+   ]
+  },
+  {
+   "name": "Codeforces rounds",
+   "organiser": "Codeforces",
+   "url": "https://codeforces.com",
+   "about": "Regular rated programming contests",
+   "branches": [
+    "computer"
+   ]
+  },
+  {
+   "name": "Kaggle competitions",
+   "organiser": "Kaggle (Google)",
+   "url": "https://www.kaggle.com/competitions",
+   "about": "Data science & machine learning competitions",
+   "branches": [
+    "computer",
+    "biomedical",
+    "electronics"
+   ]
+  },
+  {
+   "name": "MLH hackathons",
+   "organiser": "Major League Hacking",
+   "url": "https://mlh.io",
+   "about": "Student hackathons around the year (online & in person)",
+   "branches": [
+    "computer"
+   ]
+  },
+  {
+   "name": "Microsoft Imagine Cup",
+   "organiser": "Microsoft",
+   "url": "https://imaginecup.microsoft.com",
+   "about": "Student startup competition using AI and cloud",
+   "branches": [
+    "computer",
+    "all"
+   ]
+  },
+  {
+   "name": "IEEE Signal Processing Cup",
+   "organiser": "IEEE Signal Processing Society",
+   "url": "https://signalprocessingsociety.org",
+   "about": "Team competition on a real signal processing problem",
+   "branches": [
+    "electronics",
+    "computer"
+   ]
+  },
+  {
+   "name": "IEEE student competitions (Region 10 & societies)",
+   "organiser": "IEEE",
+   "url": "https://www.ieee.org",
+   "about": "Paper, design and project contests via your IEEE student branch",
+   "branches": [
+    "electrical",
+    "electronics",
+    "computer",
+    "biomedical",
+    "instrumentation"
+   ]
+  },
+  {
+   "name": "Solar Decathlon India",
+   "organiser": "Alliance for an Energy Efficient Economy (AEEE)",
+   "url": "https://solardecathlonindia.in",
+   "about": "Design net-zero-energy, climate-resilient buildings",
+   "branches": [
+    "civil",
+    "electrical",
+    "mechanical"
+   ]
+  },
+  {
+   "name": "ASCE Concrete Canoe / Steel Bridge (Student Symposium)",
+   "organiser": "American Society of Civil Engineers",
+   "url": "https://www.asce.org",
+   "about": "Civil engineering design-build competitions",
+   "branches": [
+    "civil"
+   ]
+  },
+  {
+   "name": "AIChE Chem-E-Car Competition",
+   "organiser": "AIChE",
+   "url": "https://www.aiche.org",
+   "about": "Build a small car powered and stopped by a chemical reaction",
+   "branches": [
+    "chemical"
+   ]
+  },
+  {
+   "name": "iGEM",
+   "organiser": "iGEM Foundation",
+   "url": "https://igem.org",
+   "about": "International synthetic biology competition",
+   "branches": [
+    "biomedical",
+    "chemical"
+   ]
+  },
+  {
+   "name": "Hult Prize",
+   "organiser": "Hult Prize Foundation",
+   "url": "https://www.hultprize.org",
+   "about": "Social-impact startup competition for students",
+   "branches": [
+    "all"
+   ]
+  },
+  {
+   "name": "Unstop (competition listings)",
+   "organiser": "Unstop",
+   "url": "https://unstop.com",
+   "about": "Aggregator of college fests, case competitions and hackathons in India",
+   "branches": [
+    "all"
+   ]
+  }
+ ],
+ "ideas": {
+  "mechanical": {
+   "Beginner": [
+    {
+     "title": "Bicycle gear ratio analyser",
+     "summary": "Measure and compare gear ratios and speeds; present as charts",
+     "skills": "Kinematics, Excel/Python"
+    },
+    {
+     "title": "CAD model of a bench vice",
+     "summary": "Model all parts, assemble and make 2D drawings with tolerances",
+     "skills": "SolidWorks/Fusion, GD&T"
+    },
+    {
+     "title": "Solar water heater model",
+     "summary": "Build a small flat-plate collector and measure efficiency",
+     "skills": "Heat transfer, measurement"
+    },
+    {
+     "title": "Truss bridge from ice-cream sticks",
+     "summary": "Design, test to failure and compare with calculated loads",
+     "skills": "Statics, testing"
+    },
+    {
+     "title": "Pedal-powered phone charger",
+     "summary": "Convert pedalling into electricity with a small dynamo",
+     "skills": "Mechanisms, basic electrical"
+    }
+   ],
+   "Advanced": [
+    {
+     "title": "FEA-optimised lightweight bracket",
+     "summary": "Topology-optimise a bracket and validate stress by FEA",
+     "skills": "ANSYS/Fusion, FEA"
+    },
+    {
+     "title": "Vapour-compression refrigeration test rig",
+     "summary": "Instrument a small rig and compute COP at different loads",
+     "skills": "Thermodynamics, sensors"
+    },
+    {
+     "title": "Automatic pneumatic sorting system",
+     "summary": "Sort objects by size/colour using sensors and pneumatics",
+     "skills": "Pneumatics, PLC/Arduino"
+    },
+    {
+     "title": "CFD of airflow over a car body",
+     "summary": "Compare drag of design variants using CFD",
+     "skills": "OpenFOAM/ANSYS Fluent"
+    },
+    {
+     "title": "Vibration analysis of a rotating shaft",
+     "summary": "Measure vibration with accelerometers and identify imbalance",
+     "skills": "Vibrations, DAQ, FFT"
+    }
+   ],
+   "Expert": [
+    {
+     "title": "EV battery pack thermal management system",
+     "summary": "Design and test liquid/air cooling for a battery module",
+     "skills": "Heat transfer, CFD, BMS"
+    },
+    {
+     "title": "Predictive maintenance with machine learning",
+     "summary": "Predict bearing failure from vibration data",
+     "skills": "Signal processing, ML"
+    },
+    {
+     "title": "Metal 3D-printed part with lattice structure",
+     "summary": "Design, simulate and compare printed lattice parts",
+     "skills": "Additive manufacturing, FEA"
+    },
+    {
+     "title": "Autonomous material-handling robot",
+     "summary": "AGV that follows paths and avoids obstacles in a workshop",
+     "skills": "Robotics, ROS, sensors"
+    },
+    {
+     "title": "Digital twin of a CNC machine",
+     "summary": "Live 3D model fed by machine sensor data",
+     "skills": "IoT, CAD, data"
+    }
+   ]
+  },
+  "electrical": {
+   "Beginner": [
+    {
+     "title": "Home energy monitor",
+     "summary": "Measure appliance power with a current sensor and log usage",
+     "skills": "Arduino, sensors"
+    },
+    {
+     "title": "Automatic street light controller",
+     "summary": "LDR-based switching with timer",
+     "skills": "Basic electronics"
+    },
+    {
+     "title": "Solar panel I-V curve tracer",
+     "summary": "Plot I-V and P-V curves under different light",
+     "skills": "Measurements, Excel/Python"
+    },
+    {
+     "title": "Smart extension board with timer",
+     "summary": "Turn sockets on/off on a schedule",
+     "skills": "Relays, microcontroller"
+    },
+    {
+     "title": "Simulation of RLC transients",
+     "summary": "Simulate and verify circuit responses",
+     "skills": "LTspice/MATLAB"
+    }
+   ],
+   "Advanced": [
+    {
+     "title": "MPPT solar charge controller",
+     "summary": "Buck converter with perturb-and-observe MPPT",
+     "skills": "Power electronics, embedded C"
+    },
+    {
+     "title": "BLDC motor speed controller",
+     "summary": "Closed-loop control with hall sensors",
+     "skills": "Drives, control"
+    },
+    {
+     "title": "Load flow study of a 5-bus system",
+     "summary": "Newton-Raphson power flow and contingency analysis",
+     "skills": "Power systems, Python/PowerWorld"
+    },
+    {
+     "title": "Power factor correction unit",
+     "summary": "Automatic capacitor switching",
+     "skills": "Power systems, microcontroller"
+    },
+    {
+     "title": "Smart meter with IoT dashboard",
+     "summary": "Measure V/I/PF and publish over MQTT",
+     "skills": "IoT, metering"
+    }
+   ],
+   "Expert": [
+    {
+     "title": "Microgrid controller with battery storage",
+     "summary": "Islanding detection and energy management",
+     "skills": "Control, power electronics"
+    },
+    {
+     "title": "Bidirectional EV charger (V2G) prototype",
+     "summary": "Dual active bridge converter design",
+     "skills": "Power electronics, simulation"
+    },
+    {
+     "title": "ML-based fault detection in transmission lines",
+     "summary": "Classify fault types from simulated waveforms",
+     "skills": "PSCAD/MATLAB, ML"
+    },
+    {
+     "title": "Wireless power transfer for EVs",
+     "summary": "Inductive charging pads with resonance tuning",
+     "skills": "Electromagnetics, power electronics"
+    },
+    {
+     "title": "Grid-tied inverter with anti-islanding",
+     "summary": "Design per IEEE 1547 requirements",
+     "skills": "Control, DSP"
+    }
+   ]
+  },
+  "electronics": {
+   "Beginner": [
+    {
+     "title": "Digital thermometer with display",
+     "summary": "Read a temperature sensor and show on LCD/OLED",
+     "skills": "Arduino, sensors"
+    },
+    {
+     "title": "Line-following robot",
+     "summary": "IR-sensor robot with motor driver",
+     "skills": "Embedded C, motors"
+    },
+    {
+     "title": "4-bit ALU in Verilog",
+     "summary": "Design and simulate an ALU with testbench",
+     "skills": "Verilog, Icarus"
+    },
+    {
+     "title": "FM radio receiver kit study",
+     "summary": "Assemble and analyse each stage",
+     "skills": "Analog, RF basics"
+    },
+    {
+     "title": "Bluetooth-controlled home appliance",
+     "summary": "Control relays from a phone app",
+     "skills": "ESP32/Bluetooth"
+    }
+   ],
+   "Advanced": [
+    {
+     "title": "RISC-V core on FPGA",
+     "summary": "Implement a simple RV32I processor and run test programs",
+     "skills": "Verilog, FPGA"
+    },
+    {
+     "title": "IoT air-quality monitor",
+     "summary": "Sensors + ESP32 + cloud/offline dashboard",
+     "skills": "IoT, MQTT"
+    },
+    {
+     "title": "Software-defined radio receiver",
+     "summary": "Demodulate FM/ADS-B with an RTL-SDR",
+     "skills": "DSP, GNU Radio"
+    },
+    {
+     "title": "Custom PCB for a sensor node",
+     "summary": "Schematic → PCB → assembly → testing",
+     "skills": "KiCad, PCB design"
+    },
+    {
+     "title": "UVM testbench for a FIFO",
+     "summary": "Constrained-random verification with coverage",
+     "skills": "SystemVerilog, UVM"
+    }
+   ],
+   "Expert": [
+    {
+     "title": "TinyML keyword spotting on a microcontroller",
+     "summary": "Train and deploy a small speech model",
+     "skills": "TinyML, embedded"
+    },
+    {
+     "title": "Low-power ASIC block (RTL to GDS)",
+     "summary": "Synthesis, place & route with open-source tools",
+     "skills": "OpenROAD, STA"
+    },
+    {
+     "title": "mmWave radar gesture recognition",
+     "summary": "Signal processing + ML on radar data",
+     "skills": "DSP, ML"
+    },
+    {
+     "title": "LoRa mesh network for agriculture",
+     "summary": "Long-range sensor network with gateway",
+     "skills": "LoRa, embedded"
+    },
+    {
+     "title": "FPGA-based real-time image processing",
+     "summary": "Edge detection on a live camera stream",
+     "skills": "FPGA, video"
+    }
+   ]
+  },
+  "computer": {
+   "Beginner": [
+    {
+     "title": "Personal portfolio website",
+     "summary": "Responsive site with projects and blog",
+     "skills": "HTML, CSS, JS, Git"
+    },
+    {
+     "title": "Student attendance manager",
+     "summary": "CRUD app with login and reports",
+     "skills": "Python/Java, SQL"
+    },
+    {
+     "title": "Expense tracker",
+     "summary": "Categorise expenses and show charts",
+     "skills": "JavaScript/React"
+    },
+    {
+     "title": "Quiz app",
+     "summary": "Timed quizzes with scoring",
+     "skills": "Any language, JSON"
+    },
+    {
+     "title": "Command-line to-do manager",
+     "summary": "Tasks with priorities saved to a file",
+     "skills": "Python, file I/O"
+    }
+   ],
+   "Advanced": [
+    {
+     "title": "Real-time chat application",
+     "summary": "Rooms, typing indicators and message history",
+     "skills": "WebSockets, Node/Django"
+    },
+    {
+     "title": "Movie recommendation system",
+     "summary": "Collaborative filtering on a public dataset",
+     "skills": "Python, ML"
+    },
+    {
+     "title": "URL shortener with analytics",
+     "summary": "Scalable design with caching",
+     "skills": "Backend, Redis, SQL"
+    },
+    {
+     "title": "College placement portal",
+     "summary": "Roles for students, companies and admins",
+     "skills": "Full-stack, auth"
+    },
+    {
+     "title": "Plant disease detection app",
+     "summary": "Image classifier deployed in a mobile app",
+     "skills": "CNN, Flutter/Android"
+    }
+   ],
+   "Expert": [
+    {
+     "title": "RAG assistant over your college syllabus",
+     "summary": "Local LLM + vector search over PDFs",
+     "skills": "LLMs, embeddings"
+    },
+    {
+     "title": "Distributed key-value store",
+     "summary": "Replication and consensus (Raft)",
+     "skills": "Distributed systems, Go/Java"
+    },
+    {
+     "title": "Compiler for a mini language",
+     "summary": "Lexer, parser, code generation",
+     "skills": "Compilers"
+    },
+    {
+     "title": "Kubernetes-based CI/CD platform",
+     "summary": "Automated build, test and deploy pipeline",
+     "skills": "DevOps, K8s"
+    },
+    {
+     "title": "Intrusion detection with deep learning",
+     "summary": "Detect attacks in network traffic",
+     "skills": "Security, ML"
+    }
+   ]
+  },
+  "civil": {
+   "Beginner": [
+    {
+     "title": "Concrete mix design & cube testing",
+     "summary": "Design M25 mix per IS 10262 and test strengths",
+     "skills": "Concrete technology"
+    },
+    {
+     "title": "Campus contour survey",
+     "summary": "Levelling survey and contour map",
+     "skills": "Surveying, AutoCAD"
+    },
+    {
+     "title": "Rainwater harvesting plan for a building",
+     "summary": "Estimate runoff and design storage",
+     "skills": "Hydrology, estimation"
+    },
+    {
+     "title": "Estimate & BOQ of a two-room house",
+     "summary": "Quantities and rate analysis",
+     "skills": "Estimation, Excel"
+    },
+    {
+     "title": "Soil classification lab study",
+     "summary": "Sieve analysis and Atterberg limits",
+     "skills": "Soil mechanics"
+    }
+   ],
+   "Advanced": [
+    {
+     "title": "G+3 RCC building design",
+     "summary": "Analysis and design per IS 456/IS 875",
+     "skills": "STAAD/ETABS"
+    },
+    {
+     "title": "Steel truss roof for a workshop",
+     "summary": "Design per IS 800 with connections",
+     "skills": "Steel design"
+    },
+    {
+     "title": "Flexible pavement design",
+     "summary": "Design per IRC:37 for traffic data",
+     "skills": "Transportation"
+    },
+    {
+     "title": "BIM model with 4D schedule",
+     "summary": "Revit model linked to a construction schedule",
+     "skills": "Revit, Navisworks/MS Project"
+    },
+    {
+     "title": "GIS flood-risk mapping",
+     "summary": "Map flood-prone areas from elevation data",
+     "skills": "QGIS"
+    }
+   ],
+   "Expert": [
+    {
+     "title": "Seismic performance of a building",
+     "summary": "Pushover/time-history analysis per IS 1893",
+     "skills": "ETABS/OpenSees"
+    },
+    {
+     "title": "Geopolymer / low-carbon concrete study",
+     "summary": "Strength and durability vs normal concrete",
+     "skills": "Materials testing"
+    },
+    {
+     "title": "Structural health monitoring of a bridge model",
+     "summary": "Sensors + vibration-based damage detection",
+     "skills": "SHM, IoT"
+    },
+    {
+     "title": "Smart city traffic signal optimisation",
+     "summary": "Simulate and optimise signal timing",
+     "skills": "Traffic simulation"
+    },
+    {
+     "title": "Net-zero energy building design",
+     "summary": "Passive design + solar + energy simulation",
+     "skills": "Energy modelling"
+    }
+   ]
+  },
+  "chemical": {
+   "Beginner": [
+    {
+     "title": "Water hardness and treatment study",
+     "summary": "Test samples and compare softening methods",
+     "skills": "Analytical chemistry"
+    },
+    {
+     "title": "Biodiesel from waste cooking oil",
+     "summary": "Transesterification and property testing",
+     "skills": "Reaction basics"
+    },
+    {
+     "title": "Mass & energy balance of a tea/coffee plant",
+     "summary": "Flowsheet with balances",
+     "skills": "Process calculations"
+    },
+    {
+     "title": "Heat exchanger performance (lab)",
+     "summary": "Compare parallel vs counter flow",
+     "skills": "Heat transfer"
+    },
+    {
+     "title": "Simulation of a flash drum",
+     "summary": "Phase equilibrium in DWSIM",
+     "skills": "DWSIM"
+    }
+   ],
+   "Advanced": [
+    {
+     "title": "Distillation column design",
+     "summary": "McCabe–Thiele + simulation of a binary column",
+     "skills": "Mass transfer, DWSIM/Aspen"
+    },
+    {
+     "title": "CSTR vs PFR comparison",
+     "summary": "Model and compare conversion for a reaction",
+     "skills": "Reaction engineering, Python"
+    },
+    {
+     "title": "Effluent treatment plant design",
+     "summary": "Design ETP for a small industry",
+     "skills": "Environmental engineering"
+    },
+    {
+     "title": "HAZOP of a pilot plant section",
+     "summary": "Systematic deviation analysis",
+     "skills": "Process safety"
+    },
+    {
+     "title": "PID tuning of a level control loop",
+     "summary": "Simulate and tune a tank level loop",
+     "skills": "Process control"
+    }
+   ],
+   "Expert": [
+    {
+     "title": "Green hydrogen process design",
+     "summary": "Electrolyser + compression + storage flowsheet",
+     "skills": "Process design, economics"
+    },
+    {
+     "title": "CO2 capture with amine absorption",
+     "summary": "Simulate and optimise energy use",
+     "skills": "Aspen/DWSIM"
+    },
+    {
+     "title": "Plastic waste pyrolysis to fuel",
+     "summary": "Reactor design and product analysis",
+     "skills": "Reaction engineering"
+    },
+    {
+     "title": "Digital twin of a distillation unit",
+     "summary": "Model + live data + soft sensors",
+     "skills": "Modelling, data science"
+    },
+    {
+     "title": "Lithium recovery from used batteries",
+     "summary": "Hydrometallurgical process design",
+     "skills": "Separation processes"
+    }
+   ]
+  },
+  "aerospace": {
+   "Beginner": [
+    {
+     "title": "Airfoil analysis",
+     "summary": "Compare NACA airfoils' lift and drag",
+     "skills": "XFLR5"
+    },
+    {
+     "title": "Water rocket with launch analysis",
+     "summary": "Measure range vs pressure/angle",
+     "skills": "Projectile physics"
+    },
+    {
+     "title": "RC glider build",
+     "summary": "Design, build and fly a small glider",
+     "skills": "Aerodynamics basics"
+    },
+    {
+     "title": "Model of a jet engine cycle",
+     "summary": "Calculate thrust and efficiency (Brayton)",
+     "skills": "Thermodynamics"
+    },
+    {
+     "title": "Satellite orbit visualiser",
+     "summary": "Plot orbits from orbital elements",
+     "skills": "Python, orbital mechanics"
+    }
+   ],
+   "Advanced": [
+    {
+     "title": "Quadcopter with flight controller tuning",
+     "summary": "Build and tune PID on PX4/ArduPilot",
+     "skills": "Drones, control"
+    },
+    {
+     "title": "CFD of a wing with winglets",
+     "summary": "Compare induced drag",
+     "skills": "SU2/ANSYS"
+    },
+    {
+     "title": "CanSat payload",
+     "summary": "Telemetry, descent control and data logging",
+     "skills": "Embedded, sensors"
+    },
+    {
+     "title": "Composite wing spar design",
+     "summary": "Design and test a composite beam",
+     "skills": "Composites, FEA"
+    },
+    {
+     "title": "Model rocket with recovery system",
+     "summary": "Stability analysis and parachute deployment",
+     "skills": "Rocketry"
+    }
+   ],
+   "Expert": [
+    {
+     "title": "Autonomous drone for crop monitoring",
+     "summary": "Mission planning + image analysis",
+     "skills": "Drones, CV"
+    },
+    {
+     "title": "Hybrid rocket motor design",
+     "summary": "Grain design and performance prediction (simulation)",
+     "skills": "Propulsion"
+    },
+    {
+     "title": "CubeSat subsystem design",
+     "summary": "Power/ADCS/communication subsystem",
+     "skills": "Space systems"
+    },
+    {
+     "title": "eVTOL concept design",
+     "summary": "Sizing, mission analysis and CFD",
+     "skills": "Aircraft design"
+    },
+    {
+     "title": "Fault-tolerant flight control",
+     "summary": "Detect and handle sensor failures",
+     "skills": "GNC, estimation"
+    }
+   ]
+  },
+  "biomedical": {
+   "Beginner": [
+    {
+     "title": "Heart-rate monitor",
+     "summary": "Pulse sensor with display and alerts",
+     "skills": "Arduino, sensors"
+    },
+    {
+     "title": "ECG signal visualisation",
+     "summary": "Filter and plot ECG from a public dataset",
+     "skills": "Python, DSP"
+    },
+    {
+     "title": "Smart pill reminder box",
+     "summary": "Alarms and missed-dose logging",
+     "skills": "Embedded"
+    },
+    {
+     "title": "Low-cost prosthetic hand model",
+     "summary": "3D-printed tendon-driven hand",
+     "skills": "CAD, 3D printing"
+    },
+    {
+     "title": "BMI & health tracker app",
+     "summary": "Simple app with charts",
+     "skills": "App development"
+    }
+   ],
+   "Advanced": [
+    {
+     "title": "Wearable SpO2 & temperature monitor",
+     "summary": "Wireless wearable with app",
+     "skills": "Sensors, BLE"
+    },
+    {
+     "title": "EMG-controlled robotic gripper",
+     "summary": "Muscle signals drive a gripper",
+     "skills": "Biosignals, control"
+    },
+    {
+     "title": "Arrhythmia detection with ML",
+     "summary": "Classify ECG beats",
+     "skills": "DSP, ML"
+    },
+    {
+     "title": "Fall detection for the elderly",
+     "summary": "Accelerometer-based detection and alert",
+     "skills": "Embedded, ML"
+    },
+    {
+     "title": "3D model from CT scans",
+     "summary": "Segment and print an organ model",
+     "skills": "3D Slicer, 3D printing"
+    }
+   ],
+   "Expert": [
+    {
+     "title": "AI-assisted chest X-ray screening",
+     "summary": "Deep learning with explainability",
+     "skills": "Deep learning, ethics"
+    },
+    {
+     "title": "Low-cost portable ultrasound front-end",
+     "summary": "Transducer driving and signal acquisition",
+     "skills": "Analog, DSP"
+    },
+    {
+     "title": "Brain–computer interface speller",
+     "summary": "EEG-based P300 speller",
+     "skills": "EEG, ML"
+    },
+    {
+     "title": "Closed-loop insulin delivery simulator",
+     "summary": "Control of glucose with a model",
+     "skills": "Control, physiology"
+    },
+    {
+     "title": "Smart infusion pump with safety checks",
+     "summary": "Design per IEC 60601 / 62304 principles",
+     "skills": "Embedded, safety"
+    }
+   ]
+  },
+  "instrumentation": {
+   "Beginner": [
+    {
+     "title": "Digital weighing scale",
+     "summary": "Load cell + amplifier + display",
+     "skills": "Sensors, calibration"
+    },
+    {
+     "title": "Temperature data logger",
+     "summary": "Log thermocouple/RTD readings to SD card",
+     "skills": "DAQ"
+    },
+    {
+     "title": "Traffic light controller on PLC",
+     "summary": "Ladder logic with timers",
+     "skills": "PLC (OpenPLC)"
+    },
+    {
+     "title": "Water level indicator & pump control",
+     "summary": "Automatic tank control",
+     "skills": "Sensors, relays"
+    },
+    {
+     "title": "Calibration of a pressure gauge",
+     "summary": "Compare against a reference and plot errors",
+     "skills": "Measurements"
+    }
+   ],
+   "Advanced": [
+    {
+     "title": "SCADA for a bottle-filling plant",
+     "summary": "PLC + HMI + alarms",
+     "skills": "PLC, SCADA"
+    },
+    {
+     "title": "PID temperature controller",
+     "summary": "Tune and compare control strategies",
+     "skills": "Control, embedded"
+    },
+    {
+     "title": "Vibration monitoring system",
+     "summary": "FFT-based condition monitoring",
+     "skills": "DAQ, DSP"
+    },
+    {
+     "title": "Smart greenhouse automation",
+     "summary": "Control humidity, temperature and irrigation",
+     "skills": "IoT, control"
+    },
+    {
+     "title": "Flow measurement test bench",
+     "summary": "Compare orifice, venturi and rotameter",
+     "skills": "Flow instrumentation"
+    }
+   ],
+   "Expert": [
+    {
+     "title": "Model predictive control of a process",
+     "summary": "Simulate MPC vs PID on a multivariable process",
+     "skills": "Advanced control"
+    },
+    {
+     "title": "Safety instrumented function design",
+     "summary": "SIL determination and verification",
+     "skills": "IEC 61511"
+    },
+    {
+     "title": "OPC UA-based IIoT gateway",
+     "summary": "Connect PLCs to a dashboard securely",
+     "skills": "OPC UA, security"
+    },
+    {
+     "title": "Soft sensor using ML",
+     "summary": "Estimate a hard-to-measure variable from others",
+     "skills": "ML, process data"
+    },
+    {
+     "title": "Wireless sensor network for a plant",
+     "summary": "Low-power nodes with gateway and alarms",
+     "skills": "WSN, embedded"
+    }
+   ]
+  }
+ },
+ "commonBooks": [
+  {
+   "title": "Higher Engineering Mathematics",
+   "author": "B.S. Grewal",
+   "subject": "Mathematics",
+   "use": "Exam"
+  },
+  {
+   "title": "Advanced Engineering Mathematics",
+   "author": "Erwin Kreyszig",
+   "subject": "Mathematics",
+   "use": "Reference"
+  },
+  {
+   "title": "A Modern Approach to Verbal & Non-Verbal Reasoning",
+   "author": "R.S. Aggarwal",
+   "subject": "Aptitude",
+   "use": "Placement"
+  },
+  {
+   "title": "Quantitative Aptitude for Competitive Examinations",
+   "author": "R.S. Aggarwal",
+   "subject": "Aptitude",
+   "use": "Placement"
+  },
+  {
+   "title": "Engineering Mechanics: Statics & Dynamics",
+   "author": "Hibbeler",
+   "subject": "Mechanics",
+   "use": "Exam"
+  }
+ ],
+ "tips": [
+  "Research the company's products, recent news and the exact job description before the interview.",
+  "Prepare a 60-second introduction: branch, strongest project, one measurable result, what you want next.",
+  "For every project on your resume, be ready to explain: problem, your role, tools used, result, what you'd change.",
+  "Revise 3-4 core subjects of your branch deeply rather than everything shallowly — interviewers drill down.",
+  "Practise aptitude daily (quant, logical, verbal) — most campus drives start with an online test.",
+  "Use the STAR method (Situation, Task, Action, Result) for HR and behavioural questions.",
+  "Ask one thoughtful question at the end, e.g. about the first 90 days in the role or how the team measures success.",
+  "Keep your GitHub/portfolio link working and your LinkedIn consistent with your resume.",
+  "In group discussions, open or summarise clearly, cite a fact, and invite quieter members in — quality over volume.",
+  "Carry printed resumes, ID, mark sheets and a pen to on-campus drives; check the dress code in the notice."
+ ],
+ "aptitude": [
+  "Percentages & profit/loss",
+  "Time, speed & distance",
+  "Time & work",
+  "Ratio & proportion",
+  "Permutations & combinations",
+  "Probability",
+  "Number series",
+  "Blood relations & directions",
+  "Syllogisms",
+  "Data interpretation",
+  "Reading comprehension",
+  "Sentence correction"
+ ],
+ "branches": {
+  "mechanical": {
+   "name": "Mechanical Engineering",
+   "careers": [
+    "Design & CAD",
+    "Thermal & Energy",
+    "Manufacturing & Production",
+    "Automotive / EV",
+    "Robotics & Mechatronics",
+    "HVAC",
+    "Quality & Six Sigma",
+    "Higher studies / GATE"
+   ],
+   "trends": [
+    {
+     "topic": "Additive manufacturing (metal 3D printing)",
+     "why": "Lightweight, consolidated parts for aerospace, medical and tooling."
+    },
+    {
+     "topic": "Digital twins & simulation-led design",
+     "why": "Virtual testing cuts prototype cost and time."
+    },
+    {
+     "topic": "EV thermal management & battery packs",
+     "why": "Huge demand for cooling, packaging and crash design skills."
+    },
+    {
+     "topic": "Generative design & topology optimisation",
+     "why": "Software proposes optimal geometry from loads and constraints."
+    },
+    {
+     "topic": "Industry 4.0 / smart factories",
+     "why": "IoT sensors, predictive maintenance and automation on shop floors."
+    },
+    {
+     "topic": "Green hydrogen & renewable thermal systems",
+     "why": "Electrolysers, fuel cells and solar thermal need mechanical design."
+    }
+   ],
+   "books": [
+    {
+     "title": "Engineering Thermodynamics",
+     "author": "P.K. Nag",
+     "subject": "Thermodynamics",
+     "use": "Exam"
+    },
+    {
+     "title": "Thermodynamics: An Engineering Approach",
+     "author": "Cengel & Boles",
+     "subject": "Thermodynamics",
+     "use": "Reference"
+    },
+    {
+     "title": "Fluid Mechanics and Hydraulic Machines",
+     "author": "R.K. Bansal",
+     "subject": "Fluid Mechanics",
+     "use": "Exam"
+    },
+    {
+     "title": "Fluid Mechanics",
+     "author": "Frank M. White",
+     "subject": "Fluid Mechanics",
+     "use": "Reference"
+    },
+    {
+     "title": "Strength of Materials",
+     "author": "R.K. Rajput / S.S. Rattan",
+     "subject": "Strength of Materials",
+     "use": "Exam"
+    },
+    {
+     "title": "Mechanics of Materials",
+     "author": "Gere & Goodno",
+     "subject": "Strength of Materials",
+     "use": "Reference"
+    },
+    {
+     "title": "Theory of Machines",
+     "author": "S.S. Rattan",
+     "subject": "Theory of Machines",
+     "use": "Exam"
+    },
+    {
+     "title": "Shigley's Mechanical Engineering Design",
+     "author": "Budynas & Nisbett",
+     "subject": "Machine Design",
+     "use": "Reference"
+    },
+    {
+     "title": "Design of Machine Elements",
+     "author": "V.B. Bhandari",
+     "subject": "Machine Design",
+     "use": "Exam"
+    },
+    {
+     "title": "Heat and Mass Transfer",
+     "author": "Cengel & Ghajar",
+     "subject": "Heat Transfer",
+     "use": "Reference"
+    },
+    {
+     "title": "Manufacturing Engineering and Technology",
+     "author": "Kalpakjian & Schmid",
+     "subject": "Manufacturing",
+     "use": "Reference"
+    },
+    {
+     "title": "Manufacturing Science",
+     "author": "Ghosh & Mallik",
+     "subject": "Manufacturing",
+     "use": "GATE"
+    },
+    {
+     "title": "Industrial Engineering and Operations Management",
+     "author": "O.P. Khanna",
+     "subject": "Industrial Engg.",
+     "use": "GATE"
+    }
+   ],
+   "software": [
+    {
+     "name": "SolidWorks",
+     "use": "3D CAD, assemblies, basic FEA/motion",
+     "license": "Paid (student edition)"
+    },
+    {
+     "name": "Autodesk Fusion",
+     "use": "CAD/CAM/CAE in one tool",
+     "license": "Free for students"
+    },
+    {
+     "name": "FreeCAD",
+     "use": "Parametric 3D CAD",
+     "license": "Free & open source"
+    },
+    {
+     "name": "ANSYS Student",
+     "use": "FEA structural, thermal, CFD (Fluent)",
+     "license": "Free student version (size-limited)"
+    },
+    {
+     "name": "OpenFOAM",
+     "use": "Advanced CFD",
+     "license": "Free & open source"
+    },
+    {
+     "name": "MATLAB / Simulink",
+     "use": "Modelling, controls, vibrations",
+     "license": "Paid (often campus licence)"
+    },
+    {
+     "name": "GNU Octave",
+     "use": "MATLAB-compatible numerical computing",
+     "license": "Free & open source"
+    },
+    {
+     "name": "CalculiX / PrePoMax",
+     "use": "Open-source FEA",
+     "license": "Free & open source"
+    },
+    {
+     "name": "Siemens NX / CATIA",
+     "use": "Industry CAD (auto/aero)",
+     "license": "Paid (student programs exist)"
+    }
+   ],
+   "jobs": [
+    {
+     "role": "Design Engineer (CAD/CAE)",
+     "skills": [
+      "SolidWorks/CATIA",
+      "GD&T",
+      "FEA basics",
+      "DFM"
+     ]
+    },
+    {
+     "role": "EV Battery / Thermal Engineer",
+     "skills": [
+      "Heat transfer",
+      "CFD",
+      "Battery basics",
+      "MATLAB"
+     ]
+    },
+    {
+     "role": "Production / Manufacturing Engineer",
+     "skills": [
+      "Lean",
+      "CNC & processes",
+      "Quality tools",
+      "SAP basics"
+     ]
+    },
+    {
+     "role": "Quality Engineer",
+     "skills": [
+      "Six Sigma",
+      "SPC",
+      "Metrology",
+      "ISO 9001"
+     ]
+    },
+    {
+     "role": "Robotics / Automation Engineer",
+     "skills": [
+      "PLC",
+      "ROS basics",
+      "Kinematics",
+      "Python"
+     ]
+    },
+    {
+     "role": "CFD / Simulation Analyst",
+     "skills": [
+      "ANSYS Fluent/OpenFOAM",
+      "Meshing",
+      "Fluid mechanics"
+     ]
+    }
+   ],
+   "interview_topics": [
+    "Laws of thermodynamics & cycles (Otto, Diesel, Rankine)",
+    "Stress-strain curve & failure theories",
+    "Bernoulli's equation and its limits",
+    "Gears, cams & mechanisms",
+    "Heat exchangers & LMTD",
+    "Manufacturing processes: casting, welding, machining",
+    "GD&T basics",
+    "Materials & heat treatment"
+   ],
+   "feeds": [
+    "https://www.sciencedaily.com/rss/matter_energy/engineering.xml",
+    "https://news.mit.edu/rss/topic/mechanical-engineering"
+   ]
+  },
+  "electrical": {
+   "name": "Electrical Engineering",
+   "careers": [
+    "Power Systems",
+    "Power Electronics & Drives",
+    "Renewable Energy",
+    "EV & Charging",
+    "Control Systems",
+    "Smart Grid",
+    "Higher studies / GATE"
+   ],
+   "trends": [
+    {
+     "topic": "Grid-scale battery storage",
+     "why": "Balances solar/wind; needs protection, BMS and converter skills."
+    },
+    {
+     "topic": "Wide-bandgap power devices (SiC, GaN)",
+     "why": "Smaller, more efficient converters for EVs and chargers."
+    },
+    {
+     "topic": "EV fast-charging infrastructure",
+     "why": "Rapid build-out of DC chargers and grid integration."
+    },
+    {
+     "topic": "Smart grids & advanced metering",
+     "why": "Digital grids with real-time monitoring and demand response."
+    },
+    {
+     "topic": "HVDC transmission",
+     "why": "Long-distance, low-loss transmission of renewable power."
+    },
+    {
+     "topic": "Microgrids & rooftop solar",
+     "why": "Distributed generation for campuses, villages and industry."
+    }
+   ],
+   "books": [
+    {
+     "title": "Electrical Machinery",
+     "author": "P.S. Bimbhra",
+     "subject": "Electrical Machines",
+     "use": "Exam"
+    },
+    {
+     "title": "Electric Machinery",
+     "author": "Fitzgerald & Kingsley",
+     "subject": "Electrical Machines",
+     "use": "Reference"
+    },
+    {
+     "title": "Modern Power System Analysis",
+     "author": "Nagrath & Kothari",
+     "subject": "Power Systems",
+     "use": "Exam"
+    },
+    {
+     "title": "Power System Analysis",
+     "author": "Hadi Saadat",
+     "subject": "Power Systems",
+     "use": "Reference"
+    },
+    {
+     "title": "Power Electronics",
+     "author": "P.S. Bimbhra",
+     "subject": "Power Electronics",
+     "use": "Exam"
+    },
+    {
+     "title": "Power Electronics: Circuits, Devices & Applications",
+     "author": "M.H. Rashid",
+     "subject": "Power Electronics",
+     "use": "Reference"
+    },
+    {
+     "title": "Control Systems Engineering",
+     "author": "Nagrath & Gopal",
+     "subject": "Control Systems",
+     "use": "Exam"
+    },
+    {
+     "title": "Modern Control Engineering",
+     "author": "Katsuhiko Ogata",
+     "subject": "Control Systems",
+     "use": "Reference"
+    },
+    {
+     "title": "Engineering Circuit Analysis",
+     "author": "Hayt, Kemmerly & Durbin",
+     "subject": "Network Theory",
+     "use": "Reference"
+    },
+    {
+     "title": "Electrical & Electronic Measurements",
+     "author": "A.K. Sawhney",
+     "subject": "Measurements",
+     "use": "Exam"
+    },
+    {
+     "title": "Elements of Electromagnetics",
+     "author": "Matthew Sadiku",
+     "subject": "Electromagnetics",
+     "use": "GATE"
+    }
+   ],
+   "software": [
+    {
+     "name": "MATLAB / Simulink (Simscape Electrical)",
+     "use": "Machines, drives, power system models",
+     "license": "Paid (often campus licence)"
+    },
+    {
+     "name": "PSCAD",
+     "use": "Electromagnetic transients",
+     "license": "Paid (free limited edition)"
+    },
+    {
+     "name": "ETAP",
+     "use": "Load flow, short circuit, protection",
+     "license": "Paid"
+    },
+    {
+     "name": "PowerWorld Simulator",
+     "use": "Power flow visualisation",
+     "license": "Free educational version"
+    },
+    {
+     "name": "LTspice",
+     "use": "Circuit & converter simulation",
+     "license": "Free"
+    },
+    {
+     "name": "OpenModelica",
+     "use": "Multi-domain system modelling",
+     "license": "Free & open source"
+    },
+    {
+     "name": "pandapower (Python)",
+     "use": "Power system analysis in Python",
+     "license": "Free & open source"
+    },
+    {
+     "name": "PLECS",
+     "use": "Power electronics simulation",
+     "license": "Paid (student licences)"
+    }
+   ],
+   "jobs": [
+    {
+     "role": "Power Systems Engineer",
+     "skills": [
+      "Load flow",
+      "Protection",
+      "ETAP/PSCAD",
+      "Grid codes"
+     ]
+    },
+    {
+     "role": "Power Electronics Engineer",
+     "skills": [
+      "Converter design",
+      "Magnetics",
+      "PCB basics",
+      "LTspice/PLECS"
+     ]
+    },
+    {
+     "role": "Solar / Renewable Design Engineer",
+     "skills": [
+      "PVsyst",
+      "Sizing",
+      "AutoCAD",
+      "Grid connection"
+     ]
+    },
+    {
+     "role": "EV Charging / BMS Engineer",
+     "skills": [
+      "Battery chemistry",
+      "CAN",
+      "Embedded C",
+      "Safety standards"
+     ]
+    },
+    {
+     "role": "Electrical Design Engineer (Buildings)",
+     "skills": [
+      "Load calculation",
+      "Cable sizing",
+      "AutoCAD",
+      "IS/IEC codes"
+     ]
+    }
+   ],
+   "interview_topics": [
+    "Transformer working, losses & efficiency",
+    "Induction motor torque-speed curve",
+    "Per-unit system",
+    "Fault analysis & protection relays",
+    "Rectifiers, choppers, inverters",
+    "Stability (Bode, Nyquist, root locus)",
+    "Power factor & correction",
+    "KVL/KCL, Thevenin/Norton"
+   ],
+   "feeds": [
+    "https://spectrum.ieee.org/feeds/topic/energy.rss",
+    "https://www.sciencedaily.com/rss/matter_energy/electricity.xml"
+   ]
+  },
+  "electronics": {
+   "name": "Electronics & Communication Engineering",
+   "careers": [
+    "VLSI / Chip Design",
+    "Embedded Systems & IoT",
+    "Telecom / 5G-6G",
+    "Signal Processing",
+    "RF & Microwave",
+    "Semiconductors",
+    "Higher studies / GATE"
+   ],
+   "trends": [
+    {
+     "topic": "Semiconductor manufacturing & chip design in India",
+     "why": "New fabs/OSAT units and design centres are hiring VLSI talent."
+    },
+    {
+     "topic": "RISC-V open processors",
+     "why": "Open ISA lets students design and verify real CPUs."
+    },
+    {
+     "topic": "Edge AI / TinyML",
+     "why": "Running ML on microcontrollers and low-power chips."
+    },
+    {
+     "topic": "5G-Advanced and 6G research",
+     "why": "mmWave, massive MIMO and integrated sensing."
+    },
+    {
+     "topic": "Chiplets & advanced packaging",
+     "why": "Combining dies for performance beyond Moore's law."
+    },
+    {
+     "topic": "Satellite IoT & LEO constellations",
+     "why": "Connectivity for remote areas and asset tracking."
+    }
+   ],
+   "books": [
+    {
+     "title": "Microelectronic Circuits",
+     "author": "Sedra & Smith",
+     "subject": "Analog Electronics",
+     "use": "Reference"
+    },
+    {
+     "title": "Electronic Devices and Circuit Theory",
+     "author": "Boylestad & Nashelsky",
+     "subject": "Electronic Devices",
+     "use": "Exam"
+    },
+    {
+     "title": "Digital Design",
+     "author": "M. Morris Mano",
+     "subject": "Digital Electronics",
+     "use": "Exam"
+    },
+    {
+     "title": "Signals and Systems",
+     "author": "Oppenheim & Willsky",
+     "subject": "Signals & Systems",
+     "use": "Reference"
+    },
+    {
+     "title": "Communication Systems",
+     "author": "Simon Haykin",
+     "subject": "Communication",
+     "use": "Reference"
+    },
+    {
+     "title": "Modern Digital and Analog Communication Systems",
+     "author": "B.P. Lathi",
+     "subject": "Communication",
+     "use": "Exam"
+    },
+    {
+     "title": "Network Analysis",
+     "author": "M.E. Van Valkenburg",
+     "subject": "Networks",
+     "use": "GATE"
+    },
+    {
+     "title": "CMOS VLSI Design",
+     "author": "Weste & Harris",
+     "subject": "VLSI",
+     "use": "Reference"
+    },
+    {
+     "title": "Digital Signal Processing",
+     "author": "Proakis & Manolakis",
+     "subject": "DSP",
+     "use": "Reference"
+    },
+    {
+     "title": "The 8051 Microcontroller and Embedded Systems",
+     "author": "Mazidi",
+     "subject": "Microcontrollers",
+     "use": "Exam"
+    },
+    {
+     "title": "Engineering Electromagnetics",
+     "author": "Hayt & Buck",
+     "subject": "Electromagnetics",
+     "use": "Exam"
+    }
+   ],
+   "software": [
+    {
+     "name": "KiCad",
+     "use": "Schematic & PCB design",
+     "license": "Free & open source"
+    },
+    {
+     "name": "LTspice / ngspice",
+     "use": "Analog circuit simulation",
+     "license": "Free"
+    },
+    {
+     "name": "Proteus",
+     "use": "Microcontroller + circuit co-simulation",
+     "license": "Paid (demo available)"
+    },
+    {
+     "name": "Xilinx Vivado / Intel Quartus",
+     "use": "FPGA design & synthesis",
+     "license": "Free editions"
+    },
+    {
+     "name": "Icarus Verilog + GTKWave",
+     "use": "Verilog simulation & waveforms",
+     "license": "Free & open source"
+    },
+    {
+     "name": "GNU Radio",
+     "use": "Software-defined radio & DSP",
+     "license": "Free & open source"
+    },
+    {
+     "name": "MATLAB (Signal/Comms toolboxes)",
+     "use": "DSP & communication systems",
+     "license": "Paid (often campus licence)"
+    },
+    {
+     "name": "Arduino IDE / PlatformIO",
+     "use": "Embedded programming",
+     "license": "Free"
+    },
+    {
+     "name": "Wokwi",
+     "use": "Embedded simulation (Arduino/ESP32)",
+     "license": "Free tier (online)"
+    }
+   ],
+   "jobs": [
+    {
+     "role": "VLSI Design / Verification Engineer",
+     "skills": [
+      "Verilog/SystemVerilog",
+      "UVM",
+      "STA basics",
+      "Digital design"
+     ]
+    },
+    {
+     "role": "Embedded Software Engineer",
+     "skills": [
+      "Embedded C",
+      "RTOS",
+      "ARM Cortex-M",
+      "Communication protocols"
+     ]
+    },
+    {
+     "role": "IoT Developer",
+     "skills": [
+      "ESP32",
+      "MQTT",
+      "Sensors",
+      "Cloud basics"
+     ]
+    },
+    {
+     "role": "RF / Telecom Engineer",
+     "skills": [
+      "RF fundamentals",
+      "Antennas",
+      "4G/5G protocols",
+      "Test equipment"
+     ]
+    },
+    {
+     "role": "Hardware / PCB Design Engineer",
+     "skills": [
+      "KiCad/Altium",
+      "Signal integrity",
+      "Power design",
+      "DFM"
+     ]
+    }
+   ],
+   "interview_topics": [
+    "BJT/MOSFET operation & biasing",
+    "Op-amp circuits",
+    "Combinational vs sequential logic, FSMs",
+    "Setup & hold time",
+    "Sampling theorem & aliasing",
+    "Modulation (AM/FM/QAM)",
+    "UART/SPI/I2C",
+    "CMOS inverter characteristics"
+   ],
+   "feeds": [
+    "https://spectrum.ieee.org/feeds/topic/semiconductors.rss",
+    "https://rss.arxiv.org/rss/eess.SP"
+   ]
+  },
+  "computer": {
+   "name": "Computer Science & IT",
+   "careers": [
+    "Software Development",
+    "AI / Machine Learning",
+    "Data Science",
+    "Cybersecurity",
+    "Cloud & DevOps",
+    "Web & Mobile",
+    "Higher studies / GATE"
+   ],
+   "trends": [
+    {
+     "topic": "AI agents & small/local LLMs",
+     "why": "On-device models (like the one in this app) and tool-using agents."
+    },
+    {
+     "topic": "Retrieval-augmented generation (RAG)",
+     "why": "Grounding AI answers in documents and databases."
+    },
+    {
+     "topic": "Platform engineering & cloud-native",
+     "why": "Kubernetes, IaC and internal developer platforms."
+    },
+    {
+     "topic": "Zero-trust security & supply-chain security",
+     "why": "Securing identities, dependencies and builds."
+    },
+    {
+     "topic": "Rust & memory-safe systems programming",
+     "why": "Industry shift away from memory-unsafe code."
+    },
+    {
+     "topic": "Data engineering & lakehouses",
+     "why": "Pipelines that feed analytics and ML."
+    }
+   ],
+   "books": [
+    {
+     "title": "Introduction to Algorithms (CLRS)",
+     "author": "Cormen, Leiserson, Rivest & Stein",
+     "subject": "Algorithms",
+     "use": "Reference"
+    },
+    {
+     "title": "Data Structures Using C",
+     "author": "Reema Thareja",
+     "subject": "Data Structures",
+     "use": "Exam"
+    },
+    {
+     "title": "Operating System Concepts",
+     "author": "Silberschatz, Galvin & Gagne",
+     "subject": "Operating Systems",
+     "use": "Exam"
+    },
+    {
+     "title": "Database System Concepts",
+     "author": "Silberschatz, Korth & Sudarshan",
+     "subject": "DBMS",
+     "use": "Exam"
+    },
+    {
+     "title": "Computer Networking: A Top-Down Approach",
+     "author": "Kurose & Ross",
+     "subject": "Networks",
+     "use": "Reference"
+    },
+    {
+     "title": "Computer Organization and Design",
+     "author": "Patterson & Hennessy",
+     "subject": "Computer Architecture",
+     "use": "Reference"
+    },
+    {
+     "title": "Introduction to the Theory of Computation",
+     "author": "Michael Sipser",
+     "subject": "Theory of Computation",
+     "use": "GATE"
+    },
+    {
+     "title": "Compilers: Principles, Techniques & Tools",
+     "author": "Aho, Lam, Sethi & Ullman",
+     "subject": "Compilers",
+     "use": "Reference"
+    },
+    {
+     "title": "Discrete Mathematics and Its Applications",
+     "author": "Kenneth Rosen",
+     "subject": "Discrete Maths",
+     "use": "GATE"
+    },
+    {
+     "title": "Cracking the Coding Interview",
+     "author": "Gayle Laakmann McDowell",
+     "subject": "Placements",
+     "use": "Placement"
+    },
+    {
+     "title": "Hands-On Machine Learning",
+     "author": "Aurélien Géron",
+     "subject": "Machine Learning",
+     "use": "Reference"
+    }
+   ],
+   "software": [
+    {
+     "name": "VS Code",
+     "use": "Code editor for every language",
+     "license": "Free"
+    },
+    {
+     "name": "Git + GitHub",
+     "use": "Version control & collaboration",
+     "license": "Free"
+    },
+    {
+     "name": "Docker",
+     "use": "Containers for reproducible environments",
+     "license": "Free for personal/education"
+    },
+    {
+     "name": "Cisco Packet Tracer",
+     "use": "Network simulation",
+     "license": "Free (Cisco NetAcad account)"
+    },
+    {
+     "name": "GNS3",
+     "use": "Advanced network emulation",
+     "license": "Free & open source"
+    },
+    {
+     "name": "Wireshark",
+     "use": "Packet analysis",
+     "license": "Free & open source"
+    },
+    {
+     "name": "Jupyter + scikit-learn/PyTorch",
+     "use": "Data science & ML experiments",
+     "license": "Free & open source"
+    },
+    {
+     "name": "Ollama",
+     "use": "Run LLMs locally",
+     "license": "Free & open source"
+    },
+    {
+     "name": "VirtualBox",
+     "use": "Virtual machines (Linux, OS labs)",
+     "license": "Free"
+    }
+   ],
+   "jobs": [
+    {
+     "role": "Software Development Engineer",
+     "skills": [
+      "DSA",
+      "One language deeply",
+      "System design basics",
+      "Git"
+     ]
+    },
+    {
+     "role": "ML / AI Engineer",
+     "skills": [
+      "Python",
+      "PyTorch",
+      "LLMs & RAG",
+      "MLOps basics"
+     ]
+    },
+    {
+     "role": "Data Analyst / Scientist",
+     "skills": [
+      "SQL",
+      "Python/pandas",
+      "Statistics",
+      "Power BI/Tableau"
+     ]
+    },
+    {
+     "role": "Cloud / DevOps Engineer",
+     "skills": [
+      "Linux",
+      "Docker/Kubernetes",
+      "CI/CD",
+      "AWS/Azure/GCP"
+     ]
+    },
+    {
+     "role": "Cybersecurity Analyst",
+     "skills": [
+      "Networking",
+      "SIEM",
+      "OWASP Top 10",
+      "Scripting"
+     ]
+    },
+    {
+     "role": "Full-Stack Developer",
+     "skills": [
+      "JavaScript/TypeScript",
+      "React",
+      "REST APIs",
+      "Databases"
+     ]
+    }
+   ],
+   "interview_topics": [
+    "Arrays, strings, hashing, two pointers",
+    "Trees, graphs, BFS/DFS",
+    "Dynamic programming",
+    "OOP principles",
+    "DBMS normalisation & SQL joins",
+    "OS: processes, threads, deadlock, paging",
+    "Networking: TCP vs UDP, HTTP, DNS",
+    "Basic system design (URL shortener, rate limiter)"
+   ],
+   "feeds": [
+    "https://rss.arxiv.org/rss/cs.AI",
+    "https://spectrum.ieee.org/feeds/topic/computing.rss"
+   ]
+  },
+  "civil": {
+   "name": "Civil Engineering",
+   "careers": [
+    "Structural Engineering",
+    "Geotechnical",
+    "Transportation",
+    "Construction Management",
+    "Water Resources & Environment",
+    "Urban Planning / GIS",
+    "Higher studies / GATE / ESE"
+   ],
+   "trends": [
+    {
+     "topic": "BIM (Building Information Modelling)",
+     "why": "3D/4D/5D models are now expected on large projects."
+    },
+    {
+     "topic": "Low-carbon & geopolymer concrete",
+     "why": "Cement is a major CO2 source; greener mixes are growing."
+    },
+    {
+     "topic": "Smart cities & structural health monitoring",
+     "why": "Sensors and IoT track bridges and buildings."
+    },
+    {
+     "topic": "Metro rail, expressways & tunnelling",
+     "why": "Large public infrastructure pipelines need engineers."
+    },
+    {
+     "topic": "Drones & GIS for surveying",
+     "why": "Faster, more accurate surveys and progress tracking."
+    },
+    {
+     "topic": "Climate-resilient & flood-resistant design",
+     "why": "Designing for extreme rainfall and heat."
+    }
+   ],
+   "books": [
+    {
+     "title": "Strength of Materials",
+     "author": "R.K. Bansal",
+     "subject": "Strength of Materials",
+     "use": "Exam"
+    },
+    {
+     "title": "Reinforced Concrete Design",
+     "author": "Pillai & Menon",
+     "subject": "RCC Design",
+     "use": "Exam"
+    },
+    {
+     "title": "Limit State Design",
+     "author": "A.K. Jain",
+     "subject": "RCC Design",
+     "use": "Reference"
+    },
+    {
+     "title": "Design of Steel Structures",
+     "author": "S.K. Duggal / N. Subramanian",
+     "subject": "Steel Design",
+     "use": "Exam"
+    },
+    {
+     "title": "Soil Mechanics and Foundations",
+     "author": "B.C. Punmia",
+     "subject": "Geotechnical",
+     "use": "Exam"
+    },
+    {
+     "title": "Basic and Applied Soil Mechanics",
+     "author": "Gopal Ranjan & A.S.R. Rao",
+     "subject": "Geotechnical",
+     "use": "GATE"
+    },
+    {
+     "title": "Highway Engineering",
+     "author": "Khanna & Justo",
+     "subject": "Transportation",
+     "use": "Exam"
+    },
+    {
+     "title": "Environmental Engineering (Vol. I & II)",
+     "author": "S.K. Garg",
+     "subject": "Environmental",
+     "use": "Exam"
+    },
+    {
+     "title": "Structural Analysis",
+     "author": "R.C. Hibbeler",
+     "subject": "Structural Analysis",
+     "use": "Reference"
+    },
+    {
+     "title": "Surveying (Vol. I-III)",
+     "author": "B.C. Punmia",
+     "subject": "Surveying",
+     "use": "Exam"
+    },
+    {
+     "title": "IS 456:2000 & IS 800:2007 (code books)",
+     "author": "Bureau of Indian Standards",
+     "subject": "Codes",
+     "use": "Reference"
+    }
+   ],
+   "software": [
+    {
+     "name": "AutoCAD",
+     "use": "2D drafting & drawings",
+     "license": "Free for students (Autodesk Education)"
+    },
+    {
+     "name": "Revit",
+     "use": "BIM modelling",
+     "license": "Free for students (Autodesk Education)"
+    },
+    {
+     "name": "STAAD.Pro",
+     "use": "Structural analysis & design",
+     "license": "Paid (student licences)"
+    },
+    {
+     "name": "ETABS / SAP2000",
+     "use": "Building & general structural analysis",
+     "license": "Paid (student licences)"
+    },
+    {
+     "name": "QGIS",
+     "use": "GIS mapping & analysis",
+     "license": "Free & open source"
+    },
+    {
+     "name": "Primavera P6 / MS Project",
+     "use": "Construction scheduling",
+     "license": "Paid"
+    },
+    {
+     "name": "GanttProject / ProjectLibre",
+     "use": "Open-source scheduling",
+     "license": "Free & open source"
+    },
+    {
+     "name": "HEC-RAS / EPANET",
+     "use": "Hydraulics & water network modelling",
+     "license": "Free"
+    },
+    {
+     "name": "OpenSees",
+     "use": "Earthquake / nonlinear structural simulation",
+     "license": "Free & open source"
+    }
+   ],
+   "jobs": [
+    {
+     "role": "Site / Construction Engineer",
+     "skills": [
+      "Execution",
+      "Quantity estimation",
+      "Quality control",
+      "Safety"
+     ]
+    },
+    {
+     "role": "Structural Design Engineer",
+     "skills": [
+      "STAAD/ETABS",
+      "IS codes",
+      "RCC & steel design"
+     ]
+    },
+    {
+     "role": "BIM Modeller / Coordinator",
+     "skills": [
+      "Revit",
+      "Navisworks",
+      "Clash detection"
+     ]
+    },
+    {
+     "role": "Planning & Billing Engineer",
+     "skills": [
+      "Primavera/MS Project",
+      "BOQ",
+      "Rate analysis",
+      "Excel"
+     ]
+    },
+    {
+     "role": "GIS / Survey Engineer",
+     "skills": [
+      "QGIS/ArcGIS",
+      "Total station",
+      "Drone mapping"
+     ]
+    }
+   ],
+   "interview_topics": [
+    "Types of foundations & when to use them",
+    "Slump test, concrete grades, curing",
+    "Bending moment & shear force diagrams",
+    "Limit state vs working stress method",
+    "Soil classification & bearing capacity",
+    "Bar bending schedule",
+    "Pavement types",
+    "Water treatment process"
+   ],
+   "feeds": [
+    "https://www.sciencedaily.com/rss/matter_energy/civil_engineering.xml",
+    "https://news.mit.edu/rss/topic/civil-and-environmental-engineering"
+   ]
+  },
+  "chemical": {
+   "name": "Chemical Engineering",
+   "careers": [
+    "Process Engineering",
+    "Petroleum & Refining",
+    "Pharmaceuticals",
+    "Green Hydrogen & Energy",
+    "Polymers & Materials",
+    "Environmental / Water",
+    "Higher studies / GATE"
+   ],
+   "trends": [
+    {
+     "topic": "Green hydrogen & electrolysers",
+     "why": "Process design for clean fuels and ammonia."
+    },
+    {
+     "topic": "Carbon capture, utilisation & storage",
+     "why": "Decarbonising cement, steel and refineries."
+    },
+    {
+     "topic": "Battery materials & recycling",
+     "why": "Lithium processing and recovery from used cells."
+    },
+    {
+     "topic": "Process digitalisation & APC",
+     "why": "Advanced process control and digital twins of plants."
+    },
+    {
+     "topic": "Sustainable polymers & bioplastics",
+     "why": "Replacing petroleum-based plastics."
+    },
+    {
+     "topic": "Continuous pharmaceutical manufacturing",
+     "why": "Faster, more consistent drug production."
+    }
+   ],
+   "books": [
+    {
+     "title": "Unit Operations of Chemical Engineering",
+     "author": "McCabe, Smith & Harriott",
+     "subject": "Unit Operations",
+     "use": "Reference"
+    },
+    {
+     "title": "Chemical Reaction Engineering",
+     "author": "Octave Levenspiel",
+     "subject": "Reaction Engineering",
+     "use": "Exam"
+    },
+    {
+     "title": "Elements of Chemical Reaction Engineering",
+     "author": "H. Scott Fogler",
+     "subject": "Reaction Engineering",
+     "use": "Reference"
+    },
+    {
+     "title": "Introduction to Chemical Engineering Thermodynamics",
+     "author": "Smith, Van Ness & Abbott",
+     "subject": "Thermodynamics",
+     "use": "Exam"
+    },
+    {
+     "title": "Transport Phenomena",
+     "author": "Bird, Stewart & Lightfoot",
+     "subject": "Transport Phenomena",
+     "use": "Reference"
+    },
+    {
+     "title": "Mass Transfer Operations",
+     "author": "Robert Treybal",
+     "subject": "Mass Transfer",
+     "use": "Exam"
+    },
+    {
+     "title": "Process Systems Analysis and Control",
+     "author": "Coughanowr & LeBlanc",
+     "subject": "Process Control",
+     "use": "Exam"
+    },
+    {
+     "title": "Stoichiometry",
+     "author": "Bhatt & Thakore",
+     "subject": "Process Calculations",
+     "use": "GATE"
+    },
+    {
+     "title": "Perry's Chemical Engineers' Handbook",
+     "author": "Perry & Green",
+     "subject": "Handbook",
+     "use": "Reference"
+    },
+    {
+     "title": "Plant Design and Economics for Chemical Engineers",
+     "author": "Peters & Timmerhaus",
+     "subject": "Plant Design",
+     "use": "Reference"
+    }
+   ],
+   "software": [
+    {
+     "name": "DWSIM",
+     "use": "Process simulation (Aspen-like)",
+     "license": "Free & open source"
+    },
+    {
+     "name": "Aspen Plus / HYSYS",
+     "use": "Industry-standard process simulation",
+     "license": "Paid (university licences)"
+    },
+    {
+     "name": "COCO Simulator",
+     "use": "Steady-state process simulation",
+     "license": "Free"
+    },
+    {
+     "name": "MATLAB / GNU Octave",
+     "use": "Reactor & transport models",
+     "license": "Paid / Free"
+    },
+    {
+     "name": "COMSOL Multiphysics",
+     "use": "Coupled transport & reaction physics",
+     "license": "Paid"
+    },
+    {
+     "name": "Cantera (Python)",
+     "use": "Chemical kinetics & thermodynamics",
+     "license": "Free & open source"
+    },
+    {
+     "name": "OpenFOAM",
+     "use": "Reactive flow CFD",
+     "license": "Free & open source"
+    }
+   ],
+   "jobs": [
+    {
+     "role": "Process Engineer",
+     "skills": [
+      "Mass & energy balance",
+      "Aspen/DWSIM",
+      "P&IDs",
+      "HAZOP basics"
+     ]
+    },
+    {
+     "role": "Production Engineer (Refinery/Petrochem)",
+     "skills": [
+      "Unit operations",
+      "Safety",
+      "DCS basics"
+     ]
+    },
+    {
+     "role": "Pharma Process / QA Engineer",
+     "skills": [
+      "GMP",
+      "Validation",
+      "Batch processes"
+     ]
+    },
+    {
+     "role": "Process Safety Engineer",
+     "skills": [
+      "HAZOP",
+      "Risk assessment",
+      "Relief systems"
+     ]
+    },
+    {
+     "role": "R&D / Materials Engineer",
+     "skills": [
+      "Lab techniques",
+      "Characterisation",
+      "Data analysis"
+     ]
+    }
+   ],
+   "interview_topics": [
+    "Material & energy balances",
+    "Distillation (McCabe-Thiele)",
+    "CSTR vs PFR",
+    "Heat exchanger design",
+    "Reynolds number & flow regimes",
+    "PID control",
+    "Raoult's law & VLE",
+    "Process safety & HAZOP"
+   ],
+   "feeds": [
+    "https://www.sciencedaily.com/rss/matter_energy/chemistry.xml",
+    "https://news.mit.edu/rss/topic/chemical-engineering"
+   ]
+  },
+  "aerospace": {
+   "name": "Aerospace Engineering",
+   "careers": [
+    "Aerodynamics & CFD",
+    "Propulsion",
+    "Structures & Materials",
+    "Avionics & GNC",
+    "Space Systems",
+    "UAV / Drones",
+    "Higher studies / GATE"
+   ],
+   "trends": [
+    {
+     "topic": "Private space launch & small satellites",
+     "why": "India's opened space sector has many startups."
+    },
+    {
+     "topic": "Drones & urban air mobility (eVTOL)",
+     "why": "Delivery, mapping and air taxi prototypes."
+    },
+    {
+     "topic": "Reusable rockets",
+     "why": "Lower launch costs via recovery and reflight."
+    },
+    {
+     "topic": "Sustainable aviation fuel & electric aircraft",
+     "why": "Decarbonising air travel."
+    },
+    {
+     "topic": "Composite structures & additive parts",
+     "why": "Lighter airframes and engine components."
+    }
+   ],
+   "books": [
+    {
+     "title": "Fundamentals of Aerodynamics",
+     "author": "John D. Anderson",
+     "subject": "Aerodynamics",
+     "use": "Reference"
+    },
+    {
+     "title": "Introduction to Flight",
+     "author": "John D. Anderson",
+     "subject": "Flight Mechanics",
+     "use": "Exam"
+    },
+    {
+     "title": "Mechanics and Thermodynamics of Propulsion",
+     "author": "Hill & Peterson",
+     "subject": "Propulsion",
+     "use": "Reference"
+    },
+    {
+     "title": "Rocket Propulsion Elements",
+     "author": "Sutton & Biblarz",
+     "subject": "Rocket Propulsion",
+     "use": "Reference"
+    },
+    {
+     "title": "Aircraft Structures for Engineering Students",
+     "author": "T.H.G. Megson",
+     "subject": "Structures",
+     "use": "Exam"
+    },
+    {
+     "title": "Orbital Mechanics for Engineering Students",
+     "author": "Howard Curtis",
+     "subject": "Space Mechanics",
+     "use": "Reference"
+    },
+    {
+     "title": "Aircraft Performance & Design",
+     "author": "John D. Anderson",
+     "subject": "Aircraft Design",
+     "use": "GATE"
+    }
+   ],
+   "software": [
+    {
+     "name": "XFLR5",
+     "use": "Airfoil & wing analysis",
+     "license": "Free & open source"
+    },
+    {
+     "name": "OpenVSP",
+     "use": "Parametric aircraft geometry",
+     "license": "Free & open source"
+    },
+    {
+     "name": "SU2",
+     "use": "Aerospace CFD",
+     "license": "Free & open source"
+    },
+    {
+     "name": "ANSYS Fluent / Mechanical",
+     "use": "CFD and structural FEA",
+     "license": "Free student version"
+    },
+    {
+     "name": "GMAT",
+     "use": "Orbit & mission design (NASA)",
+     "license": "Free & open source"
+    },
+    {
+     "name": "MATLAB / Simulink (Aerospace Blockset)",
+     "use": "Flight dynamics & GNC",
+     "license": "Paid (campus licence)"
+    },
+    {
+     "name": "ArduPilot SITL / PX4",
+     "use": "Drone autopilot simulation",
+     "license": "Free & open source"
+    }
+   ],
+   "jobs": [
+    {
+     "role": "Aerodynamics / CFD Engineer",
+     "skills": [
+      "CFD",
+      "Meshing",
+      "Wind tunnel basics"
+     ]
+    },
+    {
+     "role": "Structures / Stress Engineer",
+     "skills": [
+      "FEA",
+      "Composites",
+      "Fatigue"
+     ]
+    },
+    {
+     "role": "GNC / Flight Control Engineer",
+     "skills": [
+      "Control theory",
+      "Simulink",
+      "Kalman filters"
+     ]
+    },
+    {
+     "role": "Drone / UAV Engineer",
+     "skills": [
+      "PX4/ArduPilot",
+      "Embedded",
+      "Sensor fusion"
+     ]
+    },
+    {
+     "role": "Satellite Systems Engineer",
+     "skills": [
+      "Orbital mechanics",
+      "Subsystems",
+      "Systems engineering"
+     ]
+    }
+   ],
+   "interview_topics": [
+    "Lift, drag & airfoil nomenclature",
+    "Bernoulli vs Newton explanations of lift",
+    "Stall & angle of attack",
+    "Specific impulse & rocket equation",
+    "Kepler's laws & orbits",
+    "Stability derivatives",
+    "Jet engine types"
+   ],
+   "feeds": [
+    "https://www.nasa.gov/news-release/feed/",
+    "https://www.sciencedaily.com/rss/space_time.xml"
+   ]
+  },
+  "biomedical": {
+   "name": "Biomedical / Biotechnology Engineering",
+   "careers": [
+    "Medical Devices",
+    "Clinical Engineering",
+    "Biomaterials",
+    "Medical Imaging",
+    "Bioinformatics",
+    "Regulatory Affairs",
+    "Higher studies"
+   ],
+   "trends": [
+    {
+     "topic": "AI in medical imaging",
+     "why": "Assisted diagnosis on X-ray, CT and MRI."
+    },
+    {
+     "topic": "Wearables & remote monitoring",
+     "why": "Continuous ECG, SpO2 and glucose tracking."
+    },
+    {
+     "topic": "3D-printed implants & prosthetics",
+     "why": "Patient-specific, low-cost devices."
+    },
+    {
+     "topic": "Point-of-care diagnostics",
+     "why": "Low-cost tests for rural healthcare."
+    },
+    {
+     "topic": "Medical device regulation & quality",
+     "why": "Growing demand for ISO 13485 and regulatory skills."
+    }
+   ],
+   "books": [
+    {
+     "title": "Medical Instrumentation: Application and Design",
+     "author": "John G. Webster",
+     "subject": "Instrumentation",
+     "use": "Reference"
+    },
+    {
+     "title": "Handbook of Biomedical Instrumentation",
+     "author": "R.S. Khandpur",
+     "subject": "Instrumentation",
+     "use": "Exam"
+    },
+    {
+     "title": "Biomaterials Science",
+     "author": "Ratner et al.",
+     "subject": "Biomaterials",
+     "use": "Reference"
+    },
+    {
+     "title": "Principles of Anatomy and Physiology",
+     "author": "Tortora & Derrickson",
+     "subject": "Physiology",
+     "use": "Exam"
+    },
+    {
+     "title": "Fundamentals of Medical Imaging",
+     "author": "Paul Suetens",
+     "subject": "Imaging",
+     "use": "Reference"
+    },
+    {
+     "title": "Biomechanics: Mechanical Properties of Living Tissues",
+     "author": "Y.C. Fung",
+     "subject": "Biomechanics",
+     "use": "Reference"
+    }
+   ],
+   "software": [
+    {
+     "name": "3D Slicer",
+     "use": "Medical image visualisation & segmentation",
+     "license": "Free & open source"
+    },
+    {
+     "name": "OpenSim",
+     "use": "Musculoskeletal simulation",
+     "license": "Free & open source"
+    },
+    {
+     "name": "MATLAB (Signal/Image toolboxes)",
+     "use": "ECG/EEG & image processing",
+     "license": "Paid (campus licence)"
+    },
+    {
+     "name": "LabVIEW",
+     "use": "Instrumentation & data acquisition",
+     "license": "Paid (community edition)"
+    },
+    {
+     "name": "FreeCAD / Fusion",
+     "use": "Device & prosthetic design",
+     "license": "Free / Free for students"
+    },
+    {
+     "name": "Python (MNE, scikit-image)",
+     "use": "Biosignal & image analysis",
+     "license": "Free & open source"
+    }
+   ],
+   "jobs": [
+    {
+     "role": "Medical Device Design Engineer",
+     "skills": [
+      "CAD",
+      "Electronics",
+      "ISO 13485",
+      "Testing"
+     ]
+    },
+    {
+     "role": "Clinical / Biomedical Service Engineer",
+     "skills": [
+      "Equipment maintenance",
+      "Calibration",
+      "Safety"
+     ]
+    },
+    {
+     "role": "Regulatory Affairs Associate",
+     "skills": [
+      "CDSCO/FDA basics",
+      "Documentation",
+      "Risk management"
+     ]
+    },
+    {
+     "role": "Biomedical Data Analyst",
+     "skills": [
+      "Python",
+      "Signal processing",
+      "Statistics"
+     ]
+    }
+   ],
+   "interview_topics": [
+    "ECG generation & lead systems",
+    "Biopotential amplifiers",
+    "Imaging modalities compared",
+    "Biocompatibility",
+    "Electrical safety in hospitals",
+    "Basic physiology of heart & lungs"
+   ],
+   "feeds": [
+    "https://www.sciencedaily.com/rss/health_medicine/medical_devices.xml",
+    "https://www.sciencedaily.com/rss/matter_energy/biomedical_engineering.xml"
+   ]
+  },
+  "instrumentation": {
+   "name": "Instrumentation & Control Engineering",
+   "careers": [
+    "Process Automation",
+    "PLC/SCADA/DCS",
+    "Control Systems",
+    "Industrial IoT",
+    "Test & Measurement",
+    "Robotics",
+    "Higher studies / GATE"
+   ],
+   "trends": [
+    {
+     "topic": "Industrial IoT & predictive maintenance",
+     "why": "Sensor data and ML to prevent breakdowns."
+    },
+    {
+     "topic": "Open process automation & edge computing",
+     "why": "Vendor-neutral control architectures."
+    },
+    {
+     "topic": "OT cybersecurity",
+     "why": "Protecting PLCs and SCADA from attacks."
+    },
+    {
+     "topic": "Smart sensors & MEMS",
+     "why": "Cheaper, more capable sensing everywhere."
+    },
+    {
+     "topic": "Collaborative robots (cobots)",
+     "why": "Safe automation alongside humans."
+    }
+   ],
+   "books": [
+    {
+     "title": "Process Control Instrumentation Technology",
+     "author": "Curtis D. Johnson",
+     "subject": "Process Control",
+     "use": "Exam"
+    },
+    {
+     "title": "Measurement Systems: Application and Design",
+     "author": "Ernest Doebelin",
+     "subject": "Measurements",
+     "use": "Reference"
+    },
+    {
+     "title": "Transducers and Instrumentation",
+     "author": "D.V.S. Murty",
+     "subject": "Transducers",
+     "use": "Exam"
+    },
+    {
+     "title": "Modern Control Engineering",
+     "author": "Katsuhiko Ogata",
+     "subject": "Control Systems",
+     "use": "Reference"
+    },
+    {
+     "title": "Programmable Logic Controllers",
+     "author": "Frank Petruzella",
+     "subject": "PLC",
+     "use": "Reference"
+    },
+    {
+     "title": "Electronic Instrumentation",
+     "author": "H.S. Kalsi",
+     "subject": "Instrumentation",
+     "use": "Exam"
+    }
+   ],
+   "software": [
+    {
+     "name": "OpenPLC",
+     "use": "PLC programming (IEC 61131-3)",
+     "license": "Free & open source"
+    },
+    {
+     "name": "CODESYS",
+     "use": "Industrial controller programming",
+     "license": "Free development system"
+    },
+    {
+     "name": "LabVIEW",
+     "use": "Data acquisition & virtual instruments",
+     "license": "Paid (community edition)"
+    },
+    {
+     "name": "MATLAB / Simulink",
+     "use": "Control design & tuning",
+     "license": "Paid (campus licence)"
+    },
+    {
+     "name": "Scilab / Xcos",
+     "use": "Open-source control simulation",
+     "license": "Free & open source"
+    },
+    {
+     "name": "Factory I/O",
+     "use": "3D factory simulation for PLC practice",
+     "license": "Paid (trial available)"
+    },
+    {
+     "name": "Node-RED",
+     "use": "IIoT dashboards & flows",
+     "license": "Free & open source"
+    }
+   ],
+   "jobs": [
+    {
+     "role": "Automation Engineer (PLC/SCADA)",
+     "skills": [
+      "Ladder logic",
+      "HMI",
+      "SCADA",
+      "Field instruments"
+     ]
+    },
+    {
+     "role": "Instrumentation Engineer",
+     "skills": [
+      "Calibration",
+      "P&ID",
+      "Loop checking",
+      "Transmitters"
+     ]
+    },
+    {
+     "role": "Control Systems Engineer",
+     "skills": [
+      "PID tuning",
+      "Simulink",
+      "State-space"
+     ]
+    },
+    {
+     "role": "IIoT Engineer",
+     "skills": [
+      "MQTT/OPC-UA",
+      "Edge devices",
+      "Dashboards"
+     ]
+    }
+   ],
+   "interview_topics": [
+    "PID control & tuning methods",
+    "RTD vs thermocouple",
+    "4-20 mA loop",
+    "Ladder logic basics",
+    "Control valves & characteristics",
+    "Pressure & flow measurement",
+    "SCADA vs DCS"
+   ],
+   "feeds": [
+    "https://spectrum.ieee.org/feeds/topic/robotics.rss",
+    "https://rss.arxiv.org/rss/eess.SY"
+   ]
+  }
+ },
+ "projectTemplates": {
+  "general": [
+   [
+    "Problem definition & literature review",
+    7
+   ],
+   [
+    "Requirements & specifications",
+    4
+   ],
+   [
+    "Design / methodology",
+    10
+   ],
+   [
+    "Implementation / build",
+    21
+   ],
+   [
+    "Testing & validation",
+    10
+   ],
+   [
+    "Report writing",
+    7
+   ],
+   [
+    "Presentation & viva preparation",
+    3
+   ]
+  ],
+  "software": [
+   [
+    "Requirement analysis",
+    4
+   ],
+   [
+    "System design & architecture",
+    5
+   ],
+   [
+    "UI/UX wireframes",
+    4
+   ],
+   [
+    "Backend development",
+    14
+   ],
+   [
+    "Frontend development",
+    12
+   ],
+   [
+    "Integration & testing",
+    7
+   ],
+   [
+    "Deployment & documentation",
+    4
+   ],
+   [
+    "Final report & demo",
+    4
+   ]
+  ],
+  "hardware": [
+   [
+    "Literature review & concept",
+    6
+   ],
+   [
+    "Component selection & BOM",
+    4
+   ],
+   [
+    "Circuit/mechanical design",
+    8
+   ],
+   [
+    "Simulation",
+    6
+   ],
+   [
+    "Procurement",
+    7
+   ],
+   [
+    "Fabrication & assembly",
+    10
+   ],
+   [
+    "Testing & calibration",
+    7
+   ],
+   [
+    "Report & presentation",
+    5
+   ]
+  ],
+  "research": [
+   [
+    "Literature survey",
+    14
+   ],
+   [
+    "Research gap & objectives",
+    4
+   ],
+   [
+    "Methodology design",
+    7
+   ],
+   [
+    "Experiments / simulations",
+    21
+   ],
+   [
+    "Data analysis",
+    10
+   ],
+   [
+    "Paper drafting",
+    10
+   ],
+   [
+    "Review & submission",
+    5
+   ]
+  ]
+ }
+}

@@ -14,10 +14,11 @@
   },
   "scripts": {
     "dev": "nodemon --watch src --watch .env --watch .env.local --ext ts,json,env,local --signal SIGTERM --exec \"node --import tsx --env-file-if-exists=.env --env-file-if-exists=.env.local\" src/server.ts",
+    "services": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/start-local-services.ps1",
     "dev:worker": "tsx watch --env-file-if-exists=.env --env-file-if-exists=.env.local src/worker/index.ts",
     "build": "tsup",
     "start": "node dist/server.js",
-    "start:worker": "node dist/worker.js",
+    "start:worker": "node --env-file-if-exists=.env --env-file-if-exists=.env.local dist/worker.js",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "lint": "eslint .",

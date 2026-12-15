@@ -11,8 +11,10 @@ export const authController = {
   register: asyncHandler(async (req, res) => created(res, await authService.register(req.body))),
 
   verify: asyncHandler(async (req, res) => {
-    const { refreshToken, ...rest } = await authService.verifyEmail(req.body, meta(req));
-    if (refreshToken) setRefreshCookie(res, refreshToken);
+    const result = await authService.verifyEmail(req.body, meta(req));
+    if ("approvalPending" in result) return ok(res, result);
+    const { refreshToken, ...rest } = result;
+    setRefreshCookie(res, refreshToken);
     ok(res, rest);
   }),
 

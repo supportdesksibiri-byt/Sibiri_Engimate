@@ -3,14 +3,20 @@ import { BRANCHES, type BranchCode } from "../constants/branches";
 import { AUTH_LIMITS } from "../constants/limits";
 
 const email = z.string().trim().toLowerCase().email().max(254);
+const utf8 = new TextEncoder();
 const password = z
   .string()
   .min(8, "Use at least 8 characters")
-  .max(128)
   .regex(/[A-Za-z]/, "Include a letter")
-  .regex(/\d/, "Include a number");
+  .regex(/\d/, "Include a number")
+  // bcrypt processes up to 72 bytes of a UTF-8 password.
+  .refine(
+    (value) => utf8.encode(value).byteLength <= 72,
+    "Use a shorter password (maximum 72 UTF-8 bytes)",
+  );
 const otp = z
   .string()
+  .trim()
   .regex(new RegExp(`^\\d{${AUTH_LIMITS.otpLength}}$`), "Enter the 6-digit code");
 
 const captchaFields = {
@@ -30,13 +36,10 @@ export const accountSchema = z.object({
 /** Dropdown value for a branch or semester that is not in the list. */
 export const OTHER = "other";
 
-const registrationAccount = accountSchema.extend({
-  consent: z.literal(true, { message: "Consent is required (DPDP Act)" }),
-  ...captchaFields,
-});
-
-export const registerSchema = registrationAccount
-  .extend({
+export const googleRegisterSchema = z
+  .object({
+    name: accountSchema.shape.name,
+    consent: z.literal(true, { message: "Consent is required (DPDP Act)" }),
     role: z.literal("student").default("student"),
     branch: z.enum([...branchCodes, OTHER], { message: "Choose your branch" }),
     branchOther: z.string().trim().max(80).optional(),
@@ -57,6 +60,12 @@ export const registerSchema = registrationAccount
     when: () => true,
   });
 
+export const registerSchema = googleRegisterSchema.safeExtend({
+  email,
+  password,
+  ...captchaFields,
+});
+
 export type RegistrationRole = RegisterInput["role"];
 export const verifyOtpSchema = z.object({ email, code: otp });
 export const loginSchema = z.object({
@@ -66,9 +75,10 @@ export const loginSchema = z.object({
 });
 export const forgotSchema = z.object({ email });
 export const verifyResetSchema = z.object({ email, code: otp });
-export const resetPasswordSchema = z.object({ resetToken: z.string().min(20), password });
+export const resetPasswordSchema = z.object({ resetToken: z.string().min(20).max(2048), password });
 
 export type RegisterInput = z.infer<typeof registerSchema>;
+export type GoogleRegisterInput = z.infer<typeof googleRegisterSchema>;
 export type VerifyOtpInput = z.infer<typeof verifyOtpSchema>;
 export type LoginInput = z.infer<typeof loginSchema>;
 export type ForgotInput = z.infer<typeof forgotSchema>;

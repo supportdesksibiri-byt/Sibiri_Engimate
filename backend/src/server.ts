@@ -1,8 +1,10 @@
 import { createServer } from "node:http";
-import { connectDb, disconnectDb } from "#db";
+import { connectDb, disconnectDb, User } from "#db";
 import { env } from "./config/env";
 import { logger } from "./config/logger";
 import { redis } from "./config/redis";
+import { googleEnabled } from "./modules/auth/google";
+import { bootstrapEnvAdminOnStartup } from "./modules/auth/envAdmin";
 import { closeQueues } from "./queues";
 
 async function main() {
@@ -13,6 +15,10 @@ async function main() {
       appName: "engimeet-api",
     });
     await connection.getClient().db(connection.name).command({ ping: 1 }, { timeoutMS: 5000 });
+    if (googleEnabled()) {
+      await User.collection.createIndex({ googleSubject: 1 }, { unique: true, sparse: true });
+    }
+    await bootstrapEnvAdminOnStartup();
     logger.info({ database: connection.name }, "MongoDB connected successfully");
   } catch (error) {
     logger.fatal(

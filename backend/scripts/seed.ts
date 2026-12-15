@@ -5,6 +5,7 @@
  */
 import { Branch, connectDb, disconnectDb, University } from "#db";
 import { BRANCHES } from "#shared";
+import { seedFirstYearContent } from "./seed-content";
 
 const uri = process.env.MONGODB_URI;
 if (!uri) throw new Error("MONGODB_URI is required");
@@ -24,5 +25,11 @@ await University.updateOne(
   },
   { upsert: true },
 );
+// MAKAUT 10-point scale, confirmed by the project owner. Only filled in if missing, so edits are kept.
+await University.updateOne(
+  { code: "MAKAUT", gradingRules: null },
+  { $set: { gradingRules: { grades: { O: 10, E: 9, A: 8, B: 7, C: 6, D: 5, F: 2 } } } },
+);
 console.log(`seeded ${BRANCHES.length} branches + MAKAUT`);
+console.log(`first-year content: ${await seedFirstYearContent()}`);
 await disconnectDb();

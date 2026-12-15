@@ -1,4 +1,4 @@
-import { Branch, Regulation, Subject, Topic, Unit, University } from "#db";
+import { Branch, Question, Regulation, Subject, Topic, TopicProgress, Unit, University } from "#db";
 import type { z } from "zod";
 import { badRequest, conflict, notFound } from "../../lib/errors";
 import type * as s from "./syllabus.schemas";
@@ -97,6 +97,8 @@ export const syllabusService = {
       { prerequisiteTopicIds: { $in: topicIds } },
       { $pull: { prerequisiteTopicIds: { $in: topicIds } } },
     );
+    await TopicProgress.deleteMany({ topicId: { $in: topicIds } });
+    await Question.deleteMany({ subjectId: id });
     await Topic.deleteMany({ subjectId: id });
     await Unit.deleteMany({ subjectId: id });
     await Subject.deleteOne({ _id: id });
@@ -121,6 +123,9 @@ export const syllabusService = {
       { prerequisiteTopicIds: { $in: topicIds } },
       { $pull: { prerequisiteTopicIds: { $in: topicIds } } },
     );
+    await TopicProgress.deleteMany({ topicId: { $in: topicIds } });
+    await Question.updateMany({ topicId: { $in: topicIds } }, { $unset: { topicId: 1 } });
+    await Question.updateMany({ unitId: id }, { $unset: { unitId: 1 } });
     await Topic.deleteMany({ unitId: id });
     await Unit.deleteOne({ _id: id });
   },
@@ -141,6 +146,8 @@ export const syllabusService = {
 
   async deleteTopic(id: string) {
     found(await Topic.findByIdAndDelete(id), "Topic");
+    await TopicProgress.deleteMany({ topicId: id });
+    await Question.updateMany({ topicId: id }, { $unset: { topicId: 1 } });
     await Topic.updateMany({ prerequisiteTopicIds: id }, { $pull: { prerequisiteTopicIds: id } });
   },
 };

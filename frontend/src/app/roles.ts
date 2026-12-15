@@ -5,7 +5,7 @@ export const homeFor = (role: Role) =>
   ({
     student: "/student",
     mentor: "/student",
-    teacher: "/",
+    teacher: "/teacher",
     collegeAdmin: "/college",
     platformAdmin: "/admin",
   })[role];

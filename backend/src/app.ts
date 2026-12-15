@@ -27,6 +27,14 @@ export function createApp() {
     pinoHttp({
       logger,
       genReqId: (req) => (req as express.Request).id,
+      serializers: {
+        req(req) {
+          const callback = "/api/v1/auth/google/callback";
+          return req.url.startsWith(`${callback}?`)
+            ? { ...req, url: callback, query: undefined }
+            : req;
+        },
+      },
       autoLogging: { ignore: (req) => req.url === "/health" },
     }),
   );

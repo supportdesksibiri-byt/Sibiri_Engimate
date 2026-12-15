@@ -31,22 +31,28 @@ export function verifyAccessToken(token: string): AccessClaims {
 }
 
 /** Short-lived token proving a password-reset OTP was verified (closes the GyaanMate bypass, SRS 3.3). */
-export const signResetToken = (userId: string) =>
-  jwt.sign({}, env.JWT_ACCESS_SECRET, {
+export const signResetToken = (userId: string, passwordVersion: number) =>
+  jwt.sign({ passwordVersion }, env.JWT_ACCESS_SECRET, {
     subject: userId,
     expiresIn: AUTH_LIMITS.resetTokenTtlSeconds,
     audience: "reset",
     issuer: ISSUER,
   });
 
-export function verifyResetToken(token: string): string {
+export function verifyResetToken(token: string): { userId: string; passwordVersion: number } {
   try {
     const p = jwt.verify(token, env.JWT_ACCESS_SECRET, {
+      algorithms: ["HS256"],
       audience: "reset",
       issuer: ISSUER,
+      maxAge: AUTH_LIMITS.resetTokenTtlSeconds,
     }) as jwt.JwtPayload;
-    return String(p.sub);
+    const version: unknown = p.passwordVersion;
+    if (!p.sub || typeof version !== "number" || !Number.isSafeInteger(version) || version < 0) {
+      throw unauthorized();
+    }
+    return { userId: p.sub, passwordVersion: version };
   } catch {
-    throw unauthorized("Reset link expired. Please request a new code.");
+    throw unauthorized("Reset session expired. Please request a new code.");
   }
 }

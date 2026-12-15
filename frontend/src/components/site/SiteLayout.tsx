@@ -78,17 +78,9 @@ function Header() {
                 Open dashboard
               </Link>
             ) : (
-              <>
-                <Link
-                  to="/login"
-                  className="px-2 py-2.5 text-[15px] font-semibold text-ink no-underline"
-                >
-                  Log in
-                </Link>
-                <Link to="/register" className={buttonStyles("primary")}>
-                  Get started free
-                </Link>
-              </>
+              <Link to="/login" className={buttonStyles("primary")}>
+                Log in
+              </Link>
             )}
           </div>
           <button
@@ -116,22 +108,13 @@ function Header() {
                 {n.label}
               </Link>
             ))}
-            <div className={`mt-2 grid gap-3 sm:hidden ${home === "/" ? "" : "grid-cols-2"}`}>
+            <div className="mt-2 grid gap-3 sm:hidden">
               {home === "/" ? (
                 signOut
               ) : (
-                <>
-                  <Link to="/login" onClick={close} className={buttonStyles("outline")}>
-                    Log in
-                  </Link>
-                  <Link
-                    to={home ?? "/register"}
-                    onClick={close}
-                    className={buttonStyles("primary")}
-                  >
-                    {home ? "Dashboard" : "Sign up"}
-                  </Link>
-                </>
+                <Link to={home ?? "/login"} onClick={close} className={buttonStyles("primary")}>
+                  {home ? "Dashboard" : "Log in"}
+                </Link>
               )}
             </div>
           </div>

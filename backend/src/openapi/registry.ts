@@ -7,6 +7,7 @@ import { z } from "zod";
 import {
   contactSchema,
   forgotSchema,
+  googleRegisterSchema,
   loginSchema,
   registerSchema,
   resetPasswordSchema,
@@ -49,6 +50,12 @@ post(
   "auth",
 );
 post("/api/v1/auth/reset", "Set a new password with reset token", resetPasswordSchema, "auth");
+post(
+  "/api/v1/auth/google/register",
+  "Finish student registration with a verified Google profile",
+  googleRegisterSchema,
+  "auth",
+);
 post("/api/v1/contact", "Send a contact message", contactSchema, "public");
 
 export const buildOpenApi = () =>

@@ -48,8 +48,22 @@ const schema = z.object({
     .optional()
     .transform((v) => v || RECAPTCHA_TEST_SECRET),
 
+  GOOGLE_CLIENT_ID: z.string().trim().default(""),
+  GOOGLE_CLIENT_SECRET: z.string().trim().default(""),
+  GOOGLE_REDIRECT_URI: z.union([z.literal(""), z.url({ protocol: /^https?$/ })]).default(""),
+
   ENABLE_SWAGGER: bool("false"),
   ENABLE_METRICS: bool("true"),
+
+  /** Optional initial platform admin credentials for a new account. */
+  ADMIN_NAME: z.string().trim().min(1).max(80).default("EngiMate Admin"),
+  ADMIN_EMAIL: z
+    .string()
+    .trim()
+    .toLowerCase()
+    .refine((v) => !v || z.email().safeParse(v).success, "Invalid ADMIN_EMAIL")
+    .default(""),
+  ADMIN_PASSWORD: z.string().default(""),
 });
 
 const parsed = schema.safeParse(process.env);

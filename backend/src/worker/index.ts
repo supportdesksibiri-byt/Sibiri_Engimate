@@ -2,6 +2,7 @@ import { Queue, Worker, type ConnectionOptions } from "bullmq";
 import { connectDb, disconnectDb } from "#db";
 import { QUEUES } from "#shared";
 import { env } from "./env";
+import { transport } from "./lib/mailer";
 import { logger } from "./logger";
 import { processEmail } from "./processors/email";
 import { processFile } from "./processors/files";
@@ -12,6 +13,17 @@ const connection = { url: env.REDIS_URL, maxRetriesPerRequest: null } as Connect
 
 async function main() {
   await connectDb({ uri: env.MONGODB_URI, maxPoolSize: 20, appName: "engimeet-worker" });
+
+  void transport.verify().then(
+    () => logger.info("SMTP connection verified"),
+    (error: unknown) => {
+      const smtp = error as { code?: string; responseCode?: number } | null;
+      logger.warn(
+        { smtpCode: smtp?.code, smtpResponseCode: smtp?.responseCode },
+        "SMTP connection check failed",
+      );
+    },
+  );
 
   const handlers = {
     email: processEmail,
@@ -29,10 +41,20 @@ async function main() {
       connection,
       concurrency: cfg.concurrency,
     });
+    w.on("error", (error) =>
+      logger.error({ queue: cfg.name, errorType: error.name }, "Queue worker error"),
+    );
     w.on("failed", (job, err) =>
       logger.error({ queue: cfg.name, jobId: job?.id, err: err.message }, "job failed"),
     );
-    w.on("completed", (job) => logger.debug({ queue: cfg.name, jobId: job.id }, "job done"));
+    w.on("completed", (job, result) => {
+      const context = { queue: cfg.name, jobId: job.id };
+      if (key === "email") {
+        logger.info(context, result ? "SMTP server accepted email" : "Expired email code skipped");
+      } else {
+        logger.debug(context, "job done");
+      }
+    });
     return w;
   });
 
@@ -51,6 +73,7 @@ async function main() {
   const shutdown = async (signal: string) => {
     logger.info({ signal }, "worker shutting down");
     await Promise.allSettled(workers.map((w) => w.close())); // waits for active jobs
+    transport.close();
     await Promise.allSettled([scheduled.close(), disconnectDb()]);
     process.exit(0);
   };

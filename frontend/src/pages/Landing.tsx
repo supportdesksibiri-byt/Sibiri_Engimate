@@ -3,8 +3,10 @@ import { Link } from "react-router-dom";
 import { CoachChecklist, useChecklist } from "@/components/brand/CoachChecklist";
 import { Icon, type IconName } from "@/components/brand/Icon";
 import { FeatureOrbit } from "@/components/site/FeatureOrbit";
+import { InteractiveDemo } from "@/components/site/InteractiveDemo";
 import { Reveal } from "@/components/site/Reveal";
 import { Colleges, Faq, FinalCta, Pricing } from "@/components/site/sections";
+import { ShowcaseMedia } from "@/components/site/ShowcaseMedia";
 import { SiteLayout } from "@/components/site/SiteLayout";
 import { container, eyebrow, h2, lead, lift } from "@/components/site/styles";
 import { buttonStyles, cn } from "@/components/ui";
@@ -15,50 +17,9 @@ import {
   FEATURE_COUNT,
   MODULES,
 } from "@/content/product";
+import { useSiteConfig } from "@/features/site-cms/api";
+import type { SiteConfig } from "@/features/site-cms/types";
 import { usePageMeta } from "@/lib/usePageMeta";
-
-const FEATURES: { icon: IconName; title: string; text: string }[] = [
-  {
-    icon: "book",
-    title: "Syllabus-mapped study",
-    text: "Unit-wise notes, formula sheets and curated videos for your exact university syllabus.",
-  },
-  {
-    icon: "exam",
-    title: "PYQs and exam mode",
-    text: "Previous-year papers, most-repeated questions and a day-by-day revision plan.",
-  },
-  {
-    icon: "chat",
-    title: "AI doubt solver",
-    text: "Ask in English, Bengali or Hindi. Answers cite your notes. Offline on desktop.",
-  },
-  {
-    icon: "flask",
-    title: "Labs and viva",
-    text: "Experiment explainers, viva question banks and a lab record helper.",
-  },
-  {
-    icon: "cal",
-    title: "Planner and attendance",
-    text: "Timetable, deadlines, 75% attendance alerts and a CGPA calculator.",
-  },
-  {
-    icon: "pen",
-    title: "Writing studio",
-    text: "Assignments, reports and PPTs in your college format, with citations.",
-  },
-  {
-    icon: "users",
-    title: "Seniors and community",
-    text: "Notes from seniors, ask-a-senior, study groups and cross-branch teams.",
-  },
-  {
-    icon: "rocket",
-    title: "Career from year one",
-    text: "Branch roadmaps, starter skills, projects, resume and placement prep.",
-  },
-];
 
 const YEARS = [
   {
@@ -95,30 +56,26 @@ const COACH_DEMO = [
   { text: "15 minutes of spoken English practice", tag: "Skill" },
 ];
 
-function Hero() {
+function Hero({ hero }: { hero: SiteConfig["hero"] }) {
   return (
     <section id="top" className="relative bg-hero">
       <div className="mx-auto flex max-w-[1240px] flex-col items-center gap-12 px-6 pt-14 pb-16 lg:flex-row lg:pt-12 lg:pb-16">
         <div className="min-w-0 flex-1 animate-rise">
           <span className="inline-flex items-center gap-2 rounded-full border border-line bg-card px-3.5 py-[7px] text-[13px] font-semibold text-ambt">
             <span className="size-2 animate-pulse-soft rounded-full bg-amb" />
-            For every branch · Day 1 of B.Tech to placement
+            {hero.eyebrow}
           </span>
           <h1 className="mt-5.5 mb-4.5 font-display text-[40px] leading-[1.06] font-extrabold tracking-[-0.035em] sm:text-5xl lg:text-[62px] lg:leading-[1.04]">
-            Your whole B.Tech journey, <span className="text-pri">guided</span> in{" "}
-            <span className="text-amb">one place.</span>
+            {hero.headlineLead} <span className="text-pri">{hero.headlineHighlight}</span>{" "}
+            {hero.headlineMiddle} <span className="text-amb">{hero.headlineAmber}</span>
           </h1>
-          <p className="mb-7.5 max-w-[560px] text-[19px] leading-[1.6] text-mute">
-            EngiMate knows your branch, university and semester. It tells you what to study this
-            week, helps you clear doubts with AI that also works offline on desktop, and builds your
-            career from the first year.
-          </p>
+          <p className="mb-7.5 max-w-[560px] text-[19px] leading-[1.6] text-mute">{hero.subtitle}</p>
           <div className="flex flex-wrap gap-3.5">
-            <Link to="/register" className={buttonStyles("primary", "lg")}>
-              Start your journey <Icon name="arrow" size={18} strokeWidth={2.2} />
+            <Link to={hero.primaryCta.to} className={buttonStyles("primary", "lg")}>
+              {hero.primaryCta.label} <Icon name="arrow" size={18} strokeWidth={2.2} />
             </Link>
-            <a href="#features" className={buttonStyles("outline", "lg")}>
-              Explore features
+            <a href={hero.secondaryCta.to.replace(/^\/#/, "#")} className={buttonStyles("outline", "lg")}>
+              {hero.secondaryCta.label}
             </a>
           </div>
           <ul className="mt-8.5 flex flex-wrap gap-x-5.5 gap-y-2 text-sm font-medium text-mute">
@@ -131,9 +88,7 @@ function Hero() {
               ),
             )}
           </ul>
-          <p className="mt-5 text-[13px] text-mute">
-            Launching first for first-year students of MAKAUT-affiliated colleges in West Bengal.
-          </p>
+          {hero.launchNote && <p className="mt-5 text-[13px] text-mute">{hero.launchNote}</p>}
         </div>
 
         <div className="w-full min-w-0 flex-1">
@@ -144,21 +99,16 @@ function Hero() {
   );
 }
 
-function Features() {
+function Features({ features }: { features: SiteConfig["features"] }) {
   return (
     <section id="features" className="mx-auto max-w-[1240px] px-6 py-24">
       <div className="max-w-[720px]">
-        <div className={eyebrow}>Everything a first-year needs</div>
-        <h2 className={`${h2} mt-3 mb-3.5`}>
-          One platform instead of ten tabs and five WhatsApp groups
-        </h2>
-        <p className="text-lg leading-[1.6] text-mute">
-          Notes, PYQs, labs, exams, AI help, planning, assignments and career guidance, all aware of
-          your syllabus.
-        </p>
+        <div className={eyebrow}>{features.eyebrow}</div>
+        <h2 className={`${h2} mt-3 mb-3.5`}>{features.title}</h2>
+        <p className="text-lg leading-[1.6] text-mute">{features.subtitle}</p>
       </div>
       <div className="mt-12 grid grid-cols-[repeat(auto-fit,minmax(270px,1fr))] gap-5">
-        {FEATURES.map((f) => (
+        {features.items.map((f) => (
           <div key={f.title} className={`${lift} rounded-[20px] border border-line bg-card p-6.5`}>
             <div className="flex size-[52px] items-center justify-center rounded-[14px] bg-soft text-pri">
               <Icon name={f.icon} size={26} />
@@ -248,7 +198,7 @@ function Journey() {
   );
 }
 
-function Spotlights() {
+function Spotlights({ spotlights }: { spotlights: SiteConfig["spotlights"] }) {
   return (
     <section className="mx-auto max-w-[1240px] px-6 pb-24">
       <div className="grid gap-6 lg:grid-cols-2">
@@ -262,30 +212,26 @@ function Spotlights() {
             <span className="absolute top-5 left-[30px] size-4 rounded-full bg-[#ffb300]" />
           </div>
           <span className="text-[13px] font-bold tracking-[0.12em] text-[#ffc233] uppercase">
-            Offline AI
+            {spotlights.aiEyebrow}
           </span>
           <h3 className="mt-3 mb-3.5 max-w-[420px] font-display text-[32px] leading-[1.15] font-semibold">
-            AI that runs on your own laptop
+            {spotlights.aiTitle}
           </h3>
           <p className="mb-5.5 max-w-[460px] text-base leading-[1.6] text-[#e6d6f5]">
-            Ask doubts, turn lectures into notes, make mind maps and practise spoken English, even
-            with no internet in the hostel.
+            {spotlights.aiText}
           </p>
-          <Link to="/student/ai" className={buttonStyles("amber")}>
-            See the doubt solver
+          <Link to={spotlights.aiCta.to} className={buttonStyles("amber")}>
+            {spotlights.aiCta.label}
           </Link>
         </div>
         <div className={`${lift} rounded-[28px] border border-line bg-card p-8 sm:p-10`}>
-          <span className={eyebrow}>Writing studio</span>
+          <span className={eyebrow}>{spotlights.studioEyebrow}</span>
           <h3 className="mt-3 mb-3.5 font-display text-[32px] leading-[1.15] font-semibold">
-            Assignments, reports and PPTs, done right
+            {spotlights.studioTitle}
           </h3>
-          <p className="mb-5.5 text-base leading-[1.6] text-mute">
-            You write; EngiMate explains the question, suggests an outline, formats it in your
-            college&apos;s style and checks grammar and citations.
-          </p>
+          <p className="mb-5.5 text-base leading-[1.6] text-mute">{spotlights.studioText}</p>
           <div className="mb-5.5 flex flex-wrap gap-2.5">
-            {["Lab records", "Project reports", "Seminar PPTs", "IEEE citations"].map((t) => (
+            {spotlights.studioTags.map((t) => (
               <span
                 key={t}
                 className="rounded-[9px] bg-soft px-3 py-[7px] text-[13px] font-semibold text-pri"
@@ -294,8 +240,8 @@ function Spotlights() {
               </span>
             ))}
           </div>
-          <Link to="/student/studio" className={buttonStyles("primary")}>
-            Open the studio
+          <Link to={spotlights.studioCta.to} className={buttonStyles("primary")}>
+            {spotlights.studioCta.label}
           </Link>
         </div>
       </div>
@@ -582,27 +528,73 @@ function Trust() {
 }
 
 export default function Landing() {
-  usePageMeta(
-    "EngiMate - your whole B.Tech journey, guided",
-    "One platform for every B.Tech branch: syllabus, previous-year papers, AI doubt solving, attendance, assignments and career guidance from day one.",
-  );
+  const site = useSiteConfig();
+  const base = site.seo.canonicalBaseUrl.replace(/\/$/, "");
+  usePageMeta(site.seo.title, site.seo.description, {
+    keywords: site.seo.keywords,
+    ogTitle: site.seo.ogTitle,
+    ogDescription: site.seo.ogDescription,
+    ogImage: site.seo.ogImage,
+    canonical: base ? `${base}/` : undefined,
+    robots: site.seo.robots,
+    jsonLd: [
+      {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        name: "EngiMate",
+        applicationCategory: "EducationalApplication",
+        operatingSystem: "Web, Windows, macOS, Linux",
+        description: site.seo.description,
+        offers: {
+          "@type": "Offer",
+          price: "0",
+          priceCurrency: "INR",
+        },
+      },
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        mainEntity: site.faqs.map((f) => ({
+          "@type": "Question",
+          name: f.q,
+          acceptedAnswer: { "@type": "Answer", text: f.a },
+        })),
+      },
+    ],
+  });
+
   return (
     <SiteLayout>
-      <Hero />
+      {site.announcement.enabled && site.announcement.text && (
+        <div className="border-b border-line bg-deep px-4 py-2.5 text-center text-xs font-medium text-white sm:text-sm">
+          <span>{site.announcement.text}</span>
+          {site.announcement.ctaLabel && (
+            <Link
+              to={site.announcement.ctaTo}
+              className="ml-2.5 inline-flex items-center gap-1 rounded-full bg-sun px-2.5 py-0.5 text-xs font-bold text-onamb no-underline hover:brightness-105"
+            >
+              {site.announcement.ctaLabel}
+            </Link>
+          )}
+        </div>
+      )}
+      <Hero hero={site.hero} />
       <Stats />
+      {site.showcase.enabled && <ShowcaseMedia showcase={site.showcase} />}
       <HowItWorks />
       <Branches />
-      <Features />
+      <Features features={site.features} />
       <ModuleExplorer />
+      {site.demo.enabled && <InteractiveDemo demo={site.demo} />}
       <CoachSection />
       <Journey />
-      <Spotlights />
+      <Spotlights spotlights={site.spotlights} />
       <Audience />
       <Colleges />
       <Trust />
-      <Pricing />
-      <Faq />
-      <FinalCta />
+      <Pricing pricing={site.pricing} />
+      <Faq faqs={site.faqs} />
+      <FinalCta finalCta={site.finalCta} />
     </SiteLayout>
   );
 }

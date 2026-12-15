@@ -9,8 +9,7 @@ export function ProtectedRoute() {
   const loc = useLocation();
   const { t } = useTranslation();
   if (loading) return <p className="p-8 text-mute">{t("common.loading")}</p>;
-  const login = loc.pathname.startsWith("/admin") ? "/admin/login" : "/login";
-  if (!user) return <Navigate to={login} replace state={{ from: loc.pathname }} />;
+  if (!user) return <Navigate to="/login" replace state={{ from: loc.pathname }} />;
   return <Outlet />;
 }
 

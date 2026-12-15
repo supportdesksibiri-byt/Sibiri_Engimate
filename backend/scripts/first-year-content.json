@@ -1,0 +1,111 @@
+{
+  "guides": [
+    {
+      "slug": "credits-sgpa-cgpa",
+      "order": 1,
+      "title": "Credits, SGPA and CGPA",
+      "summary": "How your marks turn into a grade point average.",
+      "body": "## Credits\nEvery subject has a number of **credits**. A subject with more credits counts for more.\n\n## Grade points\n| Grade | O | E | A | B | C | D | F |\n|---|---|---|---|---|---|---|---|\n| Points | 10 | 9 | 8 | 7 | 6 | 5 | 2 |\n\n## SGPA\nYour average for **one semester**: multiply each subject's credits by its grade points, add them up, and divide by the total credits.\n\nExample: 4 credits with O and 4 credits with A gives (40 + 32) / 8 = **9.0**.\n\n## CGPA\nThe same calculation across **all semesters** so far.\n\nUse the calculator in EngiMate to try your own grades."
+    },
+    {
+      "slug": "attendance-75-rule",
+      "order": 2,
+      "title": "The 75% attendance rule",
+      "summary": "Why attendance matters and how to keep track of it.",
+      "body": "## The rule\nYou are expected to attend at least **75%** of your classes in each subject. Falling short can stop you from sitting the exam.\n\n## Working it out\nAttended classes divided by classes held. If 30 of 40 classes were attended, that is 75%.\n\n## What to do\n- Mark every class in EngiMate's attendance tracker.\n- Watch the warning that shows when a subject drops below 75%.\n- If you miss classes for illness, tell your department early and keep the medical papers.\n\nExact rules can differ between colleges, so check with yours."
+    },
+    {
+      "slug": "your-first-month",
+      "order": 3,
+      "title": "Your first month in college",
+      "summary": "Simple habits that make the first semester easier.",
+      "body": "- Get the syllabus for every subject and read the unit list.\n- Put your class timetable into EngiMate.\n- Write down every assignment with its deadline on the day you get it.\n- Look at last year's question papers early, to see what is asked.\n- Ask when something is unclear. Seniors and teachers expect questions from first years."
+    }
+  ],
+  "glossary": [
+    {
+      "term": "Semester",
+      "meaning": "Half of an academic year, with its own subjects and exams. A B.Tech degree has eight."
+    },
+    {
+      "term": "Credit",
+      "meaning": "A number showing how much a subject counts towards your grade average."
+    },
+    {
+      "term": "SGPA",
+      "meaning": "Semester Grade Point Average: your average for one semester, out of 10."
+    },
+    {
+      "term": "CGPA",
+      "meaning": "Cumulative Grade Point Average: your average across all semesters so far, out of 10."
+    },
+    {
+      "term": "Backlog",
+      "meaning": "A subject you did not pass and have to clear in a later exam."
+    },
+    {
+      "term": "Internal marks",
+      "meaning": "Marks given by your college during the semester, for tests, assignments and attendance."
+    },
+    {
+      "term": "Elective",
+      "meaning": "A subject you choose from a list, instead of one everyone must take."
+    },
+    {
+      "term": "Practical",
+      "meaning": "A lab class or lab exam where you carry out experiments or write programs."
+    },
+    {
+      "term": "Viva",
+      "meaning": "A spoken exam where the examiner asks you questions, usually after a practical or project."
+    },
+    { "term": "Syllabus", "meaning": "The official list of units and topics a subject covers." },
+    { "term": "HOD", "meaning": "Head of Department: the teacher in charge of your branch." },
+    {
+      "term": "GATE",
+      "meaning": "A national exam taken after or near the end of B.Tech, used for M.Tech admission and some government jobs."
+    }
+  ],
+  "checklist": [
+    {
+      "order": 1,
+      "title": "Collect your ID card and library card",
+      "details": "You need them for the library, labs and exams."
+    },
+    {
+      "order": 2,
+      "title": "Note your university registration number",
+      "details": "It is asked for on every exam form."
+    },
+    {
+      "order": 3,
+      "title": "Get the syllabus for this semester",
+      "details": "Check the units and credits of each subject."
+    },
+    {
+      "order": 4,
+      "title": "Add your class timetable",
+      "details": "Then you can mark attendance in one tap."
+    },
+    {
+      "order": 5,
+      "title": "Find your department and labs",
+      "details": "Also find where notices are posted."
+    },
+    {
+      "order": 6,
+      "title": "Join your class group",
+      "details": "Timetable changes are often shared there first."
+    },
+    {
+      "order": 7,
+      "title": "Check the scholarship deadlines",
+      "details": "Ask the college office which ones you can apply for."
+    },
+    {
+      "order": 8,
+      "title": "Read last year's question papers",
+      "details": "See how questions are asked and how marks are split."
+    }
+  ]
+}

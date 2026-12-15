@@ -41,7 +41,7 @@ export default function VerifyOtpPage() {
 
   if (approvalPending) {
     return (
-      <AuthShell title={t("auth.emailVerified")} subtitle={t("auth.approvalPending")}>
+      <AuthShell icon="check" title={t("auth.emailVerified")} subtitle={t("auth.approvalPending")}>
         <Link className={linkClass} to="/login">
           {t("nav.login")}
         </Link>
@@ -50,19 +50,20 @@ export default function VerifyOtpPage() {
   }
 
   return (
-    <AuthShell title={t("auth.verify")} subtitle={t("auth.codeSent", { email })}>
+    <AuthShell icon="mail" title={t("auth.verify")} subtitle={t("auth.codeSent", { email })}>
       <form onSubmit={onSubmit} className="space-y-4" noValidate>
         <Input
           label={t("auth.code")}
           inputMode="numeric"
           autoComplete="one-time-code"
           maxLength={6}
+          placeholder="······"
           className="text-center font-display text-xl tracking-[0.4em]"
           value={code}
           onChange={(e) => setCode(e.target.value.replace(/\D/g, ""))}
           error={error}
         />
-        <Button type="submit" loading={busy} className="w-full">
+        <Button type="submit" loading={busy} className="w-full bg-brand">
           {t("auth.verify")}
         </Button>
       </form>

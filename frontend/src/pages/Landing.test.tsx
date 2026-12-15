@@ -24,15 +24,12 @@ describe("Landing page", () => {
     document.documentElement.classList.remove("dark");
   });
 
-  it("is branded EngiMate and links sign-up / log-in", () => {
+  it("is branded EngiMate and shows only the log-in action in header and hero", () => {
     renderLanding();
     expect(screen.getByRole("heading", { level: 1 }).textContent).toMatch(/B\.Tech journey/);
     expect(document.body.textContent).not.toMatch(/EngiMeet/);
     expect(document.body.textContent).not.toMatch(/teacher/i);
-    expect(screen.getAllByRole("link", { name: /get started free/i })[0]).toHaveAttribute(
-      "href",
-      "/register",
-    );
+    expect(screen.queryByRole("link", { name: /get started free/i })).not.toBeInTheDocument();
     expect(screen.getAllByRole("link", { name: /log in/i })[0]).toHaveAttribute("href", "/login");
   });
 
@@ -88,5 +85,33 @@ describe("Landing page", () => {
       items.forEach((li) => seen.add(li.textContent!));
     }
     expect(seen.size).toBe(FEATURE_COUNT);
+  });
+
+  it("runs the interactive free demo, Zoho-style billing toggle, and injects SEO JSON-LD", () => {
+    document.head.innerHTML = `<meta name="description" content="" />`;
+    renderLanding();
+
+    // Interactive free demo tabs
+    expect(screen.getByText("Free interactive preview · No card required")).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("tab", { name: "75% Attendance" }));
+    expect(screen.getByText(/Current attendance/i)).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("tab", { name: "Exam PYQs" }));
+    expect(screen.getByText("Programming for Problem Solving")).toBeInTheDocument();
+
+    // Zoho-style subscription billing toggle & comparison matrix
+    fireEvent.click(screen.getByRole("button", { name: "Monthly" }));
+    expect(screen.getByText("₹149")).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: /Annual/i }));
+    expect(screen.getByText("₹119")).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: /Compare all plan features/i }));
+    expect(screen.getByRole("table")).toBeInTheDocument();
+
+    // SEO metadata & JSON-LD structured data
+    const jsonLd = document.getElementById("engimate-jsonld");
+    expect(jsonLd?.textContent).toContain("SoftwareApplication");
+    expect(jsonLd?.textContent).toContain("FAQPage");
+    expect(
+      document.head.querySelector('meta[name="keywords"]')?.getAttribute("content"),
+    ).toContain("EngiMate");
   });
 });

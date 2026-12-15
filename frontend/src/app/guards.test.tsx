@@ -23,4 +23,20 @@ describe("ProtectedRoute", () => {
     expect(screen.getByText("login page")).toBeInTheDocument();
     expect(screen.queryByText("secret")).not.toBeInTheDocument();
   });
+
+  it("redirects unauthenticated /admin visits to the standard /login page", () => {
+    render(
+      <MemoryRouter initialEntries={["/admin"]}>
+        <Routes>
+          <Route element={<ProtectedRoute />}>
+            <Route path="/admin" element={<p>admin secret</p>} />
+          </Route>
+          <Route path="/login" element={<p>login page</p>} />
+          <Route path="/admin/login" element={<p>admin login page</p>} />
+        </Routes>
+      </MemoryRouter>,
+    );
+    expect(screen.getByText("login page")).toBeInTheDocument();
+    expect(screen.queryByText("admin login page")).not.toBeInTheDocument();
+  });
 });

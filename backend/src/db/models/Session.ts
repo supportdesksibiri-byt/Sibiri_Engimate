@@ -5,6 +5,7 @@ const SessionSchema = new Schema(
   {
     userId: { type: ObjectId, ref: "User", required: true, index: true },
     refreshTokenHash: { type: String, required: true },
+    passwordVersion: { type: Number, default: 0 },
     device: String,
     ip: String,
     expiresAt: { type: Date, required: true },

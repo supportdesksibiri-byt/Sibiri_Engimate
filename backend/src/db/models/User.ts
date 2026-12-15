@@ -7,7 +7,15 @@ const UserSchema = new Schema(
   {
     name: { type: String, required: true, trim: true, maxlength: 80 },
     email: { type: String, required: true, unique: true, lowercase: true, trim: true },
-    passwordHash: { type: String, required: true, select: false },
+    passwordHash: {
+      type: String,
+      select: false,
+      required(this: { googleSubject?: string }) {
+        return !this.googleSubject;
+      },
+    },
+    passwordVersion: { type: Number, default: 0 },
+    googleSubject: { type: String, unique: true, sparse: true },
     role: { type: String, enum: ROLES, default: "student" },
     roleApproved: { type: Boolean, default: true }, // false for teacher/mentor until college admin approves
     isVerified: { type: Boolean, default: false },
@@ -34,6 +42,9 @@ const UserSchema = new Schema(
     },
     onboarding: { done: { type: Boolean, default: false }, step: { type: Number, default: 0 } },
     lastLoginAt: Date,
+    /** set by the platform admin; a blocked user cannot sign in */
+    blockedAt: Date,
+    blockedReason: { type: String, maxlength: 300 },
   },
   { timestamps: true },
 );

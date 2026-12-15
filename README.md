@@ -51,6 +51,18 @@ AI service: `cd backend/ai-service && pip install -e ".[dev]" && uvicorn app.mai
 
 The optional frontend Docker image proxies `/api/` to `http://backend:5000`. Run it on a user-defined Docker network with the API container under the `backend` name, or set `API_UPSTREAM` to the API origin without a trailing slash or path.
 
+### Password reset and Google sign-in
+
+Students and other users can recover their accounts at `/forgot-password`. The admin login page links to `/admin/forgot-password`. The email worker sends a one-time code and a link to the code entry page at the registered address, then sends a confirmation after the password changes. The link uses the worker’s `PUBLIC_WEB_URL`. Use the local Mailpit service with `SMTP_HOST=localhost` and `SMTP_PORT=1025` from a worker running on the host. For real delivery, set `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS` and `MAIL_FROM` in the worker environment and use a deliverable address for the admin account. Port 465 uses implicit TLS. A password reset prevents older sessions from refreshing. Access tokens already issued expire according to their original lifetime.
+
+The worker also accepts the legacy `MAIL_HOST`, `MAIL_PORT`, `MAIL_USERNAME`, `MAIL_PASSWORD`, `MAIL_ENCRYPTION`, `MAIL_FROM_ADDRESS` and `MAIL_FROM_NAME` settings. Use one set of transport variables. Explicit `SMTP_*` transport settings take precedence, and `MAIL_FROM` overrides the legacy sender address and name. The worker checks the SMTP connection and logs the result at startup. [Nodemailer SMTP settings](https://nodemailer.com/smtp)
+
+`ADMIN_EMAIL` and `ADMIN_PASSWORD` provision the initial platform admin. Later sign-ins use the password stored for that account. The admin can reset it by email, and operators can rotate it explicitly with the `create-admin` script.
+
+Create a **Web application** OAuth client in Google Cloud and add `http://localhost:5173/api/v1/auth/google/callback` as an authorized redirect URI for local development. For deployment, add `/api/v1/auth/google/callback` on the HTTPS host that serves the browser-facing API. This URL defaults to `PUBLIC_WEB_URL` plus the callback path. Set `GOOGLE_REDIRECT_URI` if the API is served separately on the same site, and use that API host in `VITE_API_URL`. Set `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET` in the backend environment, then restart the API to enable the Google button. Keep the client secret in the backend. Add test users in Google Cloud while the consent screen is in Testing mode. [Google OpenID Connect setup](https://developers.google.com/identity/openid-connect/openid-connect)
+
+Google sign-in is available for students. A verified Gmail or Google Workspace address can connect to an existing verified student account with the same email. The Continue with Google button presents the privacy policy before an account is created. First-time students go straight to the dashboard and can add their academic details later in Settings. [Google email verification guidance](https://developers.google.com/identity/gsi/web/guides/verify-google-id-token)
+
 Per project: `pnpm build | typecheck | lint | test | format`. From the repo root, `pnpm build` / `pnpm test` run both.
 
 ## Status

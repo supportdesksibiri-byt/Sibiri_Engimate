@@ -12,6 +12,7 @@ const mocks = vi.hoisted(() => ({
   updateUser: vi.fn(),
   verifyUser: vi.fn(),
   findOtp: vi.fn(),
+  deleteOtp: vi.fn(),
   createSession: vi.fn(),
 }));
 
@@ -22,7 +23,7 @@ vi.mock("#db", () => ({
     updateOne: mocks.updateUser,
     findOneAndUpdate: mocks.verifyUser,
   },
-  OtpCode: { findOne: mocks.findOtp },
+  OtpCode: { findOne: mocks.findOtp, deleteOne: mocks.deleteOtp },
   Session: { create: mocks.createSession },
 }));
 vi.mock("../src/queues", () => ({ enqueueEmail: vi.fn() }));
@@ -61,8 +62,8 @@ describe("public registration roles", () => {
       codeHash: hashOtp(code, account.email, "verify"),
       attempts: 0,
       expiresAt: new Date(Date.now() + 60_000),
-      deleteOne: vi.fn(),
     });
+    mocks.deleteOtp.mockResolvedValueOnce({ deletedCount: 1 });
     mocks.verifyUser.mockResolvedValue({ role: "teacher", roleApproved: false });
     await expect(authService.verifyEmail({ email: account.email, code }, {})).resolves.toEqual({
       approvalPending: true,
@@ -94,5 +95,25 @@ describe("public registration roles", () => {
       user: { role: "teacher", isVerified: true },
       accessToken: expect.any(String),
     });
+  });
+
+  it("does not link Google to privileged or unverified accounts with a matching email", async () => {
+    mocks.verifyUser.mockClear();
+    const identity = {
+      sub: "google-user",
+      email: "student@gmail.com",
+      name: "Student",
+      authoritative: true,
+    };
+    for (const existing of [
+      { role: "platformAdmin", isVerified: true },
+      { role: "student", isVerified: false },
+    ]) {
+      mocks.findUser.mockResolvedValueOnce(null).mockResolvedValueOnce(existing);
+      await expect(authService.googleLogin(identity, {})).rejects.toMatchObject({
+        code: "CONFLICT",
+      });
+    }
+    expect(mocks.verifyUser).not.toHaveBeenCalled();
   });
 });
