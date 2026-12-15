@@ -1,0 +1,137 @@
+name: Deploy Production
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      compose_override:
+        description: Optional compose override path on VPS (e.g. infra/compose/atlas.override.yml)
+        required: false
+        default: ""
+
+concurrency:
+  group: deploy-production
+  cancel-in-progress: false
+
+jobs:
+  ci:
+    uses: ./.github/workflows/ci.yml
+
+  build-and-push:
+    needs: [ci]
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    permissions:
+      contents: read
+      packages: write
+    outputs:
+      owner_lc: ${{ steps.meta.outputs.owner_lc }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Normalize GHCR owner
+        id: meta
+        run: echo "owner_lc=${GITHUB_REPOSITORY_OWNER,,}" >> "$GITHUB_OUTPUT"
+
+      - uses: docker/setup-buildx-action@v3
+
+      - uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GHCR_TOKEN != '' && secrets.GHCR_TOKEN || github.token }}
+
+      - name: Build and push API image
+        uses: docker/build-push-action@v6
+        with:
+          context: backend
+          file: backend/Dockerfile
+          target: api
+          push: true
+          tags: |
+            ghcr.io/${{ steps.meta.outputs.owner_lc }}/sibiri-engimate-api:${{ github.sha }}
+            ghcr.io/${{ steps.meta.outputs.owner_lc }}/sibiri-engimate-api:latest
+          cache-from: type=gha,scope=api
+          cache-to: type=gha,mode=max,scope=api
+
+      - name: Build and push Worker image
+        uses: docker/build-push-action@v6
+        with:
+          context: backend
+          file: backend/Dockerfile
+          target: worker
+          push: true
+          tags: |
+            ghcr.io/${{ steps.meta.outputs.owner_lc }}/sibiri-engimate-worker:${{ github.sha }}
+            ghcr.io/${{ steps.meta.outputs.owner_lc }}/sibiri-engimate-worker:latest
+          cache-from: type=gha,scope=worker
+          cache-to: type=gha,mode=max,scope=worker
+
+      - name: Build and push AI Service image
+        uses: docker/build-push-action@v6
+        with:
+          context: backend/ai-service
+          file: backend/ai-service/Dockerfile
+          push: true
+          tags: |
+            ghcr.io/${{ steps.meta.outputs.owner_lc }}/sibiri-engimate-ai:${{ github.sha }}
+            ghcr.io/${{ steps.meta.outputs.owner_lc }}/sibiri-engimate-ai:latest
+          cache-from: type=gha,scope=ai
+          cache-to: type=gha,mode=max,scope=ai
+
+      - name: Build and push Frontend image
+        uses: docker/build-push-action@v6
+        with:
+          context: frontend
+          file: frontend/Dockerfile
+          push: true
+          build-args: |
+            VITE_API_URL=${{ vars.VITE_API_URL || 'https://api.engimate.sibiri.com/api/v1' }}
+            VITE_SITE_URL=${{ vars.VITE_SITE_URL || 'https://engimate.sibiri.com' }}
+            VITE_RECAPTCHA_SITE_KEY=${{ secrets.VITE_RECAPTCHA_SITE_KEY }}
+          tags: |
+            ghcr.io/${{ steps.meta.outputs.owner_lc }}/sibiri-engimate-frontend:${{ github.sha }}
+            ghcr.io/${{ steps.meta.outputs.owner_lc }}/sibiri-engimate-frontend:latest
+          cache-from: type=gha,scope=frontend
+          cache-to: type=gha,mode=max,scope=frontend
+
+  deploy:
+    needs: [build-and-push]
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment: production
+    steps:
+      - name: Load SSH key
+        uses: webfactory/ssh-agent@v0.9.0
+        with:
+          ssh-private-key: ${{ secrets.VPS_SSH_PRIVATE_KEY }}
+
+      - name: Deploy and verify on VPS
+        env:
+          VPS_HOST: ${{ secrets.VPS_HOST }}
+          VPS_USER: ${{ secrets.VPS_USERNAME }}
+          VPS_PORT: ${{ secrets.VPS_PORT || '22' }}
+          VPS_DIR: ${{ secrets.VPS_DEPLOY_DIR || '/opt/engimate' }}
+          GHCR_AUTH: ${{ secrets.GHCR_TOKEN != '' && secrets.GHCR_TOKEN || github.token }}
+          GHCR_USER: ${{ github.actor }}
+          IMAGE_TAG: ${{ github.sha }}
+          COMPOSE_OVERRIDE: ${{ inputs.compose_override }}
+        run: |
+          ssh -p "$VPS_PORT" -o StrictHostKeyChecking=accept-new "$VPS_USER@$VPS_HOST" bash -s <<EOF
+          set -euo pipefail
+          cd "$VPS_DIR"
+          git fetch origin main
+          git checkout main
+          git pull --ff-only origin main
+          chmod +x infra/scripts/*.sh infra/mongo/*.sh
+          printf '%s\n' "$GHCR_AUTH" | docker login ghcr.io -u "$GHCR_USER" --password-stdin
+          ./infra/scripts/deploy-vps.sh "$IMAGE_TAG" "$COMPOSE_OVERRIDE"
+          EOF
+
+      - name: Verify public HTTPS endpoints
+        run: |
+          curl -fsS https://engimate.sibiri.com/ >/dev/null
+          curl -fsS https://api.engimate.sibiri.com/ready >/dev/null
+          curl -fsS https://ai.engimate.sibiri.com/health >/dev/null
+          echo "Production HTTPS smoke checks passed."

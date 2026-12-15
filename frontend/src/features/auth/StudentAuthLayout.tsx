@@ -67,9 +67,7 @@ export function StudentAuthLayout({
                   }}
                   className={cn(
                     "cursor-pointer rounded-lg px-2 py-1 transition",
-                    i18n.language === lang.code
-                      ? "bg-soft text-pri"
-                      : "text-mute hover:text-ink",
+                    i18n.language === lang.code ? "bg-soft text-pri" : "text-mute hover:text-ink",
                   )}
                 >
                   {lang.label}
@@ -99,10 +97,7 @@ export function StudentAuthLayout({
           </div>
 
           <div className="w-full px-5 pt-10 pb-5 sm:px-8 sm:pb-7 lg:px-8 lg:pb-9 xl:px-10 xl:pb-10">
-            <span
-              aria-hidden="true"
-              className="mb-3 block h-1 w-10 rounded-full bg-sun lg:mb-4"
-            />
+            <span aria-hidden="true" className="mb-3 block h-1 w-10 rounded-full bg-sun lg:mb-4" />
             <p className="font-display text-[clamp(1.4rem,4vw,2rem)] leading-[1.1] font-extrabold tracking-tight lg:text-[clamp(2.2rem,3.3vw,3.6rem)] lg:tracking-[-0.04em]">
               {t("auth.labHeadline")}{" "}
               <span className="block text-[#ffc94d]">{t("auth.careerHeadline")}</span>

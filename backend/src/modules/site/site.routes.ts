@@ -12,7 +12,9 @@ import { siteConfigSchema, type SiteConfigPayload } from "./site.schemas";
 function mergeConfig(stored: unknown): SiteConfigPayload {
   const parsed = siteConfigSchema.safeParse(stored);
   if (parsed.success) return parsed.data;
-  const partial = (stored && typeof stored === "object" ? stored : {}) as Partial<SiteConfigPayload>;
+  const partial = (
+    stored && typeof stored === "object" ? stored : {}
+  ) as Partial<SiteConfigPayload>;
   return {
     ...DEFAULT_SITE_CONFIG,
     ...partial,

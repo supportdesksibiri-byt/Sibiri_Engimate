@@ -110,8 +110,8 @@ describe("Landing page", () => {
     const jsonLd = document.getElementById("engimate-jsonld");
     expect(jsonLd?.textContent).toContain("SoftwareApplication");
     expect(jsonLd?.textContent).toContain("FAQPage");
-    expect(
-      document.head.querySelector('meta[name="keywords"]')?.getAttribute("content"),
-    ).toContain("EngiMate");
+    expect(document.head.querySelector('meta[name="keywords"]')?.getAttribute("content")).toContain(
+      "EngiMate",
+    );
   });
 });

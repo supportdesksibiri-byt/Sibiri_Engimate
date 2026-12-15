@@ -44,7 +44,9 @@ function AdminSidebar({
   const { user, logout } = useAuth();
   const navigate = useNavigate();
   const { pathname } = useLocation();
-  const normalizedPath = pathname.startsWith("/student") ? toAdminWorkspacePath(pathname) : pathname;
+  const normalizedPath = pathname.startsWith("/student")
+    ? toAdminWorkspacePath(pathname)
+    : pathname;
   const pending = overview?.users.pendingApprovals ?? 0;
   const reports = overview?.community.totalReports ?? 0;
   const attentionTotal = pending + reports;
@@ -135,11 +137,7 @@ function AdminSidebar({
               onClick={onNavigate}
               className="mt-3 inline-flex items-center gap-1.5 rounded-[10px] bg-[#ffb300] px-3 py-1.5 text-[12.5px] font-bold text-onamb no-underline transition hover:brightness-105"
             >
-              {pending > 0
-                ? "Review approvals"
-                : reports > 0
-                  ? "Check reports"
-                  : "Manage users"}
+              {pending > 0 ? "Review approvals" : reports > 0 ? "Check reports" : "Manage users"}
               <Icon name="arrow" size={14} strokeWidth={2.4} />
             </Link>
           </div>
@@ -194,9 +192,7 @@ export default function AdminLayout() {
   const activeNav =
     ADMIN_NAV.find((item) => {
       const target = pathname.startsWith("/student") ? toAdminWorkspacePath(pathname) : pathname;
-      return item.end
-        ? target === item.to
-        : target === item.to || target.startsWith(`${item.to}/`);
+      return item.end ? target === item.to : target === item.to || target.startsWith(`${item.to}/`);
     }) ?? ADMIN_NAV[0]!;
 
   return (
